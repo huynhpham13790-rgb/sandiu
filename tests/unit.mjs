@@ -9,13 +9,6 @@ test("fold bỏ dấu tiếng Việt, đ→d, chữ thường", () => {
   eq(U.fold("Soọng Cô"), "soong co"); eq(U.fold("Đồng Hỷ"), "dong hy"); eq(U.fold("  Khâu   NHỤC "), "khau nhuc");
 });
 test("esc chống chèn HTML", () => eq(U.esc('<a href="x">&'), "&lt;a href=&quot;x&quot;&gt;&amp;"));
-test("router.parse tách đường dẫn, tham số, query", () => {
-  const r = SD.router.parse("#/lan-dieu/ca-ngoi-viet-nam?chu-de=giao-duyen&x=a+b");
-  eq(r.key, "lan-dieu"); eq(r.params[0], "ca-ngoi-viet-nam"); eq(r.query["chu-de"], "giao-duyen"); eq(r.query.x, "a b");
-  eq(SD.router.parse("").key, ""); eq(SD.router.parse("#/").key, "");
-});
-
-/* REQ-03 */
 const T = SD.playerTiming;
 test("REQ-03 nhịp: thời gian tăng dần, liền mạch, câu dài lâu hơn câu ngắn", () => {
   const lines = [{ pa: "Háo hói en" }, { pa: "Nhòng kim dzíu thùi tiêm mạo rèn" }];

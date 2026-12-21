@@ -1,19 +1,21 @@
 # Tình trạng nội dung — việc cần giáo viên / nhóm bổ sung
 
 > Trang web **chạy đầy đủ chức năng**, nhưng **nội dung chưa hoàn thiện**. Bảng dưới liệt kê chính xác phần nào
-> là thật (có nguồn), phần nào đang giữ chỗ. Trang `#/nguon` trên web hiển thị số liệu này tự động.
+> là thật (có nguồn), phần nào đang giữ chỗ. Trang `nguon/` trên web hiển thị số liệu này tự động.
 
 | Hạng mục | Hiện có | Còn thiếu / cần làm | Ưu tiên |
 |---|---|---|---|
-| Bản ghi âm / video (30–60 giây) | **0 bài** — trình phát đang "chạy lời theo nhịp" | Thu âm nghệ nhân Nam Hòa (Trịnh Ngọc Thông, Miêu Thị Nguyệt, Vi Thị Chanh…), đặt vào `media/`, lấy mốc bằng `tools/dong-bo-loi.html` | ⭐⭐⭐ |
+| Giọng hát thật | **16 video YouTube nhúng** (7 Nam Hòa, 4 Đồng Hỷ, 1 Thái Nguyên khác, 4 vùng khác) — mọi ID đã kiểm tra nhúng được | Chưa ai nghe lại để chọn đoạn 30–60 giây (`start`/`end`, `verified`) và đối chiếu lời với bài trong kho (`song`) | ⭐⭐⭐ |
+| Bản ghi khớp lời (30–60 giây) | **0 bài** — trình phát đang "chạy lời theo nhịp" | Thu âm nghệ nhân Nam Hòa (có sự đồng ý), đặt vào `media/`, lấy mốc bằng `tools/dong-bo-loi.html` | ⭐⭐⭐ |
+| Ảnh thật | **7 ảnh** giấy phép tự do (Wikimedia Commons): đồi chè Vô Tranh, Văn Hán; Núi Voi (Đồng Hỷ); Bảo tàng VHCDT; ẩm thực và hiện vật Sán Dìu | **Không có ảnh tự do nào chụp người Sán Dìu hát Soọng Cô ở Nam Hòa.** Ảnh đồi chè không phải Nam Hòa (chú thích ghi rõ). Cần ảnh tự chụp hoặc xin phép (Báo Thái Nguyên, Báo Văn hóa, Bảo tàng VHCDT) | ⭐⭐⭐ |
 | Lời hát Nam Hòa | **1 bài** (Hát ca ngợi Việt Nam — Báo QĐND 2025) | 9 bài còn lại là tư liệu **Lục Ngạn – Bắc Giang** (đã công bố). Nên thay/bổ sung bằng bài của nghệ nhân Nam Hòa | ⭐⭐⭐ |
 | Cột "Tiếng Sán Dìu (chữ gốc)" | Trống ở mọi bài (hiện "chờ nghệ nhân số hóa") | Nhờ nghệ nhân/thầy cúng chép chữ Hán Nôm Sán Dìu | ⭐⭐ |
 | Bài "Hát khi hái chè" | Chưa có bài hái chè; chủ đề đang dùng bài hát lao động | Sưu tầm bài hái chè ở Nam Hòa | ⭐⭐ |
 | Từ điển | 30 mục: 20 có nguồn, **10 "suy luận"** (nghĩa suy từ đối chiếu lời ↔ dịch) | Nghệ nhân xác nhận 10 mục suy luận → đổi `status` thành `da-kiem-dinh` | ⭐⭐ |
-| Tọa độ bản đồ | 2 điểm thật (trung tâm xã theo OSM, Bảo tàng); **3 điểm minh họa** (xóm Na Quán, Bờ Suối, Chí Son) | Lấy tọa độ thật nhà văn hóa/điểm sinh hoạt của từng xóm; thêm nương chè tiêu biểu | ⭐⭐ |
+| Tọa độ bản đồ | 3 điểm có nguồn (trung tâm xã theo OSM, Bảo tàng, CLB Tam Thái — Đồng Hỷ); **3 điểm minh họa** (xóm Na Quán, Bờ Suối, Chí Son) | Đã tìm thấy vị trí nhà văn hóa xóm Na Quán và Chí Son trên Google Maps nhưng **chưa dùng** (cần người dùng tự mở Google Maps xác nhận). Bờ Suối: chưa tìm thấy. Vùng chè: có số liệu 183 ha (Báo TN 2023), chưa có tọa độ đồi chè | ⭐⭐ |
 | Google Form đóng góp | Chưa cấu hình | Tạo Form, dán link vào `data/config.js` → `googleFormUrl` | ⭐⭐⭐ |
 | Tên nhóm/trường | Trống | Điền `author` trong `data/config.js` (nếu muốn hiện) | ⭐ |
-| Ảnh nghệ nhân/trang phục | Chưa có | Chỉ dùng ảnh tự chụp hoặc được phép; xin phép người trong ảnh | ⭐ |
+| Ảnh nghệ nhân/trang phục | Chưa có (trang Nghệ nhân dùng chữ viết tắt thay ảnh) | Chỉ dùng ảnh tự chụp hoặc được phép; xin phép người trong ảnh | ⭐⭐ |
 
 ## Mâu thuẫn nguồn cần xác minh
 - **Tình trạng CLB Soọng Cô xã Nam Hòa**: Cổng TTĐT xã (2023) nói đang duy trì; Báo QĐND (2025) nói CLB xã đã giải thể,

@@ -1,4 +1,5 @@
-/* REQ-03 — Trình phát lời song song 3 cột: Chữ gốc Sán Dìu – Phiên âm – Dịch nghĩa.
+/* REQ-03 — Trình phát lời song song 3 cột: Chữ gốc Sán Dìu – Phiên âm – Dịch nghĩa (trang /bai-hat/<id>/).
+ * Bảng lời và thanh phát được dựng sẵn trong HTML (scripts/pages/library.mjs); tệp này gắn điều khiển.
  * Hai chế độ:
  *  - "media": có file audio/video (song.media) → đồng bộ theo currentTime; câu thiếu mốc t thì chia đều theo thời lượng.
  *  - "nhip":  chưa có bản ghi → đồng hồ nội bộ chạy lời theo nhịp (SD.config.secondsPerLine).
@@ -37,179 +38,151 @@
     fmt: function (s) { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
   };
 
-  SD.LyricPlayer = function (root, song) {
-    var self = this;
-    var lines = U.songLines(song);
-    var spl = (SD.config && SD.config.secondsPerLine) || 5;
-    var media = null, mode = "nhip", times = T.compute(lines, spl), duration = times.length ? times[times.length - 1].end : 0;
-    var clock = { playing: false, base: 0, startedAt: 0, rate: 1 };
-    var raf = 0, lastIdx = -2;
-    var layers = U.store.get("layers", { sd: true, pa: true, vn: true });
+  if (typeof document === "undefined") return;
+  var dataEl = document.getElementById("song-data"), table = document.getElementById("lyrics"), bar = document.getElementById("pbar");
+  if (!dataEl || !table || !bar) return;
+  var D = JSON.parse(dataEl.textContent);
+  function I(n) { return (SD.icons || {})[n] || ""; }
 
-    var html = [];
-    html.push('<div class="player" data-mode="nhip">');
-    if (song.media && song.media.type === "video") html.push('<div class="player-media"><video playsinline preload="metadata"></video></div>');
-    html.push('<div class="player-bar"><div class="player-status"><span class="p-mode"></span><span class="p-time">0:00 / 0:00</span></div>');
-    html.push('<div class="progress" role="slider" tabindex="0" aria-label="Tiến trình bài hát" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>');
-    html.push('<div class="controls">' +
-      '<button type="button" class="b-prev" aria-label="Câu trước">⏮</button>' +
-      '<button type="button" class="play b-play" aria-label="Phát">▶</button>' +
-      '<button type="button" class="b-next" aria-label="Câu sau">⏭</button>' +
-      '<button type="button" class="b-restart" aria-label="Phát lại từ đầu">↺</button>' +
-      '<select class="b-rate" aria-label="Tốc độ"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option></select>' +
-      "</div></div>");
-    html.push('<div class="layer-toggles" role="group" aria-label="Chọn cột hiển thị">' +
-      '<button type="button" class="chip" data-layer="sd" aria-pressed="true" title="Tiếng Sán Dìu (chữ gốc)">Chữ gốc</button>' +
-      '<button type="button" class="chip" data-layer="pa" aria-pressed="true" title="Phiên âm tiếng Việt">Phiên âm</button>' +
-      '<button type="button" class="chip" data-layer="vn" aria-pressed="true">Dịch nghĩa</button>' +
-      (U.canSpeak() ? '<button type="button" class="chip b-speak" title="Giọng máy đọc câu phiên âm theo chữ quốc ngữ — chỉ tham khảo, không thay cho nghệ nhân">🔊 Đọc câu</button>' : "") +
-      "</div>");
-    html.push('<div class="lyrics"><div class="lyrics-head"><span class="h-sd">Tiếng Sán Dìu (chữ gốc)</span><span class="h-pa">Phiên âm tiếng Việt</span><span class="h-vn">Dịch nghĩa</span></div>');
-    lines.forEach(function (l, i) {
-      if (l.first && l.partLabel) html.push('<div class="part-label">' + U.esc(l.partLabel) + "</div>");
-      html.push('<button type="button" class="line" data-i="' + i + '">' +
-        '<span class="c sd' + (l.sd ? "" : " missing") + '">' + (l.sd ? U.esc(l.sd) : "Chữ gốc đang chờ nghệ nhân số hóa") + "</span>" +
-        '<span class="c pa">' + U.esc(l.pa) + "</span>" +
-        '<span class="c vn">' + U.esc(l.vn) + "</span></button>");
-    });
-    html.push("</div></div>");
-    root.innerHTML = html.join("");
+  var rows = U.$$("tr.lrow", table), segs = U.$$(".seg i", bar);
+  var el = { play: U.$(".b-play", bar), prev: U.$(".b-prev", bar), next: U.$(".b-next", bar), rate: U.$(".rate", bar),
+    prog: U.$(".prog", bar), fill: U.$(".fill", bar), knob: U.$(".knob", bar), cur: U.$(".t-cur", bar), dur: U.$(".t-dur", bar), mode: U.$(".mode-txt", bar) };
+  var media = null, mode = "nhip", times = T.compute(D.lines, D.spl || 5), duration = times.length ? times[times.length - 1].end : 0;
+  var clock = { playing: false, base: 0, startedAt: 0, rate: 1 }, raf = 0, lastIdx = -2, loopIdx = -1;
 
-    var el = {
-      player: U.$(".player", root), mode: U.$(".p-mode", root), time: U.$(".p-time", root), prog: U.$(".progress", root),
-      bar: U.$(".progress span", root), play: U.$(".b-play", root), lyrics: U.$(".lyrics", root), lines: U.$$(".line", root),
-      rate: U.$(".b-rate", root)
-    };
-    applyLayers();
+  /* Có bản ghi (audio/video trong media/) → đồng bộ theo bản ghi; lỗi tải → quay về chạy nhịp */
+  if (D.media && D.media.src) {
+    media = document.createElement(D.media.type === "video" ? "video" : "audio");
+    media.preload = "metadata"; media.setAttribute("playsinline", ""); media.src = D.media.src;
+    if (D.media.type === "video") { media.className = "song-video"; media.controls = false; table.parentNode.parentNode.insertBefore(media, table.parentNode); }
+    mode = "media";
+    media.addEventListener("loadedmetadata", function () { times = T.compute(D.lines, D.spl, media.duration); duration = media.duration; render(true); });
+    media.addEventListener("error", function () { media = null; mode = "nhip"; times = T.compute(D.lines, D.spl || 5); duration = times[times.length - 1].end; setModeLabel(); render(true); U.toast("Không tải được bản ghi — chuyển sang chạy lời theo nhịp."); });
+    media.addEventListener("ended", function () { render(true); });
+    media.addEventListener("play", function () { render(true); }); media.addEventListener("pause", function () { render(true); });
+  }
+  function setModeLabel() { el.mode.textContent = mode === "media" ? "Bản ghi: " + (D.media.credit || "nghệ nhân") : "Chạy lời theo nhịp (chưa có bản ghi khớp lời)"; }
+  setModeLabel();
 
-    function setModeLabel() {
-      el.player.setAttribute("data-mode", mode);
-      el.mode.textContent = mode === "media" ? "🎧 Bản ghi" + (song.media && song.media.credit ? " · " + song.media.credit : "") : "⏱ Chạy lời theo nhịp (chưa có bản ghi)";
+  function now() {
+    if (mode === "media" && media) return media.currentTime || 0;
+    return clock.playing ? clock.base + (performance.now() - clock.startedAt) / 1000 * clock.rate : clock.base;
+  }
+  function isPlaying() { return mode === "media" && media ? !media.paused && !media.ended : clock.playing; }
+  function play() {
+    if (now() >= duration - 0.05) seek(0);
+    if (mode === "media" && media) { var p = media.play(); if (p && p.catch) p.catch(function () {}); }
+    else { clock.startedAt = performance.now(); clock.playing = true; }
+    loop();
+  }
+  function pause() {
+    if (mode === "media" && media) media.pause();
+    else if (clock.playing) { clock.base = now(); clock.playing = false; }
+    render(true);
+  }
+  function seek(t) {
+    t = Math.max(0, Math.min(duration, t));
+    if (mode === "media" && media) { try { media.currentTime = t; } catch (e) { /* chưa sẵn sàng */ } }
+    else { clock.base = t; clock.startedAt = performance.now(); }
+    render(true);
+  }
+  function goLine(i) { i = Math.max(0, Math.min(times.length - 1, i)); seek(times[i].start + 0.001); }
+  function setRate(r) {
+    clock.base = now(); clock.startedAt = performance.now(); clock.rate = r;
+    if (media) media.playbackRate = r;
+    el.rate.value = String(r);
+    U.$$('[data-act="slow"]').forEach(function (b) { b.setAttribute("aria-pressed", String(r < 1)); });
+  }
+  function loop() {
+    cancelAnimationFrame(raf);
+    var t = now();
+    if (loopIdx >= 0 && times[loopIdx] && t >= times[loopIdx].end - 0.02) { seek(times[loopIdx].start + 0.001); t = now(); }
+    if (mode === "nhip" && clock.playing && t >= duration) { clock.base = duration; clock.playing = false; }
+    render(false);
+    if (isPlaying()) raf = requestAnimationFrame(loop);
+  }
+  function inView(row) {
+    var r = row.getBoundingClientRect(), top = 90, bottom = window.innerHeight - bar.offsetHeight - (window.innerWidth <= 1300 ? 70 : 10);
+    if (r.top < top || r.bottom > bottom) window.scrollBy({ top: r.top - (top + bottom) / 2 + r.height / 2, behavior: "smooth" });
+  }
+  function render(force) {
+    var t = now(), idx = T.activeIndex(times, t), playing = isPlaying();
+    var pct = duration ? Math.min(100, t / duration * 100) : 0;
+    el.fill.style.width = pct + "%"; el.knob.style.left = pct + "%";
+    el.prog.setAttribute("aria-valuenow", String(Math.round(pct)));
+    el.cur.textContent = T.fmt(t); el.dur.textContent = T.fmt(duration);
+    segs.forEach(function (s, i) {
+      var b = s.firstChild, w = i < idx ? 100 : i > idx ? 0 : Math.min(100, Math.max(0, (t - times[i].start) / (times[i].end - times[i].start) * 100));
+      b.style.width = w + "%";
+    });
+    if (force || el.play._p !== playing) {
+      el.play._p = playing;
+      el.play.innerHTML = I(playing ? "pause" : "play");
+      el.play.setAttribute("aria-label", playing ? "Tạm dừng" : "Phát");
     }
-    function now() {
-      if (mode === "media") return media.currentTime || 0;
-      if (!clock.playing) return clock.base;
-      return clock.base + (performance.now() - clock.startedAt) / 1000 * clock.rate;
+    if (idx !== lastIdx) {
+      rows.forEach(function (r, i) { r.classList.toggle("active", i === idx); if (i === idx) r.setAttribute("aria-current", "true"); else r.removeAttribute("aria-current"); });
+      if (idx >= 0 && playing && rows[idx]) inView(rows[idx]);
+      lastIdx = idx; self.activeIndex = idx;
     }
-    function isPlaying() { return mode === "media" ? !media.paused && !media.ended : clock.playing; }
-    function seek(t) {
-      t = Math.max(0, Math.min(t, duration || 0));
-      if (mode === "media") { try { media.currentTime = t; } catch (e) { /* chưa sẵn sàng */ } }
-      else { clock.base = t; clock.startedAt = performance.now(); }
-      tick(true);
-    }
-    function play() {
-      if (mode === "media") { var p = media.play(); if (p && p.catch) p.catch(function () { fallback("Không phát được bản ghi — chuyển sang chạy lời theo nhịp."); play(); }); }
-      else { if (now() >= duration - 0.05) clock.base = 0; clock.playing = true; clock.startedAt = performance.now(); }
-      loop();
-      updatePlayBtn();
-    }
-    function pause() {
-      if (mode === "media") media.pause(); else { clock.base = now(); clock.playing = false; }
-      updatePlayBtn();
-    }
-    function updatePlayBtn() {
-      var p = isPlaying();
-      el.play.textContent = p ? "⏸" : "▶";
-      el.play.setAttribute("aria-label", p ? "Tạm dừng" : "Phát");
-    }
-    function loop() { cancelAnimationFrame(raf); raf = requestAnimationFrame(function step() { tick(false); if (isPlaying()) raf = requestAnimationFrame(step); else updatePlayBtn(); }); }
-    function tick(force) {
-      var t = now();
-      if (mode === "nhip" && clock.playing && t >= duration) { clock.base = duration; clock.playing = false; t = duration; updatePlayBtn(); }
-      var idx = T.activeIndex(times, t);
-      el.time.textContent = T.fmt(t) + " / " + T.fmt(duration);
-      var pct = duration ? Math.min(100, t / duration * 100) : 0;
-      el.bar.style.width = pct + "%";
-      el.prog.setAttribute("aria-valuenow", String(Math.round(pct)));
-      if (idx !== lastIdx || force) {
-        lastIdx = idx;
-        el.lines.forEach(function (b, i) { b.classList.toggle("active", i === idx); b.classList.toggle("done", i < idx); b.setAttribute("aria-current", i === idx ? "true" : "false"); });
-        var cur = el.lines[idx];
-        if (cur && isPlaying()) {
-          var top = cur.offsetTop - el.lyrics.offsetTop - el.lyrics.clientHeight / 3;
-          el.lyrics.scrollTop = Math.max(0, top);
-        }
-        self.activeIndex = idx;
-      }
-    }
-    function goLine(i) {
-      i = Math.max(0, Math.min(lines.length - 1, i));
-      seek(times[i].start + 0.01);
-    }
-    function applyLayers() {
-      ["sd", "pa", "vn"].forEach(function (k) {
-        el.lyrics.classList.toggle("hide-" + k, !layers[k]);
-        var b = U.$('[data-layer="' + k + '"]', root); if (b) b.setAttribute("aria-pressed", layers[k] ? "true" : "false");
-      });
-    }
-    function fallback(msg) {
-      if (media) { try { media.pause(); } catch (e) { /* */ } }
-      mode = "nhip"; times = T.compute(lines, spl); duration = times.length ? times[times.length - 1].end : 0;
-      setModeLabel(); tick(true); if (msg) U.toast(msg);
-    }
+  }
 
-    /* Khởi tạo media nếu có */
-    if (song.media && song.media.src) {
-      media = song.media.type === "video" ? U.$("video", root) : new Audio();
-      media.preload = "metadata";
-      media.src = song.media.src;
-      mode = "media";
-      media.addEventListener("loadedmetadata", function () { times = T.compute(lines, spl, media.duration); duration = media.duration || duration; tick(true); });
-      media.addEventListener("error", function () { if (mode === "media") fallback("Chưa tìm thấy file bản ghi — đang chạy lời theo nhịp."); });
-      media.addEventListener("play", function () { loop(); updatePlayBtn(); });
-      media.addEventListener("pause", updatePlayBtn);
-      media.addEventListener("ended", function () { updatePlayBtn(); tick(true); });
-      media.addEventListener("seeked", function () { tick(true); });
-    }
-    setModeLabel();
+  /* Điều khiển */
+  el.play.addEventListener("click", function () { if (isPlaying()) pause(); else play(); });
+  el.prev.addEventListener("click", function () { var i = T.activeIndex(times, now()); goLine(i - 1); });
+  el.next.addEventListener("click", function () { var i = T.activeIndex(times, now()); goLine(i + 1); });
+  el.rate.addEventListener("change", function () { setRate(parseFloat(el.rate.value)); });
+  function progTo(e) { var r = el.prog.getBoundingClientRect(); seek((e.clientX - r.left) / r.width * duration); }
+  el.prog.addEventListener("pointerdown", function (e) {
+    progTo(e); el.prog.setPointerCapture(e.pointerId);
+    var mv = function (ev) { progTo(ev); }, up = function () { el.prog.removeEventListener("pointermove", mv); el.prog.removeEventListener("pointerup", up); };
+    el.prog.addEventListener("pointermove", mv); el.prog.addEventListener("pointerup", up);
+  });
+  el.prog.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") { seek(now() + 2); e.preventDefault(); } else if (e.key === "ArrowLeft") { seek(now() - 2); e.preventDefault(); }
+  });
+  table.addEventListener("click", function (e) {
+    var say = e.target.closest("[data-say]");
+    if (say) { e.stopPropagation(); U.speak(D.lines[+say.getAttribute("data-say")].pa, 0.8); return; }
+    var row = e.target.closest("tr.lrow"); if (!row) return;
+    goLine(+row.getAttribute("data-i")); if (!isPlaying()) play();
+  });
+  table.addEventListener("keydown", function (e) {
+    var row = e.target.closest("tr.lrow"); if (!row || (e.key !== "Enter" && e.key !== " ")) return;
+    e.preventDefault(); goLine(+row.getAttribute("data-i")); if (!isPlaying()) play();
+  });
+  U.$$("[data-act]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var a = b.getAttribute("data-act"), i = Math.max(0, T.activeIndex(times, now()));
+      if (a === "replay") { goLine(i); play(); }
+      else if (a === "loop") { loopIdx = loopIdx >= 0 ? -1 : i; b.setAttribute("aria-pressed", String(loopIdx >= 0)); U.toast(loopIdx >= 0 ? "Đang lặp lại câu " + (i + 1) : "Đã tắt lặp câu"); }
+      else if (a === "slow") setRate(clock.rate < 1 ? 1 : 0.75);
+    });
+  });
+  /* Bật/tắt cột — luôn giữ ít nhất 1 cột */
+  var layers = U.store.get("layers", { sd: true, pa: true, vn: true });
+  function applyLayers() {
+    ["sd", "pa", "vn"].forEach(function (k) {
+      table.classList.toggle("hide-" + k, !layers[k]);
+      var b = U.$('[data-layer="' + k + '"]'); if (b) b.setAttribute("aria-pressed", String(!!layers[k]));
+    });
+  }
+  U.$$("[data-layer]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var k = b.getAttribute("data-layer"), next = Object.assign({}, layers); next[k] = !next[k];
+      if (!next.sd && !next.pa && !next.vn) { U.toast("Cần giữ ít nhất một cột."); return; }
+      layers = next; U.store.set("layers", layers); applyLayers();
+    });
+  });
+  applyLayers();
+  document.addEventListener("keydown", function (e) {
+    if (e.target.closest("input,textarea,select,button,a,[role=slider],tr.lrow")) return;
+    if (e.key === " ") { e.preventDefault(); if (isPlaying()) pause(); else play(); }
+  });
 
-    /* Sự kiện */
-    el.play.addEventListener("click", function () { isPlaying() ? pause() : play(); });
-    U.$(".b-prev", root).addEventListener("click", function () { goLine((self.activeIndex > 0 ? self.activeIndex : 0) - 1); });
-    U.$(".b-next", root).addEventListener("click", function () { goLine((self.activeIndex == null ? -1 : self.activeIndex) + 1); });
-    U.$(".b-restart", root).addEventListener("click", function () { seek(0); play(); });
-    el.rate.addEventListener("change", function () {
-      var r = parseFloat(el.rate.value) || 1;
-      if (mode === "media") media.playbackRate = r; else { clock.base = now(); clock.startedAt = performance.now(); clock.rate = r; }
-    });
-    el.prog.addEventListener("click", function (e) {
-      var rect = el.prog.getBoundingClientRect();
-      seek((e.clientX - rect.left) / rect.width * duration);
-    });
-    el.prog.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowRight") { seek(now() + 2); e.preventDefault(); }
-      if (e.key === "ArrowLeft") { seek(now() - 2); e.preventDefault(); }
-    });
-    el.lines.forEach(function (b) {
-      b.addEventListener("click", function () { goLine(parseInt(b.getAttribute("data-i"), 10)); if (!isPlaying()) play(); });
-    });
-    U.$$("[data-layer]", root).forEach(function (b) {
-      b.addEventListener("click", function () {
-        var k = b.getAttribute("data-layer");
-        var on = ["sd", "pa", "vn"].filter(function (x) { return layers[x]; });
-        if (layers[k] && on.length === 1) { U.toast("Cần giữ ít nhất một cột."); return; }
-        layers[k] = !layers[k]; U.store.set("layers", layers); applyLayers();
-      });
-    });
-    var sp = U.$(".b-speak", root);
-    if (sp) sp.addEventListener("click", function () {
-      var i = self.activeIndex >= 0 ? self.activeIndex : 0;
-      if (isPlaying()) pause();
-      U.speak(lines[i].pa);
-    });
-
-    tick(true);
-
-    /* API công khai */
-    self.play = play; self.pause = pause; self.seek = seek; self.goLine = goLine;
-    self.isPlaying = isPlaying; self.getMode = function () { return mode; };
-    self.media = media; /* để kiểm thử tự động (tests/e2e.html) điều khiển bản ghi */
-    self.getTimes = function () { return times; };
-    self.destroy = function () {
-      cancelAnimationFrame(raf);
-      if (media) { try { media.pause(); media.removeAttribute("src"); media.load(); } catch (e) { /* */ } }
-      if (U.canSpeak()) window.speechSynthesis.cancel();
-    };
+  var self = SD.currentPlayer = {
+    play: play, pause: pause, seek: seek, goLine: goLine, isPlaying: isPlaying, activeIndex: -1, media: media,
+    getMode: function () { return mode; }, getTimes: function () { return times; }, setRate: setRate
   };
+  render(true);
 })();

@@ -11,7 +11,7 @@ const walk = (dir, exts) => fs.readdirSync(path.join(ROOT, dir), { withFileTypes
 console.log("\nKiểm tra tài liệu ↔ code");
 
 const reqs = [...new Set([...read("docs/requirements.md").matchAll(/\| (REQ-\d\d) \|/g)].map((m) => m[1]))];
-const code = ["index.html", "print.html", ...walk("assets", [".js", ".css"]), ...walk("data", [".js"]), ...walk("tools", [".html"]), ...walk("scripts", [".mjs"]), "tests/check-docs.mjs"]
+const code = ["print.html", ...walk("assets", [".js", ".css"]), ...walk("data", [".js"]), ...walk("tools", [".html"]), ...walk("scripts", [".mjs"]), "tests/check-docs.mjs"]
   .map((f) => [f, read(f)]);
 const tests = [...walk("tests", [".mjs", ".html"]).map((f) => read(f)), read("docs/testing.md")].join("\n");
 const rtm = read("docs/rtm.md");

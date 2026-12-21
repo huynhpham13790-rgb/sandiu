@@ -1,56 +1,58 @@
-# Kiến trúc
+# Kiến trúc (phiên bản 2)
 
-Web tĩnh một trang (SPA) dùng **HTML/CSS/JS thuần**, không có bước build (ADR-001). Chạy trên GitHub Pages
-dưới đường dẫn con `/sandiu/` → mọi đường dẫn đều tương đối.
+Web tĩnh **nhiều trang, dựng sẵn HTML** (ADR-004), viết bằng HTML/CSS/JS thuần, không thư viện build (ADR-001).
+Một script Node (`scripts/build.mjs`) đọc dữ liệu `data/*.js` và sinh ra thư mục `_site/`; GitHub Actions
+(`.github/workflows/pages.yml`) chạy kiểm thử, dựng và đăng `_site/` lên GitHub Pages dưới đường dẫn con `/sandiu/`
+→ mọi đường dẫn đều **tương đối** (mỗi trang có `<body data-root="../">` để JS biết gốc).
 
 ```
-index.html ──nạp theo thứ tự──▶ data/*.js  (nội dung: window.SD.*)
-                              ▶ assets/vendor/  (Leaflet, qrcode-generator)
-                              ▶ assets/js/core.js       (SD.util + SD.router)
-                              ▶ assets/js/player.js     (SD.LyricPlayer + SD.playerTiming)
-                              ▶ assets/js/assistant.js  (SD.assistant)
-                              ▶ assets/js/pages/*.js    (SD.pages.<tên>)
-                              ▶ assets/js/app.js        (dựng điều hướng, khởi động router)
-print.html        → học liệu in (dùng lại data/*.js + core.js + SD.qr)
-tools/dong-bo-loi.html → công cụ giáo viên lấy mốc thời gian lời hát
+data/*.js ──(vm, lúc dựng)──▶ scripts/build.mjs ──▶ _site/
+                                 ├─ scripts/lib/site.mjs     khung trang + SEO (title, description, canonical, OG, JSON-LD)
+                                 └─ scripts/pages/*.mjs      nội dung từng trang (HTML đầy đủ, đọc được khi chưa chạy JS)
+_site/<trang>/index.html ──nạp──▶ assets/css/site.css
+                                 ▶ assets/js/core.js, icons.js, app.js, assistant.js, video.js  (mọi trang)
+                                 ▶ script riêng của trang (player.js, pages/*.js, data cần thiết)
 ```
 
-## Luồng chạy
-1. Các file `data/*.js` gán dữ liệu vào `window.SD` (không dùng `fetch`, để có thể mở trực tiếp `index.html` từ ổ đĩa — điều này chưa được kiểm thử).
-2. `app.js` dựng thanh điều hướng (trên: màn hình ≥ 960px; dưới: điện thoại), khởi tạo trợ lý, gọi `SD.router.render()`.
-3. **Router hash** (`core.js`): `#/<khóa>/<tham số>?<query>` → `SD.pages[<tên>].render(main, params, query)`;
-   trước khi đổi trang gọi `leave()` của trang cũ (dừng trình phát, gỡ bản đồ).
+## URL
+| Đường dẫn | Trang | Dựng bởi | JS phía trình duyệt |
+|---|---|---|---|
+| `/` | Trang chủ | `pages/home.mjs` | — |
+| `lan-dieu/`, `lan-dieu/<chủ đề>/`, `lan-dieu/<vùng>/` | Kho làn điệu | `pages/library.mjs` | `app.js` (lọc) |
+| `bai-hat/<id>/` | Bài hát: học từng câu, bản ghi, chú giải, nguồn | `pages/library.mjs` | `player.js` |
+| `ghi-am/` | Thư viện ghi âm (video YouTube nhúng) | `pages/recordings.mjs` | `video.js` |
+| `nghe-nhan/` | Kho nghệ nhân | `pages/artisans.mjs` | — |
+| `tu-dien/` | Từ điển | `pages/dictionary.mjs` | `pages/dictionary.js` |
+| `hoc-doi-dap/` | Học đối đáp & trò chơi | `pages/quiz.mjs` | `pages/quiz.js` |
+| `ban-do/` | Bản đồ | `pages/map.mjs` | `pages/map.js` + Leaflet |
+| `hoi-dap/` | Hỏi đáp | `pages/faq.mjs` | — |
+| `dong-gop/`, `hoc-lieu/`, `nguon/`, `tim-kiem/`, `404.html` | Trang khác | `pages/misc.mjs` | `pages/resources.js` (QR) |
 
-| Đường dẫn | Trang | Tệp |
-|---|---|---|
-| `#/` | Trang chủ | `pages/home.js` |
-| `#/lan-dieu`, `#/lan-dieu?chu-de=…`, `#/lan-dieu/<id>` | Kho làn điệu / chi tiết + trình phát | `pages/library.js` + `player.js` |
-| `#/tu-dien?q=…` | Từ điển | `pages/dictionary.js` |
-| `#/tro-choi` | Trò chơi | `pages/quiz.js` |
-| `#/ban-do` | Bản đồ | `pages/map.js` |
-| `#/tro-ly` | Trang chủ + mở trợ lý | `assistant.js` |
-| `#/dong-gop` | Đóng góp | `pages/contribute.js` |
-| `#/hoc-lieu` | QR & học liệu | `pages/resources.js` |
-| `#/nguon` | Nguồn & trạng thái | `pages/sources.js` |
+**Liên kết cũ** (mã QR in từ bản 1.0, dạng `#/lan-dieu/<id>`): `app.js` đọc hash và chuyển sang URL mới.
 
 ## Các thành phần chính
-- **Trình phát lời (REQ-03)** — `SD.LyricPlayer(root, song)`. Chế độ `media` đồng bộ theo `currentTime` của
-  `<audio>/<video>` với mốc `t` từng câu (thiếu mốc → chia theo thời lượng); chế độ `nhip` dùng đồng hồ nội bộ
-  (`performance.now`) với `SD.config.secondsPerLine` × (số chữ/7). Lỗi tải media → tự chuyển `nhip`.
-  Hàm thuần `SD.playerTiming.compute/activeIndex` được kiểm thử đơn vị.
-- **Trợ lý (REQ-07)** — `SD.assistant.answer(q)`: bỏ dấu → tách từ (bỏ từ dừng) → điểm = khớp cụm từ khóa +
-  khớp từ (trọng số IDF; từ khóa > câu hỏi mẫu > câu trả lời). Chỉ trả lời khi điểm khóa ≥ 3,5 **và** độ phủ
-  từ của câu hỏi ≥ 60% (hoặc ≥ 40% nếu khớp cụm nhiều chữ); không thì trả "chưa có dữ liệu" (ADR-002).
-- **Từ điển (REQ-04)** — `SD.dict.search(q, nhóm)` xếp hạng: trùng từ > bắt đầu bằng > chứa > nghĩa; `SD.dict.examples`
-  tự tìm câu hát chứa từ (so khớp theo ranh giới từ, không dấu).
-- **Quiz (REQ-05)** — `SD.quizGen` sinh câu hỏi từ dữ liệu (đoán nghĩa từ `songs`, nối từ `dialoguePairs`/`dictionary`,
-  văn hóa từ `quizCulture`); thi đội luân phiên `i % số đội`.
-- **Bản đồ (REQ-06)** — Leaflet + nền OpenStreetMap; ghim `minh-hoa` vẽ nét đứt. Khi rời trang, gỡ bản đồ **trễ 400ms**
-  để tránh lỗi `_leaflet_pos` của Leaflet (phát hiện bởi e2e).
-- **QR (REQ-09)** — `SD.qr.canvas(text)` vẽ QR (mức sửa lỗi M) lên canvas → tải PNG.
+- **Trình phát lời (REQ-03)** — `player.js` gắn vào bảng lời `#lyrics` và thanh phát `#pbar` đã dựng sẵn; dữ liệu bài nằm trong
+  `<script type="application/json" id="song-data">`. Chế độ `media` đồng bộ theo `currentTime` của file trong `media/`;
+  chế độ `nhip` dùng đồng hồ nội bộ. Có học từng câu (bấm câu), lặp câu, phát chậm 0,75×, bật/tắt cột (lưu `localStorage`).
+  Hàm thuần `SD.playerTiming` được kiểm thử đơn vị.
+- **Video thật (REQ-16)** — `video.js`: khung xem trước dùng ảnh thu nhỏ của YouTube; chỉ khi bấm mới nạp
+  `youtube-nocookie.com/embed/<id>` (ADR-005). Không tải video về kho.
+- **Tìm kiếm** — chỉ mục `assets/js/search-index.js` sinh lúc dựng (bài, từ, nghệ nhân, video, hỏi đáp), tải khi người dùng bấm vào ô tìm.
+- **Trợ lý (REQ-07)** — `SD.assistant.answer(q)`; kho tri thức `data/knowledge.js` chỉ tải khi mở trợ lý lần đầu.
+  Cùng dữ liệu được dựng thành trang `hoi-dap/` (FAQPage) cho máy tìm kiếm.
+- **Từ điển, Quiz, Bản đồ, QR** — như bản 1 (`SD.dict`, `SD.quizGen`, Leaflet, `SD.qr`), nay gắn lên HTML dựng sẵn.
+- **Biểu tượng** — Lucide (ISC) nhúng SVG lúc dựng (`icon()`); JS dùng `SD.icons` (sinh vào `assets/js/icons.js`).
+
+## SEO (REQ-14)
+Mỗi trang: `<title>` riêng (≤ 70 ký tự), mô tả ≤ 160 ký tự, `canonical` tuyệt đối, Open Graph/Twitter (ảnh `assets/img/og.jpg`
+1200×630), JSON-LD phù hợp (WebSite, MusicComposition, VideoObject, Person, DefinedTermSet, FAQPage, BreadcrumbList), đúng một `<h1>`.
+`sitemap.xml` + `robots.txt` sinh tự động; `tim-kiem/`, `404.html`, `tests/`, `tools/` để `noindex`.
+Lưu ý: `robots.txt` đặt dưới `/sandiu/` **không** được máy tìm kiếm đọc (chỉ đọc ở gốc tên miền) — cần khai báo
+`sitemap.xml` trong Google Search Console.
 
 ## Lưu trữ phía trình duyệt
 `localStorage` khóa `sd:*`: `layers` (cột lời đang bật), `best` (kỷ lục quiz), `teams` (tên đội). Không thu thập dữ liệu cá nhân.
 
 ## Phụ thuộc bên ngoài lúc chạy
-Font Be Vietnam Pro (Google Fonts, có font dự phòng) và ô bản đồ OpenStreetMap — mất mạng thì phần còn lại vẫn chạy.
+Font Playfair Display + Be Vietnam Pro (Google Fonts, có font dự phòng), ô bản đồ OpenStreetMap, ảnh thu nhỏ và trình phát YouTube
+(chỉ khi bấm). Mất mạng thì nội dung chữ vẫn đọc được.

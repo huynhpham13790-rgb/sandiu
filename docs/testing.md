@@ -3,42 +3,50 @@
 ## Lệnh
 | Lệnh | Nội dung |
 |---|---|
-| `npm test` | Chạy cả 3 bộ Node bên dưới (không cần cài gói) |
-| `node tests/validate-data.mjs` | Hợp đồng dữ liệu (`docs/contracts/data.md`) — 13 ca |
-| `node tests/unit.mjs` | Hàm thuần: bỏ dấu, router, thời gian lời, từ điển, sinh câu hỏi, chấm điểm, trợ lý, link Form — 48 ca |
+| `npm test` | Dựng `_site/` rồi chạy 4 bộ Node bên dưới (không cần cài gói) — GitHub Actions chạy lệnh này trước mỗi lần đăng |
+| `node tests/validate-data.mjs` | Hợp đồng dữ liệu (`docs/contracts/data.md`), gồm nghệ nhân (REQ-17), video và ảnh (REQ-16) — 16 ca |
+| `node tests/unit.mjs` | Hàm thuần: bỏ dấu, thời gian lời, từ điển, sinh câu hỏi, chấm điểm, trợ lý, link Form — 47 ca |
+| `node tests/check-site.mjs` | **Trang đã dựng (REQ-14 SEO):** title/description đúng độ dài và không trùng, canonical, Open Graph, đúng 1 `<h1>`, JSON-LD hợp lệ, sitemap đầy đủ, mọi liên kết nội bộ tương đối và tồn tại, không emoji, `<img>` đủ alt/kích thước, không nạp sẵn iframe YouTube — 10 ca |
 | `node tests/check-docs.mjs` | Tài liệu khớp code: mỗi REQ có code + test + dòng RTM; đường dẫn trong module-map/RTM tồn tại |
-| Mở `<web>/tests/e2e.html` | **Đầu-cuối trên trình duyệt** trong khung 390px (điện thoại): 37 ca thao tác như người dùng; kết quả ở `window.E2E_RESULT` |
+| Mở `<web>/tests/e2e.html` | **Đầu-cuối trên trình duyệt**: mở lần lượt từng trang trong khung 390px rồi 1440px, 2560px — 38 ca; kết quả ở `window.E2E_RESULT` |
 
-Chạy e2e tại máy: `npm run serve` rồi mở `http://localhost:8080/tests/e2e.html`.
+Chạy e2e tại máy: `npm start` rồi mở `http://localhost:8080/sandiu/tests/e2e.html`.
 
 ## Ca kiểm thử đầu-cuối (`tests/e2e.html`)
-REQ-12 nạp đủ trang/thư viện dưới thư mục con · REQ-01 trang chủ · REQ-10 điều hướng dưới, không tràn ngang, vùng chạm ≥ 44px, bảng "Thêm" ·
-REQ-02 lọc chủ đề, lời mời đóng góp chủ đề chè · REQ-03 3 cột, tô sáng theo thời gian, bấm câu, trước/sau, bật tắt cột (giữ ≥ 1),
-dừng khi rời trang, **đồng bộ theo mốc t của file âm thanh thật (WAV tạo tại chỗ)**, thiếu file → tự chuyển chạy nhịp ·
-REQ-04 tìm không dấu, tô sáng, ví dụ, lọc nhóm, trạng thái trống · REQ-05 chấm điểm 90/100, nối 28/30, đoán nghĩa, thi đội luân phiên, kỷ lục ·
-REQ-06 ghim, ghim minh họa, đường hành trình, lọc, popup + chỉ đường, **rời bản đồ khi đang zoom không lỗi** ·
-REQ-07 trả lời có nguồn, câu ngoài phạm vi không bịa, chip gợi ý, `#/tro-ly` · REQ-08 chưa cấu hình / nhúng iframe ·
-REQ-09 **QR đối chiếu từng ô với bộ mã hóa chuẩn** = đúng `siteUrl`, đổi đích, 5 học liệu in · REQ-11 trang nguồn, nguồn trong bài ·
-trang 404 · không có lỗi JavaScript.
+REQ-01 trang chủ (1 H1, ảnh, số liệu, thẻ chức năng) · REQ-10 không tràn ngang ở 390px, thanh dưới, menu kéo, tìm nhanh không dấu ·
+REQ-15 biểu tượng SVG, không emoji; 1440px menu trên; **2560px nội dung trải ≥ 75% chiều rộng** · REQ-16 bấm video (trang chủ, thư viện ghi âm) → nạp
+`youtube-nocookie` đúng ID, chưa bấm thì không nạp · REQ-07 trợ lý tải kho tri thức khi mở, trả lời kèm liên kết; trang Hỏi đáp ·
+REQ-12 liên kết QR cũ `#/lan-dieu/<id>`, `#/tu-dien` chuyển sang URL mới · REQ-02 danh sách bài, lọc, trang chủ đề có thanh bên ·
+REQ-03 bảng 3 cột, thanh phát cố định, phát → tô sáng câu chạy tiếp, bấm câu, lặp câu, phát chậm, ẩn cột (giữ ≥ 1), tab ·
+REQ-17 kho nghệ nhân có nguồn · REQ-04 tìm không dấu, lọc nhóm 7 mục, trạng thái trống · REQ-05 4 chế độ, chọn đáp án tô đúng, thi đội ·
+REQ-06 ghim đủ, bấm danh sách mở chú thích, cảnh báo vị trí ước lượng · REQ-08 biểu mẫu/hướng dẫn · REQ-09 QR, đổi đích, 4 học liệu in ·
+REQ-11 bảng tình trạng + nguồn · không có lỗi JavaScript.
+
+**Đã bỏ so với bản 1.0:** ca "đồng bộ theo mốc t của file âm thanh thật (WAV tạo tại chỗ)" — trang bài hát v2 đọc bản ghi từ dữ liệu dựng sẵn
+nên không còn chèn được file thử. Logic thời gian vẫn được kiểm thử đơn vị (`SD.playerTiming`); phát bản ghi thật kiểm tra tay (TC-M03) khi có bài có `media`.
 
 ## Ca kiểm thử thủ công (Chrome thật)
 | Mã | REQ | Bước | Kết quả mong đợi |
 |---|---|---|---|
 | TC-M01 | REQ-01, REQ-10 | Mở trang chủ ở khung 390px, cuộn hết trang | Bố cục 1 cột, chữ đọc rõ, thanh dưới cố định |
-| TC-M02 | REQ-03 | Mở một bài, bấm ▶ | Câu được tô đỏ lần lượt, tự cuộn trong khung lời |
-| TC-M03 | REQ-03 | Bài có bản ghi: **bấm ▶ bằng chuột/ngón tay thật** (Chrome chặn tự phát nên không tự động hóa được) | Nhãn "🎧 Bản ghi", lời chuyển đúng mốc t; hết bài nút trở về ▶ |
+| TC-M02 | REQ-03 | Mở một bài, bấm Phát | Câu được tô vàng lần lượt, tự cuộn |
+| TC-M03 | REQ-03 | Bài có bản ghi trong `media/`: bấm Phát bằng chuột/ngón tay thật | Lời chuyển đúng mốc t; hết bài nút trở về Phát |
 | TC-M04 | REQ-03 | Công cụ `tools/dong-bo-loi.html`: chọn bài, nạp tệp, đánh dấu từng câu | Nút báo "Đã đánh dấu đủ"; đoạn mã sinh ra là JS hợp lệ, đủ mốc t |
-| TC-M05 | REQ-06 | Bản đồ: chạm từng điểm, thử thu phóng | Nền OSM hiện, popup đúng nội dung |
+| TC-M05 | REQ-06 | Bản đồ: chạm từng điểm, thử thu phóng | Nền OSM hiện, chú thích đúng nội dung |
 | TC-M06 | REQ-09 | Quét QR (poster in) bằng điện thoại | Mở đúng trang web công khai |
 | TC-M07 | REQ-12 | Mở bản trên GitHub Pages, chạy `tests/e2e.html` | Tất cả đạt |
+| TC-M08 | REQ-14 | Dán một URL trang bài hát vào Facebook/Zalo; kiểm tra bằng Rich Results Test của Google | Hiện ảnh chia sẻ + tiêu đề; dữ liệu có cấu trúc hợp lệ |
+| TC-M09 | REQ-15 | Xem trang chủ, bài hát, ghi âm ở 390px, 1440px, 2560px | Không bỏ trống hai bên, không tràn ngang, chữ đọc rõ |
+| TC-M10 | REQ-16 | Bấm phát 3 video ở trang Ghi âm | Video phát được; chú thích ảnh ghi đúng tác giả, giấy phép |
 
-## Kết quả lần chạy gần nhất (2026-12-21, Chrome trên Linux)
+## Kết quả lần chạy gần nhất (2026-12-21, Chrome trên Linux, máy chủ thử `/sandiu/`)
 | Bộ | Kết quả |
 |---|---|
-| `npm test` | 13 + 48 + 18 ca — đạt hết |
-| `tests/e2e.html` tại máy (`/sandiu/` qua máy chủ thử, và `npm run serve`) | 37/37 đạt |
-| `tests/e2e.html` trên GitHub Pages (TC-M07) | 37/37 đạt, không lỗi console |
-| TC-M01, TC-M02, TC-M05 (xem giao diện 390px và màn hình máy tính) | Đạt |
-| TC-M03 (phát bản ghi thật bằng cú bấm thật), TC-M04 (công cụ đồng bộ) | Đạt |
-| TC-M06 (quét QR bằng điện thoại thật) | **Chưa làm** — mới đối chiếu từng ô QR với bộ mã hóa chuẩn trong e2e |
-| Mở trực tiếp `index.html` từ ổ đĩa (`file://`) | **Chưa kiểm thử** |
+| `npm test` | dựng 30 trang; 16 + 47 + 10 + 22 ca — đạt hết |
+| `tests/e2e.html` tại máy | 38/38 đạt, không lỗi JavaScript |
+| Đo tràn ngang trang chủ ở 1280 → 2560px (11 độ rộng) | Không tràn |
+| TC-M01, TC-M02, TC-M09 (xem bằng mắt 390px, ~1500px, 2493px) | Đạt |
+| TC-M04 (giao diện công cụ sau khi đổi CSS) | Giao diện hiển thị đúng; chưa thao tác lại với file ghi âm thật |
+| TC-M07 (trên GitHub Pages) | Ghi ở CHANGELOG sau khi đăng |
+| TC-M03 | Không áp dụng — chưa bài nào có bản ghi trong `media/` |
+| TC-M06 (quét QR bằng điện thoại thật), TC-M08, TC-M10 (phát video YouTube thật) | **Chưa làm** |

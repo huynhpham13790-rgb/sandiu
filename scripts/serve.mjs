@@ -1,22 +1,27 @@
-// REQ-12, REQ-13: máy chủ thử tại máy — chạy được dưới mọi đường dẫn, không cache.
-// Máy chủ thử tại máy (không cache, để luôn thấy bản mới). Chạy: npm run serve  →  http://localhost:8080
+// REQ-12, REQ-13: máy chủ thử tại máy — phục vụ _site/ dưới /sandiu/ (giống GitHub Pages), không cache.
+// Chạy: npm run build && npm run serve  →  http://localhost:8080/sandiu/
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "_site");
 const PORT = Number(process.env.PORT || 8080);
+const BASE = "/sandiu/";
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8",
-  ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".json": "application/json", ".md": "text/markdown; charset=utf-8",
-  ".mp3": "audio/mpeg", ".m4a": "audio/mp4", ".wav": "audio/wav", ".mp4": "video/mp4", ".webm": "video/webm" };
+  ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".json": "application/json",
+  ".xml": "application/xml", ".txt": "text/plain; charset=utf-8", ".mp3": "audio/mpeg", ".m4a": "audio/mp4", ".wav": "audio/wav", ".mp4": "video/mp4", ".webm": "video/webm" };
+if (!fs.existsSync(ROOT)) { console.error("Chưa có _site/ — chạy: npm run build"); process.exit(1); }
 http.createServer((req, res) => {
   let p = decodeURIComponent(new URL(req.url, "http://x").pathname);
+  if (!p.startsWith(BASE)) { res.writeHead(302, { Location: BASE }); return res.end(); }
+  p = p.slice(BASE.length - 1);
   if (p.endsWith("/")) p += "index.html";
-  const file = path.join(ROOT, path.normalize(p));
+  let file = path.join(ROOT, path.normalize(p));
   if (!file.startsWith(ROOT)) { res.writeHead(403); return res.end(); }
+  if (fs.existsSync(file) && fs.statSync(file).isDirectory()) { res.writeHead(301, { Location: req.url.replace(/\/?$/, "/") }); return res.end(); }
   fs.readFile(file, (err, data) => {
-    if (err) { res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" }); return res.end("Không tìm thấy"); }
-    res.writeHead(200, { "Content-Type": TYPES[path.extname(file)] || "application/octet-stream", "Cache-Control": "no-store" });
-    res.end(data);
+    const send = (code, f, d) => { res.writeHead(code, { "Content-Type": TYPES[path.extname(f)] || "application/octet-stream", "Cache-Control": "no-store" }); res.end(d); };
+    if (err) return fs.readFile(path.join(ROOT, "404.html"), (e2, d2) => send(404, "x.html", e2 ? "Không tìm thấy" : d2));
+    send(200, file, data);
   });
-}).listen(PORT, "127.0.0.1", () => console.log(`Đang chạy: http://localhost:${PORT}  (kiểm thử: http://localhost:${PORT}/tests/e2e.html)`));
+}).listen(PORT, "127.0.0.1", () => console.log(`Đang chạy: http://localhost:${PORT}${BASE}  (kiểm thử: http://localhost:${PORT}${BASE}tests/e2e.html)`));

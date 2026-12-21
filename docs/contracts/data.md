@@ -18,6 +18,7 @@ trường `source` là mã trong `SD.sources`.
 ## `SD.sources` — `{ S1: { title, publisher, date, url } }`
 
 ## `SD.themes` — `[{ id, name, icon, desc, note? }]`
+`icon` là tên biểu tượng Lucide trong `assets/vendor/lucide/icons/` (từ v2.0 không dùng emoji — REQ-15).
 `note` bắt buộc khi chủ đề chưa có bài.
 
 ## `SD.songs`
@@ -37,8 +38,23 @@ Quy tắc: `pa`, `vn` bắt buộc; `t` có cho **tất cả** câu hoặc khôn
 `{ q, options: [4 chuỗi khác nhau], answer: 0..3, explain, source }`
 
 ## `SD.placeTypes`, `SD.mapCenter`, `SD.places`, `SD.journey`, `SD.placeGaps`
-`places`: `{ id, name, type, lat, lng, status, source, desc, songs: [id bài] }` — tọa độ trong vùng Thái Nguyên.
-Chỉ ghim cấp xóm/địa điểm công cộng (không ghim nhà riêng).
+`places`: `{ id, name, type, lat, lng, status, source, desc, songs: [id bài], photo?: "<khóa SD.photos>" }` — tọa độ trong vùng Thái Nguyên.
+Chỉ ghim cấp xóm/địa điểm công cộng (không ghim nhà riêng). `status: "minh-hoa"` = vị trí ước lượng (ghim nét đứt).
+`placeGaps`: `{ type, text, source? }` — lời mời đóng góp cho loại điểm chưa có tọa độ.
 
 ## `SD.knowledge`, `SD.smallTalk`
-`knowledge`: `{ id, q: [câu hỏi mẫu], kw: [từ khóa/cụm từ], a: "trả lời", src: [mã nguồn], link?: "#/…" }`
+`knowledge`: `{ id, q: [câu hỏi mẫu], kw: [từ khóa/cụm từ], a: "trả lời", src: [mã nguồn], link?: "<đường dẫn tương đối>" }`
+`link` (từ v2.0, ADR-004): `""` (trang chủ), `"<mục>/"`, `"lan-dieu/<chủ đề>/"` hoặc `"bai-hat/<id>/"` — có thể thêm `#neo`.
+
+## `SD.artisans` (`data/artisans.js`, từ v2.0 — REQ-17)
+`{ id, name, born?, place, role, facts: [chuỗi], quote?, songs: [id bài], source: [mã nguồn], status }`
+Chỉ đưa thông tin nghệ nhân **đã được báo chí / cổng thông tin công bố**. Ảnh chân dung chỉ dùng khi có sự đồng ý.
+
+## `SD.photos`, `SD.videos` (`data/media.js`, từ v2.0 — REQ-16, ADR-005)
+`photos`: `{ "<khóa>": { src, srcSmall?, w, h, alt, caption?, author, license, licenseUrl, page } }`
+— file WebP trong `assets/img/photos/`; `license` ∈ CC0, Public domain, CC BY x.x, CC BY-SA x.x, Unsplash/Pexels License.
+Khóa trang web đang dùng: `hero`, `tea`, `tea-2`, `landscape`, `museum`, `culture`, `artifact`; khi có ảnh được phép có thể thêm
+`people`, `costume`, `performance`, `festival` (trang tự ưu tiên các khóa này).
+`videos`: `{ id: "<ID YouTube 11 ký tự>", title, channel, published: "YYYY-MM-DD", duration?, region, performers?, content?,
+start: giây, end?: giây, verified: bool, featured?: bool, song?: "<id bài>" }` — chỉ **nhúng**, không tải về.
+`region` chứa "Nam Hòa"/"Đồng Hỷ"/"Thái Nguyên" quyết định nhóm hiển thị ở `ghi-am/`.

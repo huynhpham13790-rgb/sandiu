@@ -7,14 +7,14 @@
 window.SD = window.SD || {};
 
 SD.themes = [
-  { id: "que-huong", name: "Hát mừng quê hương", icon: "🏡",
+  { id: "que-huong", name: "Hát mừng quê hương", icon: "house",
     desc: "Ca ngợi quê hương, đất nước, mừng xuân, mừng nhà mới, nếp nhà hiếu khách." },
-  { id: "lao-dong", name: "Hát khi hái chè & lao động", icon: "🍃",
+  { id: "lao-dong", name: "Hát khi hái chè & lao động", icon: "sprout",
     desc: "Tiếng hát trong lao động sản xuất (trụ soọng cô) — xua tan mệt nhọc trên nương đồi.",
     note: "Chưa tìm thấy bài hát hái chè của Nam Hòa đã được công bố. Mời nghệ nhân, bà con gửi bản ghi ở mục Đóng góp." },
-  { id: "giao-duyen", name: "Hát giao duyên", icon: "💞",
+  { id: "giao-duyen", name: "Hát giao duyên", icon: "heart",
     desc: "Hát đối đáp nam nữ — linh hồn của Soọng cô: làm quen, mời trầu, tỏ tình, hẹn ước." },
-  { id: "dam-cuoi", name: "Hát đám cưới & nghi lễ", icon: "🎎",
+  { id: "dam-cuoi", name: "Hát đám cưới & nghi lễ", icon: "flower-2",
     desc: "Sênh ca chíu cô — hát đối đáp giữa hai họ trong lễ cưới, kính dâng tổ tiên." }
 ];
 

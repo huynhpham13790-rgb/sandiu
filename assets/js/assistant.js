@@ -73,6 +73,21 @@
 
   /* ---------- Khung chat ---------- */
   var ui = {};
+  function ROOT() { return (document.body && document.body.getAttribute("data-root")) || ""; }
+  /* Kho tri thức chỉ tải khi mở trợ lý lần đầu (trang nhẹ hơn) */
+  function need(cb) {
+    if (SD.knowledge && SD.sources) return cb();
+    var files = [];
+    if (!SD.sources) files.push("data/sources.js");
+    if (!SD.knowledge) files.push("data/knowledge.js");
+    var left = files.length;
+    files.forEach(function (f) {
+      var s = document.createElement("script"); s.src = ROOT() + f;
+      s.onload = function () { if (--left === 0) cb(); };
+      s.onerror = function () { addMsg("bot", "Không tải được kho tri thức. Kiểm tra kết nối mạng rồi thử lại."); };
+      document.head.appendChild(s);
+    });
+  }
   function addMsg(kind, html) {
     var m = document.createElement("div");
     m.className = "msg " + kind; m.innerHTML = html;
@@ -95,9 +110,9 @@
     var html = U.esc(r.text);
     if (r.entry) {
       html += U.sourceLine(r.entry.src);
-      if (r.entry.link) html += '<a class="msg-link" href="' + U.esc(r.entry.link) + '" data-close-assistant-mobile>Xem trong trang →</a>';
+      if (r.entry.link) html += '<a class="msg-link" href="' + ROOT() + U.esc(r.entry.link) + '" data-close-assistant-mobile>Xem trong trang →</a>';
     } else if (r.type === "none") {
-      html += '<a class="msg-link" href="#/dong-gop" data-close-assistant-mobile>Gửi đóng góp →</a>';
+      html += '<a class="msg-link" href="' + ROOT() + 'dong-gop/" data-close-assistant-mobile>Gửi đóng góp →</a>';
     }
     addMsg("bot", html);
     suggest(r.alternatives && r.alternatives.length ? r.alternatives : A.starters(4));
@@ -106,11 +121,14 @@
   A.open = function () {
     if (!ui.box) return;
     ui.box.hidden = false;
-    if (!ui.greeted) {
-      ui.greeted = true;
-      addMsg("bot", "Xin chào! Mình là trợ lý Soọng cô 👋\nMình trả lời dựa trên tư liệu đã có nguồn về hát Soọng cô, người Sán Dìu và các nghệ nhân Nam Hòa. Bạn muốn hỏi gì?");
-      suggest(A.starters(5));
-    }
+    need(function () {
+      if (!ui.greeted) {
+        ui.greeted = true;
+        addMsg("bot", "Xin chào! Mình là trợ lý Soọng Cô.\nMình trả lời dựa trên tư liệu đã có nguồn về hát Soọng Cô, người Sán Dìu và các nghệ nhân Nam Hòa. Bạn muốn hỏi gì?");
+        suggest(A.starters(5));
+      }
+      ui.ready = true;
+    });
     setTimeout(function () { ui.input.focus(); }, 50);
   };
   A.close = function () { if (ui.box) ui.box.hidden = true; };
@@ -119,7 +137,7 @@
     ui.box = U.$("#assistant"); ui.log = U.$("#assistant-log"); ui.suggest = U.$("#assistant-suggest");
     ui.form = U.$("#assistant-form"); ui.input = U.$("#assistant-input");
     if (!ui.box) return;
-    ui.form.addEventListener("submit", function (e) { e.preventDefault(); var v = ui.input.value; ui.input.value = ""; ask(v); });
+    ui.form.addEventListener("submit", function (e) { e.preventDefault(); var v = ui.input.value; ui.input.value = ""; need(function () { ask(v); }); });
     document.addEventListener("click", function (e) {
       var t = e.target.closest ? e.target.closest("[data-open-assistant],[data-close-assistant],[data-close-assistant-mobile]") : null;
       if (!t) return;
@@ -129,4 +147,5 @@
     });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !ui.box.hidden) A.close(); });
   };
+  if (typeof document !== "undefined" && document.getElementById("assistant")) A.init();
 })();

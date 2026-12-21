@@ -1,5 +1,39 @@
 # Nhật ký thay đổi
 
+## [2.0.0] — 2026-12-21
+Làm lại theo góp ý: giao diện ngang trang mẫu của thầy, chuẩn SEO, bỏ icon emoji, thêm ảnh – giọng hát – vị trí thật.
+
+### Thay đổi lớn
+- **Nhiều trang dựng sẵn** thay cho một trang dùng `#/` (ADR-004): `scripts/build.mjs` sinh 30 trang vào `_site/`, mỗi bài hát một URL
+  `bai-hat/<id>/`. GitHub Actions kiểm thử → dựng → đăng (`.github/workflows/pages.yml`). Liên kết/QR cũ dạng `#/…` tự chuyển sang URL mới.
+- **Giao diện mới** (REQ-15): màu chàm – đỏ – vàng, họa tiết thổ cẩm vẽ SVG, chữ Playfair Display + Be Vietnam Pro, biểu tượng Lucide;
+  trang chủ kiểu cổng di sản (ảnh lớn, số liệu, thẻ có ảnh); kho làn điệu có thanh bên Chủ đề / Địa phương / Tư liệu; trang bài có tab
+  Học từng câu / Nghe bản ghi thật / Bản dịch & chú giải / Nguồn tư liệu, bảng 3 cột tô vàng câu đang học, nút nghe lại – lặp câu – phát chậm,
+  thanh phát cố định. Màn hình rộng ≥ 1700px: khung giãn 84% chiều rộng (không còn bỏ trống hai bên).
+- **SEO** (REQ-14): title/mô tả riêng từng trang, canonical, Open Graph + ảnh chia sẻ 1200×630, JSON-LD, sitemap, robots, trang 404, Hỏi đáp (FAQPage).
+
+### Thêm
+- **Thư viện ghi âm** (REQ-16, REQ-17): 16 video YouTube công khai (7 Nam Hòa, 4 Đồng Hỷ, 1 Thái Nguyên, 4 vùng khác), nhúng chế độ không cookie,
+  chỉ nạp khi bấm. **Kho nghệ nhân** (4 người, theo báo chí/cổng thông tin xã).
+- **7 ảnh thật** giấy phép tự do từ Wikimedia Commons (CC0 / CC BY-SA), WebP, ghi tác giả – giấy phép – nơi chụp dưới mỗi ảnh và ở trang Nguồn.
+- Bản đồ: điểm CLB Soọng cô Tam Thái (CLB đầu tiên của tỉnh, 2011) theo Báo Thái Nguyên; số liệu 183 ha chè Nam Hòa (nguồn S11, S12).
+- Tìm kiếm toàn trang (không dấu); trang Từ điển, Hỏi đáp dựng sẵn từng mục (có liên kết riêng).
+- Kiểm thử `tests/check-site.mjs` (SEO, liên kết, emoji, ảnh); e2e viết lại cho nhiều trang, thêm ca 1440px/2560px.
+
+### Sửa (phát hiện khi kiểm thử)
+- Tràn ngang thanh menu ở 1141–1300px và 1440px → điểm chuyển menu điện thoại 1300px, ô tìm co giãn.
+- Video ở trang chủ không bấm được (thiếu `video.js`).
+- Chú thích ảnh đè lên chữ ở đầu trang trên điện thoại.
+- Mô tả/tiêu đề trang bài quá dài cho kết quả tìm kiếm → tự cắt ≤ 160 / ≤ 70 ký tự.
+- Nguồn của nghệ nhân Vi Thị Chanh ghi nhầm (S2 → S1).
+
+### Gỡ bỏ
+- `index.html` một trang, `assets/css/style.css`, `assets/js/pages/{home,library,sources}.js`, bộ định tuyến `#/`, ảnh `og.png`.
+
+### Còn thiếu (xem `docs/content-status.md`)
+- Chưa có ảnh tự do nào chụp người Sán Dìu hát Soọng Cô ở Nam Hòa; ảnh đồi chè là vùng chè Thái Nguyên khác (đã ghi rõ).
+- Video chưa được nghe lại để chọn đoạn 30–60 giây và khớp với lời trong kho; 3 điểm xóm vẫn là vị trí ước lượng.
+
 ## [1.0.0] — 2026-12-21
 Phiên bản đầu tiên, đủ 9 chức năng trong `note sản phẩm.docx`.
 

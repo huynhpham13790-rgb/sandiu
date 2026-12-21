@@ -10,3 +10,14 @@
 - **Tự phát âm thanh** bị Chrome chặn khi không có thao tác người dùng (kể cả tắt tiếng trong iframe) → e2e kiểm tra đồng bộ bằng tua `currentTime`;
   phát thật kiểm thử tay bằng cú bấm thật (TC-M03, đạt).
 - **Máy chủ thử** `python -m http.server` khiến Chrome dùng JS cũ trong cache → dùng máy chủ gửi `Cache-Control: no-store` khi kiểm thử (`npm run serve`).
+- **2026-12-21 · Phản hồi bản 1.0** ("nhìn xấu, chán, chưa chuẩn SEO, icon giống AI, chưa có ảnh/giọng/vị trí thật", màn hình rộng bỏ trống hai bên;
+  thầy gửi 2 ảnh mẫu). → ADR-004 (dựng sẵn nhiều trang cho SEO), ADR-005 (media thật có giấy phép, bỏ emoji → Lucide), khung giãn 84vw trên màn hình ≥ 1700px.
+  Ảnh mẫu của thầy có vẻ do AI tạo và có chữ Hán chưa kiểm chứng → **làm theo bố cục, không chép ảnh/chữ**.
+- **Ảnh thật:** tìm trên Wikimedia Commons, Flickr, Unsplash, Pexels — không có ảnh tự do nào chụp Soọng Cô/người Sán Dìu Nam Hòa
+  (một ảnh trong thể loại "San Diu people" thực ra là trẻ em Tày → không dùng). Dùng ảnh vùng chè/cảnh quan Thái Nguyên, ghi rõ nơi chụp.
+- **Giọng thật:** không có bản ghi giấy phép tự do → nhúng video YouTube công khai (chế độ không cookie, chỉ nạp khi bấm). 16 video, kiểm tra oEmbed.
+  Video tiêu đề có tên chủ nhà riêng → không đưa vào.
+- **Tọa độ:** OSM không có điểm xóm nào trong xã Nam Hòa. Vị trí nhà văn hóa Na Quán/Chí Son tìm được qua tìm kiếm Google Maps không chính thức → giữ lại,
+  chờ người dùng xác nhận thủ công trước khi đưa lên repo công khai.
+- **Tràn ngang ở 1141–1300px và 1440px** (thanh menu trên quá dài) — e2e phát hiện. Đổi điểm chuyển sang menu điện thoại thành 1300px; ô tìm co giãn; nút trợ lý chỉ còn biểu tượng dưới 1580px.
+- **Video ở trang chủ không bấm được** — `video.js` chỉ được nạp ở trang ghi âm/bài hát → nạp ở mọi trang (một lần).

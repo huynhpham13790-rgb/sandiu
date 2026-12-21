@@ -61,6 +61,18 @@ SD.sources = {
     publisher: "Dân tộc & Thời đại (Thời báo Tài chính Việt Nam)",
     date: "26/12/2023",
     url: "https://dttg.thoibaotaichinhvietnam.vn/hat-soong-co-tinh-than-va-tri-tue-cua-nguoi-dan-toc-san-diu-142285.html"
+  },
+  S11: {
+    title: "Bảo tồn, phát huy giá trị văn hóa phi vật thể hát Soọng cô",
+    publisher: "Báo và Phát thanh, Truyền hình Thái Nguyên",
+    date: "11/2023",
+    url: "https://baothainguyen.vn/van-hoa/202311/bao-ton-phat-huy-gia-tri-van-hoa-phi-vat-the-hat-soong-co-33502fa"
+  },
+  S12: {
+    title: "Nam Hòa khai thác lợi thế từ nông nghiệp",
+    publisher: "Báo và Phát thanh, Truyền hình Thái Nguyên",
+    date: "11/2023",
+    url: "https://baothainguyen.vn/kinh-te/202311/nam-hoa-khai-thac-loi-the-tu-nong-nghiep-23c1ba6/"
   }
 };
 

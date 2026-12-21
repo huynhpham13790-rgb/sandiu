@@ -1,7 +1,8 @@
 # Hướng dẫn cập nhật nội dung (dành cho giáo viên)
 
 Không cần biết lập trình: chỉ sửa các file trong thư mục `data/` bằng trình soạn thảo bất kỳ
-(trên GitHub: mở file → biểu tượng ✏️ → sửa → **Commit changes**). Web cập nhật sau 1–2 phút.
+(trên GitHub: mở file → biểu tượng bút chì → sửa → **Commit changes**). GitHub tự kiểm thử, dựng lại và đăng web sau 2–3 phút
+(xem tiến trình ở thẻ **Actions** của repo; nếu dấu ✗ đỏ nghĩa là dữ liệu có lỗi — mở lần chạy đó để xem dòng báo lỗi).
 
 > Giữ nguyên dấu ngoặc kép `"…"`, dấu phẩy cuối mỗi dòng, và dấu `{ }` `[ ]`. Sau khi sửa trên máy, chạy `npm test` để kiểm tra lỗi.
 
@@ -40,7 +41,24 @@ Chỉ ghim nhà văn hóa, điểm sinh hoạt chung — không ghim nhà riêng
 
 ## 6. Câu hỏi trắc nghiệm, trợ lý
 - `data/quiz.js`: mỗi câu có 4 lựa chọn, `answer` là số thứ tự đáp án đúng **tính từ 0** (A=0, B=1, C=2, D=3).
-- `data/knowledge.js`: thêm mục `{ id, q: [câu hỏi mẫu], kw: [từ khóa], a: "trả lời", src: ["S…"] }` cho câu hỏi hay gặp.
+- `data/knowledge.js`: thêm mục `{ id, q: [câu hỏi mẫu], kw: [từ khóa], a: "trả lời", src: ["S…"], link: "ban-do/" }` cho câu hỏi hay gặp
+  (mỗi mục cũng tự thành một câu ở trang **Hỏi đáp**). `link` là đường dẫn trang trong web, ví dụ `"bai-hat/mung-nha-moi/"`.
 
 ## 7. Địa chỉ web & QR
 Nếu đổi tên miền, sửa `siteUrl` trong `data/config.js` — mã QR và poster tự cập nhật.
+
+## 8. Video giọng hát thật (YouTube)
+Trong `data/media.js`, thêm một mục vào `SD.videos`:
+`{ id: "<11 ký tự sau watch?v=>", title, channel, published: "2025-11-07", region: "Nam Hòa, Thái Nguyên", content, start: 0, verified: false }`.
+- Sau khi **nghe lại**, ghi `start`/`end` (giây) là đoạn hát rõ nhất 30–60 giây và đổi `verified: true`.
+- Nếu lời hát trong video trùng một bài trong kho, ghi `song: "<id bài>"` → video hiện ngay trong trang bài đó.
+- `featured: true` để đưa lên trang chủ. Không dùng video có tên/địa chỉ nhà riêng trong tiêu đề khi chưa được phép.
+
+## 9. Ảnh
+Chỉ dùng ảnh **tự chụp (được người trong ảnh đồng ý)** hoặc ảnh có giấy phép tự do (CC0, CC BY, CC BY-SA). Không dùng ảnh do AI tạo.
+1. Thu nhỏ ảnh còn rộng 1600px và một bản 800px, lưu WebP vào `assets/img/photos/` (tên không dấu).
+2. Thêm vào `SD.photos` trong `data/media.js`: `src`, `srcSmall`, `w`, `h`, `alt` (mô tả ảnh), `caption` (nơi chụp), `author`, `license`, `licenseUrl`, `page`.
+3. Đặt khóa `people` / `performance` / `costume` để ảnh tự hiện ở trang chủ, trang Ghi âm, Nghệ nhân.
+
+## 10. Xem thử trên máy trước khi đẩy lên
+Cần Node.js ≥ 20: `npm start` (dựng + chạy) → mở `http://localhost:8080/sandiu/`. `npm test` để kiểm tra toàn bộ.

@@ -1,8 +1,19 @@
 // REQ-11, REQ-02, REQ-04, REQ-05, REQ-06, REQ-07 — Kiểm tra hợp đồng dữ liệu (docs/contracts/data.md)
-import { load, test, eq, ok, done } from "./lib/load.mjs";
+import fs from "node:fs";
+import { load, test, eq, ok, done, ROOT } from "./lib/load.mjs";
 const SD = load();
 const STATUS = Object.keys(SD.statusLabels);
 const srcOk = (id) => !!SD.sources[id];
+/* Đường dẫn nội bộ tương đối (ADR-004): "" | "<mục>/" | "bai-hat/<id>/" | "lan-dieu/<chủ đề>/" */
+const SECTIONS = ["lan-dieu", "ghi-am", "nghe-nhan", "tu-dien", "hoc-doi-dap", "ban-do", "hoi-dap", "dong-gop", "hoc-lieu", "nguon"];
+const PAGE_OK = (l) => {
+  const m = String(l).replace(/#.*$/, "").split("/").filter(Boolean);
+  if (!m.length) return true;
+  if (!/\/(#.*)?$/.test(l)) return false;
+  if (m[0] === "bai-hat") return m.length === 2 && SD.songs.some((s) => s.id === m[1]);
+  if (m[0] === "lan-dieu" && m[1]) return m.length === 2 && SD.themes.some((t) => t.id === m[1]);
+  return m.length === 1 && SECTIONS.includes(m[0]);
+};
 console.log("\nKiểm tra dữ liệu data/*.js");
 
 test("config có siteUrl tuyệt đối kết thúc bằng /", () => ok(/^https:\/\/.+\/$/.test(SD.config.siteUrl)));
@@ -66,6 +77,7 @@ test("địa điểm: tọa độ trong vùng Thái Nguyên, loại hợp lệ, 
     ok(SD.placeTypes.some((t) => t.id === p.type), "loại: " + p.id);
     ok(srcOk(p.source) && STATUS.includes(p.status), "nguồn: " + p.id);
     for (const sid of p.songs || []) ok(SD.songs.some((s) => s.id === sid), "bài liên kết: " + sid);
+    if (p.photo) ok(SD.photos[p.photo], "ảnh: " + p.id);
   }
   for (const id of SD.journey) ok(SD.places.some((p) => p.id === id), "hành trình: " + id);
 });
@@ -75,11 +87,39 @@ test("kho tri thức: id duy nhất, có câu hỏi mẫu, từ khóa, trả l�
   for (const k of SD.knowledge) {
     ok(k.q.length && k.kw.length && k.a.length > 20, k.id);
     for (const s of k.src) ok(srcOk(s), k.id + " nguồn " + s);
-    if (k.link) ok(/^#\//.test(k.link), k.id + " link");
+    if (k.link) ok(PAGE_OK(k.link), k.id + " link " + k.link);
   }
 });
 test("không có lời Sán Dìu nào bị đánh dấu 'minh-hoa' (ADR-003: không bịa lời)", () => {
   for (const s of SD.songs) ok(s.status !== "minh-hoa", s.id);
   for (const e of SD.dictionary) ok(e.status !== "minh-hoa", e.word);
+});
+test("REQ-17 nghệ nhân: id duy nhất, có tên, vai trò, nguồn hợp lệ + trạng thái; bài liên kết tồn tại", () => {
+  const ids = SD.artisans.map((a) => a.id);
+  eq(new Set(ids).size, ids.length, "trùng id");
+  for (const a of SD.artisans) {
+    ok(a.name && a.role && a.facts && a.facts.length, a.id);
+    ok(a.source.length && a.source.every(srcOk) && STATUS.includes(a.status), "nguồn: " + a.id);
+    for (const sid of a.songs || []) ok(SD.songs.some((s) => s.id === sid), "bài: " + sid);
+  }
+});
+test("REQ-16 video (ADR-005): ID YouTube hợp lệ, không trùng, có tiêu đề, kênh, vùng, ngày đăng; bài liên kết tồn tại", () => {
+  const ids = SD.videos.map((v) => v.id);
+  eq(new Set(ids).size, ids.length, "trùng video");
+  for (const v of SD.videos) {
+    ok(/^[A-Za-z0-9_-]{11}$/.test(v.id), "id: " + v.id);
+    ok(v.title && v.channel && v.region && /^\d{4}-\d{2}-\d{2}$/.test(v.published), "thông tin: " + v.id);
+    ok(typeof v.verified === "boolean", "verified: " + v.id);
+    if (v.song) ok(SD.songs.some((s) => s.id === v.song), "bài: " + v.song);
+  }
+});
+test("REQ-16 ảnh (ADR-005): file có thật trong assets/img/photos/, có alt, tác giả, giấy phép tự do, trang gốc", () => {
+  for (const [k, p] of Object.entries(SD.photos)) {
+    ok(/^assets\/img\/photos\/[a-z0-9-]+\.(webp|jpg)$/.test(p.src) && fs.existsSync(ROOT + "/" + p.src), "file: " + k);
+    if (p.srcSmall) ok(fs.existsSync(ROOT + "/" + p.srcSmall), "file nhỏ: " + k);
+    ok(p.alt && p.author && p.w > 0 && p.h > 0, "thông tin: " + k);
+    ok(/^(CC0|Public domain|CC BY(-SA)? [0-9.]+|Unsplash License|Pexels License)$/.test(p.license), "giấy phép: " + k + " " + p.license);
+    ok(/^https:\/\//.test(p.licenseUrl) && /^https:\/\//.test(p.page), "link: " + k);
+  }
 });
 done("validate-data");

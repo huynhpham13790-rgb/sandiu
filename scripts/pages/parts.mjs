@@ -1,0 +1,95 @@
+// REQ-02, REQ-03, REQ-15, REQ-16 — Mảnh giao diện dùng chung khi dựng trang.
+import { esc, icon, photo } from "../lib/site.mjs";
+
+/* Ảnh đầu tiên có trong data/media.js trong danh sách khóa */
+export function pick(SD, keys) { return keys.find((k) => (SD.photos || {})[k]) || null; }
+
+export const REGIONS = [
+  { id: "nam-hoa", name: "Nam Hòa", sub: "Thái Nguyên", test: (s) => !!s.isNamHoa },
+  { id: "luc-ngan", name: "Lục Ngạn", sub: "Bắc Giang", test: (s) => /Lục Ngạn/.test(s.region) },
+  { id: "chua-ro-noi", name: "Chưa rõ nơi sưu tầm", sub: "", test: (s) => !s.isNamHoa && !/Lục Ngạn/.test(s.region) }
+];
+export const regionOf = (s) => REGIONS.find((r) => r.test(s));
+
+/* Bảng lời 3 cột: Chữ gốc – Phiên âm – Dịch nghĩa (REQ-03) */
+export function lyricTable(SD, song, { interactive = true } = {}) {
+  const lines = SD.util.songLines(song);
+  let i = 0;
+  const rows = [];
+  for (const l of lines) {
+    if (l.first && l.partLabel) rows.push(`<tr class="part"><td colspan="3">${esc(l.partLabel)}</td></tr>`);
+    rows.push(`<tr class="lrow" data-i="${i}"${interactive ? ' tabindex="0"' : ""}>
+      <td class="sd${l.sd ? " has" : ""}">${l.sd ? esc(l.sd) : "Chữ gốc chờ nghệ nhân số hóa"}</td>
+      <td class="pa">${esc(l.pa)}${interactive ? `<button type="button" class="say" data-say="${i}" aria-label="Đọc câu này bằng giọng máy" title="Giọng máy đọc theo chữ quốc ngữ — chỉ tham khảo">${icon("volume-2")}</button>` : ""}</td>
+      <td class="vn">${esc(l.vn)}</td></tr>`);
+    i++;
+  }
+  return `<div class="ltable-wrap"><table class="ltable" id="${interactive ? "lyrics" : ""}">
+    <thead><tr><th scope="col">Chữ gốc Sán Dìu</th><th scope="col">Phiên âm Sán Dìu</th><th scope="col">Dịch nghĩa tiếng Việt</th></tr></thead>
+    <tbody>${rows.join("")}</tbody></table></div>`;
+}
+
+/* Thẻ video YouTube — chỉ nạp khi bấm (youtube-nocookie), ADR-005 */
+export function ytFacade(v, { start } = {}) {
+  const s = start != null ? start : (v.start || 0);
+  return `<div class="yt" data-yt="${esc(v.id)}" data-start="${s}">
+    <button type="button" style="background-image:url('https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg')" aria-label="Phát video: ${esc(v.title)}">
+      <span class="play">${icon("play")}</span><span class="cap">${esc(v.title)}</span></button></div>`;
+}
+export function videoCard(SD, v, R = "") {
+  const song = v.song && SD.songs.find((s) => s.id === v.song);
+  return `<article class="vcard" id="v-${esc(v.id)}">${ytFacade(v)}
+    <div class="body"><h3>${esc(v.title)}</h3>
+      <p class="meta">${icon("map-pin")} ${esc(v.region)}${v.performers ? " · " + esc(v.performers) : ""}</p>
+      ${v.content ? `<p class="small muted" style="margin:0">${esc(v.content)}</p>` : ""}
+      <div class="row"><span class="badge info">${icon("video")} ${esc(v.channel)}</span>${v.published ? `<span class="badge info">${esc(v.published)}</span>` : ""}
+      ${song ? `<a class="badge ok" href="${R}bai-hat/${song.id}/">Có lời: ${esc(song.title)}</a>` : ""}
+      <a class="badge" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener" style="background:var(--paper);color:var(--navy)">${icon("external-link")} YouTube</a></div>
+    </div></article>`;
+}
+export function videoLd(v) {
+  return {
+    "@context": "https://schema.org", "@type": "VideoObject", name: v.title,
+    description: v.content || v.title, thumbnailUrl: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`,
+    uploadDate: /^\d{4}-\d{2}-\d{2}$/.test(v.published || "") ? v.published : undefined,
+    embedUrl: `https://www.youtube-nocookie.com/embed/${v.id}`, contentUrl: `https://www.youtube.com/watch?v=${v.id}`,
+    publisher: { "@type": "Organization", name: v.channel }
+  };
+}
+
+/* Thanh bên chàm (theo trang mẫu): Chủ đề / Địa phương / Tư liệu */
+export function songSidebar(SD, R, current) {
+  const themeCount = (id) => SD.songs.filter((s) => s.theme === id).length;
+  const regionCount = (r) => SD.songs.filter(r.test).length;
+  return `<aside class="side" aria-label="Danh mục làn điệu"><div class="side-in">
+    <form class="side-search" role="search" action="${R}tim-kiem/"><label class="sr" for="q-side">Tìm làn điệu</label>${icon("search")}<input id="q-side" name="q" type="search" placeholder="Tìm làn điệu…" data-filter-songs></form>
+    <h2>Chủ đề</h2>
+    <a href="${R}lan-dieu/"${current === "all" ? ' aria-current="page"' : ""}>${icon("list-music")}<span>Tất cả làn điệu</span><span class="count">${SD.songs.length}</span></a>
+    ${SD.themes.map((t) => `<a href="${R}lan-dieu/${t.id}/"${current === t.id ? ' aria-current="page"' : ""}>${icon(t.icon)}<span>${esc(t.name)}</span><span class="count">${themeCount(t.id)}</span></a>`).join("")}
+    <hr><h2>Địa phương</h2>
+    ${REGIONS.filter((r) => regionCount(r)).map((r) => `<a href="${R}lan-dieu/${r.id}/"${current === r.id ? ' aria-current="page"' : ""}>${icon("map-pin")}<span>${esc(r.name)}</span>${r.sub ? `<span class="pill">${esc(r.sub)}</span>` : `<span class="count">${regionCount(r)}</span>`}</a>`).join("")}
+    <hr><h2>Tư liệu &amp; học tập</h2>
+    <a href="${R}hoc-doi-dap/">${icon("gamepad-2")}<span>Học hát đối đáp</span></a>
+    <a href="${R}nghe-nhan/">${icon("users")}<span>Kho nghệ nhân</span></a>
+    <a href="${R}ghi-am/">${icon("headphones")}<span>Thư viện ghi âm</span></a>
+    <a href="${R}tu-dien/">${icon("book-a")}<span>Từ điển Sán Dìu – Việt</span></a>
+    <a href="${R}hoc-lieu/">${icon("printer")}<span>Học liệu in</span></a>
+  </div></aside>`;
+}
+export function themeChips(SD, R, current) {
+  return `<nav class="chips mobile-chips" aria-label="Chủ đề">
+    <a class="chip" href="${R}lan-dieu/"${current === "all" ? ' aria-current="page"' : ""}>Tất cả</a>
+    ${SD.themes.map((t) => `<a class="chip" href="${R}lan-dieu/${t.id}/"${current === t.id ? ' aria-current="page"' : ""}>${icon(t.icon)}${esc(t.name)}</a>`).join("")}
+    ${REGIONS.filter((r) => SD.songs.some(r.test)).map((r) => `<a class="chip" href="${R}lan-dieu/${r.id}/"${current === r.id ? ' aria-current="page"' : ""}>${icon("map-pin")}${esc(r.name)}</a>`).join("")}
+  </nav>`;
+}
+export function songCard(SD, s, R) {
+  const t = SD.themes.find((x) => x.id === s.theme);
+  const hasVideo = (SD.videos || []).some((v) => v.song === s.id);
+  const img = s.photo && SD.photos[s.photo];
+  return `<a class="scard" href="${R}bai-hat/${s.id}/" data-title="${esc(SD.util.fold(s.title + " " + s.parts[0].lines[0].pa))}">
+    <div class="thumb${img ? " has-img" : ""}">${img ? photo(SD, s.photo, { rel: R, sizes: "112px" }) : ""}${icon(t ? t.icon : "music")}</div>
+    <div class="body"><h3>${esc(s.title)}</h3><p class="first">“${esc(s.parts[0].lines[0].pa)}…”</p>
+      <div class="row">${s.isNamHoa ? `<span class="badge red">${icon("map-pin")} Nam Hòa</span>` : `<span class="badge info">${esc(regionOf(s).name)}</span>`}
+      ${hasVideo ? `<span class="badge ok">${icon("video")} Có bản ghi</span>` : ""}<span class="badge info">${SD.util.songLines(s).length} câu</span></div></div></a>`;
+}

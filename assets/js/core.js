@@ -1,8 +1,7 @@
-/* Lõi ứng dụng: tiện ích + bộ định tuyến hash. REQ-12 (chạy tĩnh, đường dẫn tương đối) */
+/* Lõi: tiện ích dùng chung cho trình duyệt và bộ dựng trang (scripts/lib/site.mjs). REQ-12 */
 (function () {
   "use strict";
   var SD = window.SD = window.SD || {};
-  SD.pages = SD.pages || {};
 
   var U = SD.util = {};
 
@@ -68,49 +67,4 @@
     window.speechSynthesis.speak(u);
   };
 
-  /* ---------------- Bộ định tuyến ----------------
-   * #/            → home
-   * #/lan-dieu    → library   (#/lan-dieu?chu-de=giao-duyen)
-   * #/lan-dieu/ID → library (chi tiết bài)
-   * ... mỗi trang đăng ký SD.pages[key] = { title, render(el, params, query) , leave() } */
-  var routes = {
-    "": "home", "lan-dieu": "library", "tu-dien": "dictionary", "tro-choi": "quiz", "ban-do": "map",
-    "dong-gop": "contribute", "hoc-lieu": "resources", "nguon": "sources", "tro-ly": "home"
-  };
-  var current = null;
-  SD.router = {
-    parse: function (hash) {
-      var h = (hash || "").replace(/^#\/?/, "");
-      var qi = h.indexOf("?"), q = {}, path = h;
-      if (qi >= 0) {
-        path = h.slice(0, qi);
-        h.slice(qi + 1).split("&").forEach(function (kv) {
-          if (!kv) return; var p = kv.split("="); q[decodeURIComponent(p[0])] = decodeURIComponent((p[1] || "").replace(/\+/g, " "));
-        });
-      }
-      var seg = path.split("/").filter(Boolean).map(decodeURIComponent);
-      return { key: seg[0] || "", params: seg.slice(1), query: q };
-    },
-    go: function (hash) { if (location.hash === hash) SD.router.render(); else location.hash = hash; },
-    render: function () {
-      var r = SD.router.parse(location.hash);
-      var pageName = routes.hasOwnProperty(r.key) ? routes[r.key] : null;
-      var main = U.$("#main");
-      if (current && current.leave) { try { current.leave(); } catch (e) { console.error(e); } }
-      var page = pageName && SD.pages[pageName];
-      if (!page) {
-        main.innerHTML = '<div class="empty"><div class="big">🧭</div><h1>Không tìm thấy trang</h1><p>Đường dẫn không tồn tại.</p><a class="btn primary" href="#/">Về trang chủ</a></div>';
-        document.title = "Không tìm thấy — " + SD.config.siteName; current = null; return;
-      }
-      current = page;
-      main.innerHTML = "";
-      page.render(main, r.params, r.query);
-      document.title = (page.title ? page.title + " — " : "") + SD.config.siteName;
-      if (SD.app && SD.app.markActive) SD.app.markActive(r.key);
-      if (r.key === "tro-ly" && SD.assistant) SD.assistant.open();
-      if (!SD.router._first) window.scrollTo(0, 0);
-      SD.router._first = false;
-    }
-  };
-  SD.router._first = true;
 })();

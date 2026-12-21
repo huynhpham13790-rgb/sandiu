@@ -44,6 +44,18 @@
 | REQ-12 | **Chạy tĩnh**: GitHub Pages, không cần máy chủ / khóa API; chạy được dưới đường dẫn con `/sandiu/` | Chỉ dùng đường dẫn tương đối; thư viện được đặt sẵn trong repo (vendored) |
 | REQ-13 | **Tài liệu luôn khớp code** | `npm run check` kiểm tra REQ ↔ code ↔ test ↔ RTM và đường dẫn trong module-map |
 
+## 3b. Yêu cầu bổ sung — phiên bản 2 (phản hồi của chủ dự án, 21/12/2026)
+> "Nhìn xấu, chán, không bắt mắt; chưa chuẩn SEO; icon giống AI; chưa có hình ảnh thật, giọng thật, vị trí thật;
+> trên máy tính hai bên trống" — kèm 2 ảnh trang mẫu của thầy (giao diện kho làn điệu + trang chủ cổng di sản).
+
+| Mã | Yêu cầu | Tiêu chí chấp nhận |
+|---|---|---|
+| REQ-14 | **Chuẩn SEO** | Mỗi trang có URL thật (không dùng `#`), nội dung dựng sẵn trong HTML; `<title>`/mô tả/canonical/Open Graph riêng; dữ liệu có cấu trúc JSON-LD (WebSite, BreadcrumbList, bài hát, FAQ, nghệ nhân, video); `sitemap.xml`, `robots.txt`, trang 404; ảnh có `alt`, kích thước, nạp lười |
+| REQ-15 | **Giao diện & nhận diện ngang trang mẫu** | Bố cục toàn chiều rộng trên màn hình lớn (không bỏ trống hai bên), ảnh nền đầu trang, họa tiết thổ cẩm cách điệu, chữ tiêu đề có chân; **bộ icon SVG nét đồng nhất (không dùng emoji)**; thanh bên chủ đề + thanh phát nhạc cố định ở trang bài hát; tốt trên điện thoại 360px và màn hình 2560px |
+| REQ-16 | **Hình ảnh, giọng hát, vị trí thật** | Ảnh thật có giấy phép tự do (ghi tác giả + giấy phép); giọng hát thật bằng **nhúng video công khai** (không tải lại, không lưu trữ lại); tọa độ bản đồ có nguồn kiểm chứng; **không dùng ảnh AI làm ảnh thật** |
+| REQ-17 | **Thư viện ghi âm & Kho nghệ nhân** (theo trang mẫu) | Trang liệt kê bản ghi thật theo vùng; trang nghệ nhân có tiểu sử từ nguồn công bố |
+
 ## 4. Ngoài phạm vi (hiện tại)
 - Đăng nhập, quản trị nội dung trực tuyến (nội dung sửa trong `data/*.js`, xem `docs/content-guide.md`).
 - Gọi mô hình AI trực tuyến (xem ADR-002).
+- Bản tiếng Anh (trang mẫu có nút VN | EN): để sau khi nội dung tiếng Việt ổn định.

@@ -1,12 +1,14 @@
 {
   "name": "sandiu",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "description": "Website số hóa, bảo tồn hát Soọng Cô của người Sán Dìu ở xã Nam Hòa, tỉnh Thái Nguyên",
   "type": "module",
   "scripts": {
-    "test": "node tests/validate-data.mjs && node tests/unit.mjs && node tests/check-docs.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs && node tests/validate-data.mjs && node tests/unit.mjs && node tests/check-site.mjs && node tests/check-docs.mjs",
     "check": "node tests/check-docs.mjs",
-    "serve": "node scripts/serve.mjs"
+    "serve": "node scripts/serve.mjs",
+    "start": "node scripts/build.mjs && node scripts/serve.mjs"
   }
 }

@@ -48,5 +48,29 @@ không có dữ liệu chè. ⇒ Web phải **chạy tốt với dữ liệu thi
 | 10 | Kiểm thử tự động + kiểm thử thủ công trên Chrome (cả đường dẫn `/sandiu/`) | tất cả | ✅ |
 | 11 | Đẩy lên GitHub + GitHub Pages | REQ-12 | ✅ |
 
+## 4b. Phiên bản 2 — làm lại giao diện, SEO, media thật (21/12/2026)
+
+**Phản hồi:** giao diện xấu/chán, chưa chuẩn SEO, icon emoji "giống AI", chưa có ảnh/giọng/vị trí thật,
+màn hình lớn bị trống hai bên; trang mẫu của thầy làm chuẩn tối thiểu.
+
+**Phân tích trang mẫu:** (1) trang chủ kiểu cổng di sản — ảnh nền toàn chiều rộng, tiêu đề chữ có chân, dải họa tiết thổ cẩm,
+thẻ nội dung có ảnh; (2) trang học bài — thanh bên chàm (Chủ đề / Địa phương / Tư liệu), breadcrumb, tiêu đề lớn + dòng thông tin
+(điệu, thể thơ, địa phương, nghệ nhân), các tab, bảng 3 cột có câu đang học tô vàng, nút "Nghe lại câu / Lặp lại câu / Phát âm chậm",
+thanh phát nhạc cố định đáy trang. **Lưu ý:** ảnh người trong mẫu nhiều khả năng do AI tạo và các dòng chữ Hán trong mẫu chưa rõ nguồn
+→ chỉ học bố cục, không chép nội dung (ADR-003, ADR-005).
+
+| # | Lát cắt | REQ | Trạng thái |
+|---|---|---|---|
+| 2.0 | Nghiên cứu ảnh có giấy phép, video thật, tọa độ thật; ADR-004, ADR-005; REQ-14..17 | REQ-14..17 | ✅ |
+| 2.1 | Bộ dựng trang tĩnh `scripts/build.mjs`, khung trang, hệ thiết kế (màu, chữ, họa tiết, logo, icon Lucide) | REQ-14, REQ-15 | ✅ |
+| 2.2 | Trang chủ kiểu cổng di sản | REQ-01, REQ-15 | ✅ |
+| 2.3 | Kho làn điệu + trang chủ đề + trang bài hát (tab, bảng 3 cột, thanh phát cố định, đồng bộ video) | REQ-02, REQ-03 | ✅ |
+| 2.4 | Thư viện ghi âm + Kho nghệ nhân | REQ-16, REQ-17 | ✅ |
+| 2.5 | Từ điển, Học đối đáp, Bản đồ, Hỏi đáp, Đóng góp, Học liệu, Nguồn — giao diện mới | REQ-04..09, REQ-11 | ✅ |
+| 2.6 | Đưa media thật vào (ảnh WebP + ghi công, video nhúng, tọa độ) | REQ-16 | ✅ |
+| 2.7 | SEO: JSON-LD, sitemap, robots, 404, meta từng trang | REQ-14 | ✅ |
+| 2.8 | Kiểm thử: Node + e2e trên `_site` + xem bằng mắt ở 390px / 1440px / 2560px trên Chrome | tất cả | ✅ |
+| 2.9 | GitHub Actions triển khai, cập nhật tài liệu, đẩy lên | REQ-12, REQ-13 | ✅ |
+
 ## 5. Việc cần người dùng (giáo viên) bổ sung
 Xem `content-status.md` — danh sách nội dung còn thiếu và cách bổ sung.

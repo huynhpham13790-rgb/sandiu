@@ -33,7 +33,12 @@ SD.places = [
     songs: [] },
   { id: "bao-tang", name: "Bảo tàng Văn hóa các dân tộc Việt Nam", type: "tham-quan",
     lat: 21.5972260, lng: 105.8386288, status: "nguon-cong-bo", source: "S9",
+    photo: "museum",
     desc: "Số 1 đường Đội Cấn, TP Thái Nguyên. Bảo tàng phối hợp tổ chức chương trình phục hồi, bảo tồn hát Soọng cô cho 43 học viên ở Nam Hòa và trao tặng 30 bộ trang phục truyền thống Sán Dìu (theo S4).",
+    songs: [] },
+  { id: "clb-tam-thai", name: "CLB hát Soọng cô Tam Thái (Hóa Thượng cũ, nay xã Đồng Hỷ)", type: "clb",
+    lat: 21.6325997, lng: 105.8495483, status: "nguon-cong-bo", source: "S11",
+    desc: "Thành lập năm 2011 — câu lạc bộ hát Soọng cô đầu tiên của đồng bào Sán Dìu tỉnh Thái Nguyên; Nghệ nhân Ưu tú Diệp Minh Tài là một trong những người có công khôi phục (theo S11). Ghim đặt tại điểm tổ dân phố Tam Thái trên OpenStreetMap, không phải địa chỉ nơi sinh hoạt.",
     songs: [] }
 ];
 
@@ -42,6 +47,6 @@ SD.journey = ["bao-tang", "trung-tam-xa", "xom-bo-suoi", "xom-chi-son", "xom-na-
 
 /* Loại điểm chưa có dữ liệu → hiện lời mời đóng góp */
 SD.placeGaps = [
-  { type: "che", text: "Chưa có dữ liệu nương chè tiêu biểu của Nam Hòa. Mời bà con, nhà trường gửi tên đồi chè, chủ hộ (nếu đồng ý công khai) và tọa độ ở mục Đóng góp." },
+  { type: "che", text: "Theo Báo Thái Nguyên (11/2023), xã Nam Hòa có 183 ha chè, dự kiến 18,6 ha đạt chuẩn VietGAP cuối năm 2023. Chưa có tọa độ đồi chè cụ thể — mời bà con, nhà trường gửi tên đồi chè và vị trí ở mục Đóng góp.", source: "S12" },
   { type: "nha-van-hoa", text: "Chưa có tọa độ nhà văn hóa các xóm. Mời bổ sung để hoàn thiện hành trình." }
 ];
