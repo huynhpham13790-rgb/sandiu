@@ -13,7 +13,7 @@ Làm lại theo góp ý: giao diện ngang trang mẫu của thầy, chuẩn SEO
 - **SEO** (REQ-14): title/mô tả riêng từng trang, canonical, Open Graph + ảnh chia sẻ 1200×630, JSON-LD, sitemap, robots, trang 404, Hỏi đáp (FAQPage).
 
 ### Thêm
-- **Thư viện ghi âm** (REQ-16, REQ-17): 16 video YouTube công khai (7 Nam Hòa, 4 Đồng Hỷ, 1 Thái Nguyên, 4 vùng khác), nhúng chế độ không cookie,
+- **Thư viện ghi âm** (REQ-16, REQ-17): 15 video YouTube công khai (7 Nam Hòa, 3 Đồng Hỷ, 1 Thái Nguyên, 4 vùng khác), nhúng chế độ không cookie,
   chỉ nạp khi bấm. **Kho nghệ nhân** (4 người, theo báo chí/cổng thông tin xã).
 - **7 ảnh thật** giấy phép tự do từ Wikimedia Commons (CC0 / CC BY-SA), WebP, ghi tác giả – giấy phép – nơi chụp dưới mỗi ảnh và ở trang Nguồn.
 - Bản đồ: điểm CLB Soọng cô Tam Thái (CLB đầu tiên của tỉnh, 2011) theo Báo Thái Nguyên; số liệu 183 ha chè Nam Hòa (nguồn S11, S12).
@@ -26,6 +26,9 @@ Làm lại theo góp ý: giao diện ngang trang mẫu của thầy, chuẩn SEO
 - Chú thích ảnh đè lên chữ ở đầu trang trên điện thoại.
 - Mô tả/tiêu đề trang bài quá dài cho kết quả tìm kiếm → tự cắt ≤ 160 / ≤ 70 ký tự.
 - Nguồn của nghệ nhân Vi Thị Chanh ghi nhầm (S2 → S1).
+- Video: bỏ 1 video chỉ là trình chiếu ảnh; mô tả không còn khẳng định điều chưa nghe; trang Thư viện ghi âm nói rõ chưa nghe hết.
+- Trang chủ: thẻ Kho làn điệu hiện câu hát thật, thẻ Thư viện ghi âm hiện ảnh xem trước video; tiêu đề lớn không còn rớt một chữ xuống dòng.
+- Liên kết cũ `#/…` chuyển trang cả khi đổi hash trong cùng trang; nút công cụ đồng bộ bỏ ký hiệu; kiểm thử liên kết thêm `action` của biểu mẫu.
 
 ### Gỡ bỏ
 - `index.html` một trang, `assets/css/style.css`, `assets/js/pages/{home,library,sources}.js`, bộ định tuyến `#/`, ảnh `og.png`.

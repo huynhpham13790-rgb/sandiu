@@ -55,7 +55,7 @@ test("REQ-12 mọi liên kết/tài nguyên nội bộ là đường dẫn tươ
   for (const f of pages) {
     if (f.endsWith("404.html")) continue;
     const h = read(f).replace(/<script type="application\/(ld\+)?json"[\s\S]*?<\/script>/g, "");
-    for (const m of h.matchAll(/(?:href|src)="([^"]+)"/g)) {
+    for (const m of h.matchAll(/(?:href|src|action)="([^"]+)"/g)) {
       const u = m[1];
       if (/^(https?:|mailto:|tel:|#|data:|javascript:)/.test(u)) continue;
       ok(!u.startsWith("/"), "đường dẫn tuyệt đối: " + u + " trong " + rel(f));

@@ -95,7 +95,8 @@ SD.photos = {
   }
 };
 /* Danh sách do nhóm thực hiện tìm và kiểm tra ngày 21/12/2026: mọi ID đều nhúng được (oEmbed trả 200).
- * Nội dung mô tả dựa trên tiêu đề / mô tả của kênh đăng — CHƯA đối chiếu lời với các bài trong data/songs.js (song chưa gán). */
+ * Đã xem khung hình ở 25/50/75% thời lượng của mỗi video (ảnh thu nhỏ tự động của YouTube) để loại video không có người biểu diễn;
+ * CHƯA nghe hết từng video. Mô tả ghi "(theo tiêu đề)" là lấy từ tiêu đề/mô tả của kênh. Chưa đối chiếu lời với data/songs.js (song chưa gán). */
 SD.videos = [
   {
    "id": "SzFw93dnMBU",
@@ -104,7 +105,7 @@ SD.videos = [
    "published": "2022-11-11",
    "duration": "2:51",
    "region": "Nam Hòa, Thái Nguyên",
-   "content": "Phóng sự ngắn về điệu hát Soọng Cô ở xã Nam Hòa.",
+   "content": "Video ngắn về điệu hát Soọng Cô ở xã Nam Hòa (theo tiêu đề).",
    "start": 0,
    "verified": false,
    "featured": true
@@ -117,7 +118,7 @@ SD.videos = [
    "duration": "2:38",
    "region": "Nam Hòa, Thái Nguyên (xóm Bờ Suối)",
    "performers": "Bà con xóm Bờ Suối",
-   "content": "Ghi hình mộc buổi hát của bà con xóm Bờ Suối.",
+   "content": "Nhóm phụ nữ xóm Bờ Suối mặc trang phục Sán Dìu đứng thành hàng biểu diễn (ghi hình mộc).",
    "start": 0,
    "verified": false,
    "featured": true
@@ -130,7 +131,7 @@ SD.videos = [
    "duration": "1:17",
    "region": "Nam Hòa, Thái Nguyên (xóm Bờ Suối)",
    "performers": "Bà con xóm Bờ Suối",
-   "content": "Đoạn ghi hình ngắn, chủ yếu là tiếng hát.",
+   "content": "Đoạn ghi hình ngắn khác của cùng nhóm phụ nữ xóm Bờ Suối.",
    "start": 0,
    "verified": false
   },
@@ -142,7 +143,7 @@ SD.videos = [
    "duration": "2:14",
    "region": "Nam Hòa, Thái Nguyên (xóm Bờ Suối)",
    "performers": "Bà con xóm Bờ Suối",
-   "content": "Ghi hình sinh hoạt văn hóa ở xóm Bờ Suối.",
+   "content": "Nhóm phụ nữ xóm Bờ Suối đứng thành hàng biểu diễn (theo tiêu đề kênh).",
    "start": 0,
    "verified": false
   },
@@ -154,7 +155,7 @@ SD.videos = [
    "duration": "18:14",
    "region": "Nam Hòa, Thái Nguyên (xóm Na Quán)",
    "performers": "Nghệ nhân Trịnh Ngọc Thông, CLB Soọng Cô xóm Na Quán",
-   "content": "Theo mô tả của kênh: nghệ nhân Trịnh Ngọc Thông, chủ nhiệm CLB Soọng Cô xóm Na Quán, xã Nam Hòa.",
+   "content": "Giao lưu, trò chuyện với nghệ nhân Trịnh Ngọc Thông — chủ nhiệm CLB Soọng Cô xóm Na Quán (theo mô tả của kênh).",
    "start": 0,
    "verified": false,
    "featured": true
@@ -167,7 +168,7 @@ SD.videos = [
    "duration": "19:45",
    "region": "Nam Hòa, Thái Nguyên (xóm Chí Son)",
    "performers": "CLB Soọng Cô xóm Chí Son",
-   "content": "Ghi hình buổi sinh hoạt của câu lạc bộ xóm Chí Son (2018).",
+   "content": "Ghi hình buổi sinh hoạt của câu lạc bộ xóm Chí Son năm 2018 (theo tiêu đề).",
    "start": 0,
    "verified": false
   },
@@ -179,7 +180,7 @@ SD.videos = [
    "duration": "22:48",
    "region": "Nam Hòa, Thái Nguyên (xóm Chí Son)",
    "performers": "CLB Soọng Cô xóm Chí Son",
-   "content": "Phần tiếp theo của buổi sinh hoạt câu lạc bộ xóm Chí Son.",
+   "content": "Phần 3 buổi sinh hoạt câu lạc bộ xóm Chí Son (theo tiêu đề).",
    "start": 0,
    "verified": false
   },
@@ -190,7 +191,7 @@ SD.videos = [
    "published": "2025-11-07",
    "duration": "2:24",
    "region": "Đồng Hỷ, Thái Nguyên",
-   "content": "Bản tin của Đài Thái Nguyên về việc lưu giữ hát Soọng Cô ở xã Đồng Hỷ.",
+   "content": "Bản tin của Đài Thái Nguyên về việc lưu giữ hát Soọng Cô (theo tiêu đề).",
    "start": 0,
    "verified": false
   },
@@ -202,18 +203,7 @@ SD.videos = [
    "duration": "9:27",
    "region": "Đồng Hỷ, Thái Nguyên (xã Hóa Thượng)",
    "performers": "CLB xóm Tam Thái, xã Hóa Thượng",
-   "content": "Phóng sự giới thiệu làn điệu Soọng Cô, có hát và giải thích.",
-   "start": 0,
-   "verified": false
-  },
-  {
-   "id": "lZvBMCCWWJ0",
-   "title": "Tư liệu về hát Soọng Cô của người Sán Dìu (huyện Đồng Hỷ)",
-   "channel": "Đào Ngọc Dũng",
-   "published": "2022-07-30",
-   "duration": "5:52",
-   "region": "Đồng Hỷ, Thái Nguyên",
-   "content": "Tư liệu ngắn về hát Soọng Cô ở huyện Đồng Hỷ cũ.",
+   "content": "Phóng sự Thainguyen Corner 2016 về làn điệu Soọng Cô (theo tiêu đề).",
    "start": 0,
    "verified": false
   },
@@ -224,7 +214,7 @@ SD.videos = [
    "published": "2025-12-24",
    "duration": "10:25",
    "region": "Đồng Hỷ, Thái Nguyên (Trại Cau)",
-   "content": "Phóng sự của Đài Thái Nguyên về Soọng Cô ở Trại Cau.",
+   "content": "Phóng sự của Đài Thái Nguyên về Soọng Cô ở Trại Cau (theo tiêu đề).",
    "start": 0,
    "verified": false
   },
@@ -236,7 +226,7 @@ SD.videos = [
    "duration": "15:33",
    "region": "Thái Nguyên",
    "performers": "Nghệ nhân Diệp Minh Tài",
-   "content": "Phóng sự VTV về nghệ nhân Diệp Minh Tài và việc giữ gìn Soọng Cô ở Thái Nguyên.",
+   "content": "Phóng sự VTV (Sắc màu Việt Nam) về nghệ nhân Diệp Minh Tài (theo mô tả của kênh).",
    "start": 0,
    "verified": false
   },
@@ -248,7 +238,7 @@ SD.videos = [
    "duration": "2:27",
    "region": "Sơn Dương, Tuyên Quang",
    "performers": "Ông Hoàng Lục Thái",
-   "content": "Bài hát mời nước, một người hát.",
+   "content": "Ông Hoàng Lục Thái hát bài mời nước (theo tiêu đề).",
    "start": 0,
    "verified": false
   },
@@ -259,7 +249,7 @@ SD.videos = [
    "published": "2025-07-18",
    "duration": "21:30",
    "region": "Quảng Ninh",
-   "content": "Phim tư liệu của kênh di sản tỉnh Quảng Ninh.",
+   "content": "Phim tư liệu của kênh Di sản văn hóa phi vật thể tỉnh Quảng Ninh.",
    "start": 0,
    "verified": false
   },
@@ -271,7 +261,7 @@ SD.videos = [
    "duration": "11:43",
    "region": "Đạo Trù, Tam Đảo (nay thuộc Phú Thọ)",
    "performers": "CLB Đạo Trù",
-   "content": "Phóng sự về câu lạc bộ Soọng Cô ở Đạo Trù.",
+   "content": "Phóng sự về câu hát Soọng Cô ở Đạo Trù (theo tiêu đề).",
    "start": 0,
    "verified": false
   },
@@ -283,7 +273,7 @@ SD.videos = [
    "duration": "28:40",
    "region": "Lục Ngạn, Bắc Giang (nay thuộc Bắc Ninh)",
    "performers": "CLB Dân ca Sán Dìu xã Giáp Sơn",
-   "content": "Phim tư liệu về câu lạc bộ dân ca Sán Dìu ở Giáp Sơn, có kể truyền thuyết nguồn gốc.",
+   "content": "Phim về câu lạc bộ dân ca Sán Dìu xã Giáp Sơn, Lục Ngạn (theo tiêu đề).",
    "start": 0,
    "verified": false
   }

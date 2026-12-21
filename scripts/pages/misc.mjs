@@ -65,7 +65,7 @@ function sources(SD) {
   const rows = [
     ["Bài hát có lời (phiên âm + dịch)", songs.length, songs.filter((s) => s.isNamHoa).length + " bài sưu tầm tại Nam Hòa"],
     ["Bài có bản ghi khớp lời", withMedia, withMedia ? "" : "Chưa có — cần nghệ nhân thu âm"],
-    ["Bản ghi giọng hát thật (video nhúng)", (SD.videos || []).length, "Nhúng từ YouTube, ghi rõ kênh và vùng"],
+    ["Video Soọng Cô thật (nhúng từ YouTube)", (SD.videos || []).length, "Ghi rõ kênh và vùng; chưa nghe hết từng video"],
     ["Bài có chữ gốc (Hán Nôm Sán Dìu)", withSd, withSd ? "" : "Chưa có — cần số hóa"],
     ["Mục từ điển", dict.length, count(dict, "nguon-cong-bo") + " có nguồn · " + count(dict, "suy-luan") + " suy luận cần xác nhận"],
     ["Câu hỏi văn hóa", SD.quizCulture.length, "Đều có nguồn"],

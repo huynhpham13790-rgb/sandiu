@@ -7,18 +7,23 @@
   document.documentElement.classList.add("js");
 
   /* 1. Liên kết kiểu cũ (mã QR đã in của bản 1.0): #/lan-dieu/ID → bai-hat/ID/ … */
-  var h = location.hash;
-  if (/^#\/[a-z-]*/.test(h) || h === "#/") {
-    var r = h.replace(/^#\/?/, ""), q = "", qi = r.indexOf("?");
-    if (qi >= 0) { q = r.slice(qi + 1); r = r.slice(0, qi); }
-    var seg = r.split("/").filter(Boolean), dest = null;
-    var simple = { "": "", "lan-dieu": "lan-dieu/", "tu-dien": "tu-dien/", "tro-choi": "hoc-doi-dap/", "ban-do": "ban-do/", "dong-gop": "dong-gop/", "hoc-lieu": "hoc-lieu/", "nguon": "nguon/", "tro-ly": "hoi-dap/" };
-    if (seg[0] === "lan-dieu" && seg[1]) dest = "bai-hat/" + seg[1] + "/";
-    else if (seg[0] === "lan-dieu" && /chu-de=/.test(q)) dest = "lan-dieu/" + q.replace(/.*chu-de=([a-z-]+).*/, "$1") + "/";
-    else if (simple.hasOwnProperty(seg[0] || "")) dest = simple[seg[0] || ""];
-    if (dest !== null && (dest !== "" || ROOT !== "")) { location.replace(ROOT + dest); return; }
-    if (dest === "") history.replaceState(null, "", location.pathname + location.search);
+  function legacy() {
+    var h = location.hash;
+    if (/^#\/[a-z-]*/.test(h) || h === "#/") {
+      var r = h.replace(/^#\/?/, ""), q = "", qi = r.indexOf("?");
+      if (qi >= 0) { q = r.slice(qi + 1); r = r.slice(0, qi); }
+      var seg = r.split("/").filter(Boolean), dest = null;
+      var simple = { "": "", "lan-dieu": "lan-dieu/", "tu-dien": "tu-dien/", "tro-choi": "hoc-doi-dap/", "ban-do": "ban-do/", "dong-gop": "dong-gop/", "hoc-lieu": "hoc-lieu/", "nguon": "nguon/", "tro-ly": "hoi-dap/" };
+      if (seg[0] === "lan-dieu" && seg[1]) dest = "bai-hat/" + seg[1] + "/";
+      else if (seg[0] === "lan-dieu" && /chu-de=/.test(q)) dest = "lan-dieu/" + q.replace(/.*chu-de=([a-z-]+).*/, "$1") + "/";
+      else if (simple.hasOwnProperty(seg[0] || "")) dest = simple[seg[0] || ""];
+      if (dest !== null && (dest !== "" || ROOT !== "")) { location.replace(ROOT + dest); return true; }
+      if (dest === "") history.replaceState(null, "", location.pathname + location.search);
+    }
+    return false;
   }
+  if (legacy()) return;
+  window.addEventListener("hashchange", legacy);
 
   /* 2. Menu kéo (điện thoại) */
   var drawer = U.$("#drawer"), lastFocus = null;

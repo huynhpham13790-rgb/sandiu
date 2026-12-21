@@ -15,7 +15,7 @@
   Ảnh mẫu của thầy có vẻ do AI tạo và có chữ Hán chưa kiểm chứng → **làm theo bố cục, không chép ảnh/chữ**.
 - **Ảnh thật:** tìm trên Wikimedia Commons, Flickr, Unsplash, Pexels — không có ảnh tự do nào chụp Soọng Cô/người Sán Dìu Nam Hòa
   (một ảnh trong thể loại "San Diu people" thực ra là trẻ em Tày → không dùng). Dùng ảnh vùng chè/cảnh quan Thái Nguyên, ghi rõ nơi chụp.
-- **Giọng thật:** không có bản ghi giấy phép tự do → nhúng video YouTube công khai (chế độ không cookie, chỉ nạp khi bấm). 16 video, kiểm tra oEmbed.
+- **Giọng thật:** không có bản ghi giấy phép tự do → nhúng video YouTube công khai (chế độ không cookie, chỉ nạp khi bấm). 16 video, kiểm tra oEmbed; sau đó xem khung hình 25/50/75% của từng video → bỏ 1 video chỉ là trình chiếu ảnh/chữ (còn 15), viết lại mô tả chỉ theo tiêu đề/mô tả kênh vì chưa nghe hết.
   Video tiêu đề có tên chủ nhà riêng → không đưa vào.
 - **Tọa độ:** OSM không có điểm xóm nào trong xã Nam Hòa. Vị trí nhà văn hóa Na Quán/Chí Son tìm được qua tìm kiếm Google Maps không chính thức → giữ lại,
   chờ người dùng xác nhận thủ công trước khi đưa lên repo công khai.

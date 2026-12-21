@@ -5,7 +5,7 @@
 
 | Hạng mục | Hiện có | Còn thiếu / cần làm | Ưu tiên |
 |---|---|---|---|
-| Giọng hát thật | **16 video YouTube nhúng** (7 Nam Hòa, 4 Đồng Hỷ, 1 Thái Nguyên khác, 4 vùng khác) — mọi ID đã kiểm tra nhúng được | Chưa ai nghe lại để chọn đoạn 30–60 giây (`start`/`end`, `verified`) và đối chiếu lời với bài trong kho (`song`) | ⭐⭐⭐ |
+| Giọng hát thật | **15 video YouTube nhúng** (7 Nam Hòa, 3 Đồng Hỷ, 1 Thái Nguyên khác, 4 vùng khác) — mọi ID đã kiểm tra nhúng được; đã xem khung hình 25/50/75% để chắc có người biểu diễn, chưa nghe hết (đã bỏ 1 video chỉ là trình chiếu ảnh) | Chưa ai nghe lại để chọn đoạn 30–60 giây (`start`/`end`, `verified`) và đối chiếu lời với bài trong kho (`song`) | ⭐⭐⭐ |
 | Bản ghi khớp lời (30–60 giây) | **0 bài** — trình phát đang "chạy lời theo nhịp" | Thu âm nghệ nhân Nam Hòa (có sự đồng ý), đặt vào `media/`, lấy mốc bằng `tools/dong-bo-loi.html` | ⭐⭐⭐ |
 | Ảnh thật | **7 ảnh** giấy phép tự do (Wikimedia Commons): đồi chè Vô Tranh, Văn Hán; Núi Voi (Đồng Hỷ); Bảo tàng VHCDT; ẩm thực và hiện vật Sán Dìu | **Không có ảnh tự do nào chụp người Sán Dìu hát Soọng Cô ở Nam Hòa.** Ảnh đồi chè không phải Nam Hòa (chú thích ghi rõ). Cần ảnh tự chụp hoặc xin phép (Báo Thái Nguyên, Báo Văn hóa, Bảo tàng VHCDT) | ⭐⭐⭐ |
 | Lời hát Nam Hòa | **1 bài** (Hát ca ngợi Việt Nam — Báo QĐND 2025) | 9 bài còn lại là tư liệu **Lục Ngạn – Bắc Giang** (đã công bố). Nên thay/bổ sung bằng bài của nghệ nhân Nam Hòa | ⭐⭐⭐ |

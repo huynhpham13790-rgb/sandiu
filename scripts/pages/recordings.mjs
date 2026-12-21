@@ -20,10 +20,11 @@ export default function recordings(SD) {
   ${bg ? credit(SD.photos[bg]) : ""}
 </section>
 <section class="band tight"><div class="wrap">
+  <div class="notice info" style="margin-bottom:22px">${icon("info")}<div><p>Video được nhóm tìm trên YouTube, đã kiểm tra nhúng được và xem khung hình để chắc có người biểu diễn; <b>chưa nghe hết từng video</b>. Mô tả ghi “theo tiêu đề” là lấy từ tiêu đề / mô tả của kênh đăng. Thầy cô, bà con thấy video nào không đúng Soọng Cô hoặc muốn gợi ý đoạn hát hay, xin báo ở <a href="${R}dong-gop/">Góc đóng góp</a>.</p></div></div>
   ${vids.length ? GROUPS.map((g) => {
     const list = vids.filter(g.test);
     if (!list.length) return "";
-    return `<h2 id="${g.id}" style="margin-top:12px">${esc(g.name)} <span class="badge info" style="vertical-align:middle">${list.length} bản ghi</span></h2>
+    return `<h2 id="${g.id}" style="margin-top:12px">${esc(g.name)} <span class="badge info" style="vertical-align:middle">${list.length} video</span></h2>
       <div class="grid g3" style="margin-bottom:44px">${list.map((v) => videoCard(SD, v, R)).join("")}</div>`;
   }).join("") : `<div class="empty">${icon("headphones")}<p>Chưa có bản ghi nào được kiểm chứng.</p></div>`}
   <div class="grid g2">
