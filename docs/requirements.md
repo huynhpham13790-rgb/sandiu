@@ -1,0 +1,49 @@
+# Yêu cầu sản phẩm — Website "Soọng Cô Nam Hòa"
+
+> Nguồn yêu cầu gốc: `note sản phẩm.docx` (thư mục gốc dự án). Mỗi yêu cầu có mã `REQ-xx`;
+> mã này được ghi trong code, test và `docs/rtm.md` để truy vết. Chạy `npm run check` để kiểm tra
+> mọi REQ đều có code + test + dòng RTM.
+
+## 1. Bối cảnh
+
+- Đối tượng: người Sán Dìu ở **xã Nam Hòa, tỉnh Thái Nguyên** (từ 01/7/2025, xã Nam Hòa mới được
+  hợp nhất từ xã Cây Thị và xã Nam Hòa cũ theo Nghị quyết 1683/NQ-UBTVQH15; trước đó thuộc huyện Đồng Hỷ).
+- Di sản: **Hát Sọong cô của người Sán Dìu – huyện Đồng Hỷ** được đưa vào Danh mục di sản văn hóa phi vật thể
+  quốc gia theo **Quyết định 3465/QĐ-BVHTTDL ngày 13/10/2015** (loại hình Nghệ thuật trình diễn dân gian).
+- Mục đích: bảo tồn – giới thiệu hát Soọng Cô; dùng được trong **tiết Giáo dục địa phương**; quảng bá du lịch
+  trải nghiệm. Ban giám khảo thường **quét QR xem trên điện thoại**.
+
+## 2. Yêu cầu chức năng
+
+### Chức năng cốt lõi
+| Mã | Yêu cầu | Tiêu chí chấp nhận |
+|---|---|---|
+| REQ-01 | **Trang chủ**: giới thiệu ngắn về dự án, bản sắc Sán Dìu ở Nam Hòa, mục tiêu bảo tồn Soọng Cô | Có phần giới thiệu, thông tin di sản (QĐ 3465), lối tắt tới mọi chức năng |
+| REQ-02 | **Kho làn điệu theo chủ đề**: Hát mừng quê hương, Hát khi hái chè (& lao động), Hát giao duyên; mỗi bài có audio/video ngắn 30–60 giây | Lọc theo chủ đề; mỗi bài hiện nguồn, nơi sưu tầm, trạng thái kiểm định; hỗ trợ file audio/video khi có |
+| REQ-03 | **Trình phát lời song song 3 cột**: Tiếng Sán Dìu (chữ gốc) – Phiên âm tiếng Việt – Dịch nghĩa, chạy đồng thời khi nghe/xem | Câu đang hát được tô sáng theo thời gian; bấm câu để nhảy tới; bật/tắt từng cột; điện thoại hiển thị xếp dòng; khi chưa có bản ghi vẫn chạy lời theo nhịp |
+| REQ-04 | **Từ điển mini Sán Dìu – Việt**: tra nhanh nghĩa và cách đọc từ đặc trưng trong lời hát | Tìm kiếm **không cần gõ dấu**, lọc theo nhóm, nút nghe đọc (giọng máy, tham khảo), liên kết tới bài hát chứa từ |
+
+### Chức năng tương tác
+| Mã | Yêu cầu | Tiêu chí chấp nhận |
+|---|---|---|
+| REQ-05 | **Góc trò chơi / Quiz**: đoán nghĩa câu hát, nối câu đối đáp, tìm hiểu văn hóa; tính điểm; dùng được trong tiết học | 3 dạng câu hỏi + chế độ tổng hợp; chấm điểm đúng; có giải thích + nguồn; chế độ **thi đấu theo đội** cho lớp học; lưu điểm cao nhất |
+| REQ-06 | **Bản đồ số "Hành trình Soọng Cô & Vùng chè Nam Hòa"**: ghim nhà văn hóa xóm, CLB, nơi nghệ nhân, nương chè | Bản đồ tương tác, lọc theo loại điểm, popup mô tả, chỉ đường; **ghim chưa có tọa độ thật phải ghi rõ "vị trí minh họa"**; chỉ ghim cấp xóm, không ghim nhà riêng |
+
+### Chức năng đột phá & mở rộng
+| Mã | Yêu cầu | Tiêu chí chấp nhận |
+|---|---|---|
+| REQ-07 | **Trợ lý AI mini hỏi – đáp**: khung chat nhỏ nạp sẵn dữ liệu chuẩn về lịch sử, trang phục Sán Dìu, lời hát Nam Hòa | Trả lời từ kho tri thức có nguồn; hiểu câu hỏi không dấu; câu không có dữ liệu thì nói rõ "chưa có dữ liệu", không bịa |
+| REQ-08 | **Góc đóng góp cộng đồng**: nhúng Google Form để gửi bản ghi âm làn điệu mới, góp ý | Khi đã cấu hình link Form → nhúng iframe; khi chưa → hiện trạng thái "chưa cấu hình" rõ ràng + hướng dẫn |
+| REQ-09 | **Khu vực QR Code & tải học liệu in ấn** | Sinh QR tới trang web (tải PNG); các phiếu in: lời hát, từ điển, phiếu trắc nghiệm, poster QR — đều sinh từ dữ liệu |
+
+## 3. Yêu cầu phi chức năng
+| Mã | Yêu cầu | Tiêu chí chấp nhận |
+|---|---|---|
+| REQ-10 | **Tối ưu điện thoại** | Bố cục chuẩn ở bề rộng 360–414px, thanh điều hướng dưới, chữ ≥ 16px, vùng chạm ≥ 44px |
+| REQ-11 | **Trung thực nội dung**: mọi bài hát/từ/câu hỏi/điểm bản đồ có nguồn và trạng thái kiểm định | Dữ liệu có trường `source`/`status`; giao diện hiện nhãn trạng thái; trang "Nguồn tham khảo" |
+| REQ-12 | **Chạy tĩnh**: GitHub Pages, không cần máy chủ / khóa API; chạy được dưới đường dẫn con `/sandiu/` | Chỉ dùng đường dẫn tương đối; thư viện được đặt sẵn trong repo (vendored) |
+| REQ-13 | **Tài liệu luôn khớp code** | `npm run check` kiểm tra REQ ↔ code ↔ test ↔ RTM và đường dẫn trong module-map |
+
+## 4. Ngoài phạm vi (hiện tại)
+- Đăng nhập, quản trị nội dung trực tuyến (nội dung sửa trong `data/*.js`, xem `docs/content-guide.md`).
+- Gọi mô hình AI trực tuyến (xem ADR-002).
