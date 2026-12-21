@@ -36,17 +36,17 @@ không có dữ liệu chè. ⇒ Web phải **chạy tốt với dữ liệu thi
 | # | Lát cắt | REQ | Trạng thái |
 |---|---|---|---|
 | 0 | Kế hoạch, yêu cầu, ADR, khung tài liệu | REQ-13 | ✅ |
-| 1 | Khung ứng dụng: router hash, điều hướng di động, giao diện | REQ-10, REQ-12 | ⏳ |
-| 2 | Dữ liệu có nguồn: bài hát, từ điển, quiz, địa điểm, tri thức | REQ-11 | ⏳ |
-| 3 | Trang chủ + Kho làn điệu + Trình phát 3 cột | REQ-01..03 | ⏳ |
-| 4 | Từ điển mini | REQ-04 | ⏳ |
-| 5 | Trò chơi / Quiz (3 dạng + thi đội) | REQ-05 | ⏳ |
-| 6 | Bản đồ số | REQ-06 | ⏳ |
-| 7 | Trợ lý AI mini | REQ-07 | ⏳ |
-| 8 | Đóng góp (Google Form) + QR & học liệu in | REQ-08, REQ-09 | ⏳ |
-| 9 | Công cụ giáo viên: đồng bộ lời với bản ghi | REQ-03 | ⏳ |
-| 10 | Kiểm thử tự động + kiểm thử thủ công trên Chrome (cả đường dẫn `/sandiu/`) | tất cả | ⏳ |
-| 11 | Đẩy lên GitHub + GitHub Pages | REQ-12 | ⏳ |
+| 1 | Khung ứng dụng: router hash, điều hướng di động, giao diện | REQ-10, REQ-12 | ✅ |
+| 2 | Dữ liệu có nguồn: bài hát, từ điển, quiz, địa điểm, tri thức | REQ-11 | ✅ |
+| 3 | Trang chủ + Kho làn điệu + Trình phát 3 cột | REQ-01..03 | ✅ |
+| 4 | Từ điển mini | REQ-04 | ✅ |
+| 5 | Trò chơi / Quiz (3 dạng + thi đội) | REQ-05 | ✅ |
+| 6 | Bản đồ số | REQ-06 | ✅ |
+| 7 | Trợ lý AI mini | REQ-07 | ✅ |
+| 8 | Đóng góp (Google Form) + QR & học liệu in | REQ-08, REQ-09 | ✅ |
+| 9 | Công cụ giáo viên: đồng bộ lời với bản ghi | REQ-03 | ✅ |
+| 10 | Kiểm thử tự động + kiểm thử thủ công trên Chrome (cả đường dẫn `/sandiu/`) | tất cả | ✅ |
+| 11 | Đẩy lên GitHub + GitHub Pages | REQ-12 | ✅ |
 
 ## 5. Việc cần người dùng (giáo viên) bổ sung
 Xem `content-status.md` — danh sách nội dung còn thiếu và cách bổ sung.

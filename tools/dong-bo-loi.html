@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Công cụ đồng bộ lời — Soọng Cô Nam Hòa</title>
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    body { padding-bottom: 20px; }
+    .tline { display: grid; grid-template-columns: 70px 1fr; gap: 8px; padding: 8px 10px; border-radius: 10px; }
+    .tline.cur { background: var(--red-soft); outline: 2px solid var(--red); }
+    .tline .tt { font-variant-numeric: tabular-nums; color: var(--green); font-weight: 700; }
+    textarea { width: 100%; min-height: 220px; font-family: ui-monospace, monospace; font-size: 13px; border-radius: 12px; border: 1px solid var(--line); padding: 10px; }
+    kbd { background: #fff; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; padding: 0 6px; }
+  </style>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="../index.html#/"><img src="../assets/img/favicon.svg" alt="" width="34" height="34"><span class="brand-text"><strong>Soọng Cô</strong><small>Công cụ giáo viên</small></span></a></header>
+  <div class="motif-band"></div>
+  <main>
+    <div class="page-head"><div class="eyebrow">REQ-03 · Dành cho giáo viên</div><h1>Đồng bộ lời với bản ghi âm</h1>
+      <p>Chọn bài và file ghi âm (30–60 giây). Bấm <b>Phát</b>, mỗi khi nghệ nhân bắt đầu hát một câu thì bấm <b>Đánh dấu câu</b> (hoặc phím <kbd>Space</kbd>). Xong, sao chép đoạn mã vào <code>data/songs.js</code>.</p></div>
+    <div class="grid cols-2">
+      <div class="card stack">
+        <label class="small muted" for="song">1. Chọn bài hát</label><select id="song" class="input"></select>
+        <label class="small muted" for="file">2. Chọn file ghi âm / video trên máy (mp3, m4a, mp4…)</label><input id="file" type="file" accept="audio/*,video/*" class="input" style="padding-top:10px">
+        <label class="small muted" for="fname">3. Tên file khi đặt vào thư mục <code>media/</code></label><input id="fname" class="input" placeholder="vd: ca-ngoi-viet-nam.mp3">
+        <audio id="media" controls style="width:100%"></audio>
+        <div class="row"><button class="btn primary" id="mark" type="button">⏺ Đánh dấu câu 1</button><button class="btn" id="undo" type="button">↶ Hoàn tác</button><button class="btn" id="reset" type="button">Làm lại</button></div>
+        <p class="small muted" id="hint">Chưa chọn file ghi âm.</p>
+      </div>
+      <div class="card"><h2>Các câu</h2><div id="lines"></div></div>
+    </div>
+    <div class="card section stack"><h2>4. Đoạn mã để dán vào <code>data/songs.js</code></h2>
+      <p class="small muted">Thay toàn bộ phần <code>media: null,</code> và <code>parts: [...]</code> của bài tương ứng bằng đoạn dưới đây; chép file ghi âm vào thư mục <code>media/</code>.</p>
+      <textarea id="out" readonly></textarea><div class="row"><button class="btn green" id="copy" type="button">📋 Sao chép</button></div></div>
+  </main>
+  <script src="../data/config.js"></script>
+  <script src="../data/sources.js"></script>
+  <script src="../data/songs.js"></script>
+  <script src="../assets/js/core.js"></script>
+  <script>
+  (function () {
+    "use strict";
+    var SD = window.SD, U = SD.util;
+    var sel = U.$("#song"), media = U.$("#media"), linesEl = U.$("#lines"), out = U.$("#out"), markBtn = U.$("#mark"), fname = U.$("#fname");
+    var song, flat, marks = [], mediaType = "audio";
+    sel.innerHTML = SD.songs.map(function (s) { return '<option value="' + s.id + '">' + U.esc(s.title) + "</option>"; }).join("");
+    function load() {
+      song = U.songById(sel.value); flat = U.songLines(song);
+      marks = flat.map(function (l) { return typeof l.t === "number" ? l.t : null; });
+      if (marks.some(function (m) { return m == null; })) marks = [];
+      if (!fname.value || fname.dataset.auto) { fname.value = song.id + ".mp3"; fname.dataset.auto = "1"; }
+      draw();
+    }
+    function draw() {
+      var n = marks.length;
+      linesEl.innerHTML = flat.map(function (l, i) {
+        return '<div class="tline' + (i === n ? " cur" : "") + '"><span class="tt">' + (marks[i] != null ? marks[i].toFixed(2) + "s" : "—") + "</span><span><b>" + U.esc(l.pa) + '</b><br><span class="small muted">' + U.esc(l.vn) + "</span></span></div>";
+      }).join("");
+      markBtn.textContent = n < flat.length ? "⏺ Đánh dấu câu " + (n + 1) : "✅ Đã đánh dấu đủ";
+      markBtn.disabled = n >= flat.length;
+      emit();
+    }
+    function q(s) { return JSON.stringify(s); }
+    function emit() {
+      var k = 0, body = [];
+      var src = "media/" + (fname.value.trim() || song.id + ".mp3");
+      body.push("    media: { type: " + q(mediaType) + ", src: " + q(src) + ", credit: " + q("Ghi âm: …") + " },");
+      body.push("    parts: [");
+      song.parts.forEach(function (p, pi) {
+        body.push("      { label: " + q(p.label || "") + ", lines: [");
+        p.lines.forEach(function (l, li) {
+          var t = marks[k++];
+          body.push("        { sd: " + q(l.sd || "") + ", pa: " + q(l.pa) + ", vn: " + q(l.vn) + (t != null ? ", t: " + t.toFixed(2) : "") + " }" + (li < p.lines.length - 1 ? "," : ""));
+        });
+        body.push("      ] }" + (pi < song.parts.length - 1 ? "," : ""));
+      });
+      body.push("    ]");
+      out.value = body.join("\n");
+    }
+    function mark() {
+      if (!media.src) { U.toast("Hãy chọn file ghi âm trước."); return; }
+      if (marks.length >= flat.length) return;
+      var t = media.currentTime;
+      if (marks.length && t <= marks[marks.length - 1]) { U.toast("Mốc mới phải sau mốc trước."); return; }
+      marks.push(+t.toFixed(2)); draw();
+    }
+    sel.addEventListener("change", load);
+    fname.addEventListener("input", function () { delete fname.dataset.auto; emit(); });
+    U.$("#file").addEventListener("change", function (e) {
+      var f = e.target.files[0]; if (!f) return;
+      mediaType = /^video/.test(f.type) ? "video" : "audio";
+      media.src = URL.createObjectURL(f);
+      fname.value = U.fold(f.name).replace(/[^a-z0-9.\-]+/g, "-"); delete fname.dataset.auto;
+      U.$("#hint").textContent = "Đã nạp: " + f.name + ". Bấm ▶ trên trình phát, rồi đánh dấu từng câu.";
+      emit();
+    });
+    markBtn.addEventListener("click", mark);
+    U.$("#undo").addEventListener("click", function () { marks.pop(); draw(); });
+    U.$("#reset").addEventListener("click", function () { marks = []; media.currentTime = 0; draw(); });
+    document.addEventListener("keydown", function (e) {
+      if (e.code === "Space" && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA" && document.activeElement.tagName !== "SELECT") { e.preventDefault(); mark(); }
+    });
+    U.$("#copy").addEventListener("click", function () {
+      out.select();
+      (navigator.clipboard ? navigator.clipboard.writeText(out.value) : Promise.reject()).then(function () { U.toast("Đã sao chép."); }, function () { document.execCommand("copy"); U.toast("Đã sao chép."); });
+    });
+    var tst = document.createElement("div"); tst.id = "toast"; tst.className = "toast"; tst.hidden = true; document.body.appendChild(tst);
+    load();
+  })();
+  </script>
+</body>
+</html>

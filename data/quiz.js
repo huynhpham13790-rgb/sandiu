@@ -1,0 +1,47 @@
+/* REQ-05, REQ-11 — Ngân hàng câu hỏi "Tìm hiểu văn hóa Sán Dìu".
+ * Câu hỏi "Đoán nghĩa câu hát" và "Nối câu đối đáp" được SINH TỰ ĐỘNG từ data/songs.js và data/dictionary.js.
+ * answer: chỉ số (0-based) của đáp án đúng trong options. explain: giải thích hiện sau khi trả lời. */
+window.SD = window.SD || {};
+
+SD.quizCulture = [
+  { q: "Trong tiếng Sán Dìu, \"Soọng\" nghĩa là gì?", options: ["Hát", "Múa", "Nói chuyện", "Đi chơi"], answer: 0,
+    explain: "\"Soọng\" là hát, \"Cô\" là ca — Soọng cô là hát ca.", source: "S1" },
+  { q: "Lời Soọng cô thường được viết theo thể thơ nào?", options: ["Lục bát", "Thất ngôn tứ tuyệt (4 câu, mỗi câu 7 chữ)", "Song thất lục bát", "Thơ tự do"], answer: 1,
+    explain: "Mỗi bài thường có 4 câu 7 chữ — thể thất ngôn tứ tuyệt, ghi bằng chữ Hán Nôm.", source: "S1" },
+  { q: "Hát Sọong cô của người Sán Dìu (Đồng Hỷ, Thái Nguyên) được đưa vào Danh mục di sản văn hóa phi vật thể quốc gia năm nào?", options: ["2010", "2015", "2019", "2023"], answer: 1,
+    explain: "Theo Quyết định 3465/QĐ-BVHTTDL ngày 13/10/2015 của Bộ Văn hóa, Thể thao và Du lịch.", source: "S7" },
+  { q: "Trong Danh mục di sản, hát Sọong cô thuộc loại hình nào?", options: ["Lễ hội truyền thống", "Tập quán xã hội và tín ngưỡng", "Nghệ thuật trình diễn dân gian", "Nghề thủ công truyền thống"], answer: 2,
+    explain: "Quyết định 3465/QĐ-BVHTTDL xếp hát Sọong cô vào loại hình Nghệ thuật trình diễn dân gian.", source: "S7" },
+  { q: "Khi hát Soọng cô, người ta dùng nhạc cụ đệm nào?", options: ["Đàn tính", "Khèn", "Trống và chiêng", "Không có nhạc đệm — chỉ giọng hát mộc"], answer: 3,
+    explain: "Theo nghệ nhân Trịnh Ngọc Thông, Soọng cô có âm điệu lên xuống tự do nên không phối khí hay đệm nhạc.", source: "S2" },
+  { q: "Theo truyền thuyết về nguồn gốc Soọng cô, hai chị em sống sót sau trận lụt nhờ chui vào đâu?", options: ["Quả bầu khô", "Chiếc thuyền gỗ", "Hang đá", "Ống tre lớn"], answer: 0,
+    explain: "Hai chị em chui vào quả bầu khô; con cháu sau này phải sang làng khác tìm bạn tình và dùng tiếng hát để bày tỏ lòng mình.", source: "S1" },
+  { q: "Khi trai gái sang làng khác hát giao duyên thì họ được gọi là gì?", options: ["Chủ", "Khách", "Quan viên", "Bạn đường"], answer: 1,
+    explain: "Người sang làng khác hát gọi là \"khách\", trai gái ở làng sở tại gọi là \"chủ\".", source: "S5" },
+  { q: "Trước khi được hát ở nhà chủ, bên khách phải làm gì?", options: ["Têm trầu cau mời và xin phép", "Đánh trống báo hiệu", "Mang quà là gà, rượu", "Không cần làm gì"], answer: 0,
+    explain: "Bên khách phải têm trầu cau mời và xin phép mới được hát.", source: "S5" },
+  { q: "Các bài đã hát trong đêm thứ nhất chỉ được hát lại vào đêm thứ mấy?", options: ["Đêm thứ hai", "Đêm thứ ba", "Đêm thứ năm", "Không bao giờ được hát lại"], answer: 2,
+    explain: "Cuộc hát có khi kéo dài nhiều đêm; bài hát đêm thứ nhất chỉ được phép hát lại vào đêm thứ năm.", source: "S5" },
+  { q: "Chặng hát mở đầu của một đêm hát giao duyên gọi là gì?", options: ["Hun lý cô", "Pát cô thói", "Cay tháy cô", "Then song cô"], answer: 1,
+    explain: "Pát cô thói (hát mở đầu) → soi cô → long hói cô → sêch phan cô → cay tháy cô → then song cô → hun lý cô (chia tay).", source: "S5" },
+  { q: "\"Hun lý cô\" là chặng hát nào?", options: ["Hát mời ăn đêm", "Hát tỏ tình", "Hát chia tay, hẹn gặp lại", "Hát gà gáy năm canh"], answer: 2,
+    explain: "Hun lý cô là chặng cuối — hát chia tay, hẹn gặp lại.", source: "S5" },
+  { q: "Khăn đội thường ngày của phụ nữ Sán Dìu được đội theo hình gì?", options: ["Mỏ quạ", "Đầu rồng", "Cánh bướm", "Vấn tròn"], answer: 0,
+    explain: "Khăn đen bằng vải chéo, đội theo hình mỏ quạ; ngày cưới cô dâu đội cái pại thay khăn mỏ quạ.", source: "S6" },
+  { q: "Ngày cưới, cô dâu Sán Dìu đội gì thay cho khăn mỏ quạ?", options: ["Nón lá", "Cái pại", "Khăn piêu", "Mũ bạc"], answer: 1,
+    explain: "Cô dâu đội cái pại, thắt 2 dây lưng và đeo săn su quả đào.", source: "S6" },
+  { q: "Món ăn nhất thiết phải có trên mâm cỗ cưới của người Sán Dìu là gì?", options: ["Bánh chưng", "Khâu nhục", "Xôi ngũ sắc", "Cá nướng"], answer: 1,
+    explain: "Khâu nhục — thịt lợn ba chỉ cả miếng lớn ướp gia vị, mật ong, hấp cách thủy.", source: "S6" },
+  { q: "\"Săn su quả đào\" của phụ nữ Sán Dìu dùng để làm gì?", options: ["Đựng kim chỉ", "Đựng trầu têm sẵn", "Đựng tiền", "Treo trong nhà để thờ"], answer: 1,
+    explain: "Là đồ trang sức đặc biệt dùng đựng trầu têm sẵn; nhà giàu làm bằng bạc.", source: "S6" },
+  { q: "Hiện nay (2025), ai là Chủ nhiệm Câu lạc bộ Soọng cô xóm Na Quán, xã Nam Hòa?", options: ["Nghệ nhân Trịnh Ngọc Thông", "Bà Miêu Thị Nguyệt", "Bà Vi Thị Chanh", "Ông Hoàng Văn Phúc"], answer: 0,
+    explain: "Ông Trịnh Ngọc Thông (sinh 1943). Bà Miêu Thị Nguyệt là Chủ nhiệm CLB Soọng cô xã Nam Hòa giai đoạn 2012–2016.", source: "S2" },
+  { q: "Nghệ nhân Trịnh Ngọc Thông đã sưu tầm, dịch lại khoảng bao nhiêu bài Soọng cô viết bằng chữ Hán cổ?", options: ["Khoảng 50 bài", "Khoảng 500 bài", "Hơn 5.000 bài", "Hơn 50.000 bài"], answer: 2,
+    explain: "Hơn 5.000 bài được ông sưu tầm, dịch lại, ghi chép tỉ mỉ vào sổ tay.", source: "S2" },
+  { q: "Lớp truyền dạy hát Soọng Cô tháng 8/2023 ở xã Nam Hòa được tổ chức tại xóm nào?", options: ["Xóm Na Quán", "Xóm Bờ Suối", "Xóm Chí Son", "Xóm Đồng Chốc"], answer: 1,
+    explain: "Lớp khai giảng ngày 22/8/2023 tại xóm Bờ Suối, có 35 học viên người Sán Dìu.", source: "S3" },
+  { q: "Người Sán Dìu được cho là có nguồn gốc từ vùng nào?", options: ["Vân Nam (Trung Quốc)", "Quảng Đông (Trung Quốc)", "Thượng Lào", "Tây Nguyên"], answer: 1,
+    explain: "Người Sán Dìu có nguồn gốc từ một tộc người nhỏ ở Quảng Đông (Trung Quốc), vì vậy tiếng nói gần với tiếng Hán.", source: "S5" },
+  { q: "Từ ngày 01/7/2025, xã Nam Hòa mới được hợp nhất từ xã Nam Hòa cũ và xã nào?", options: ["Xã Hóa Thượng", "Xã Cây Thị", "Thị trấn Trại Cau", "Xã Linh Sơn"], answer: 1,
+    explain: "Theo Nghị quyết 1683/NQ-UBTVQH15, toàn bộ xã Cây Thị và xã Nam Hòa được sắp xếp thành xã Nam Hòa.", source: "S8" }
+];

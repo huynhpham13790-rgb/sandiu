@@ -1,0 +1,124 @@
+// Kiểm thử các hàm thuần: REQ-03 (thời gian lời), REQ-04 (từ điển), REQ-05 (quiz), REQ-07 (trợ lý), REQ-08 (link Form), REQ-12
+import { load, DATA_FILES, APP_FILES, test, eq, ok, done, seeded } from "./lib/load.mjs";
+const SD = load(DATA_FILES.concat(APP_FILES));
+const U = SD.util;
+console.log("\nKiểm thử đơn vị");
+
+/* Tiện ích */
+test("fold bỏ dấu tiếng Việt, đ→d, chữ thường", () => {
+  eq(U.fold("Soọng Cô"), "soong co"); eq(U.fold("Đồng Hỷ"), "dong hy"); eq(U.fold("  Khâu   NHỤC "), "khau nhuc");
+});
+test("esc chống chèn HTML", () => eq(U.esc('<a href="x">&'), "&lt;a href=&quot;x&quot;&gt;&amp;"));
+test("router.parse tách đường dẫn, tham số, query", () => {
+  const r = SD.router.parse("#/lan-dieu/ca-ngoi-viet-nam?chu-de=giao-duyen&x=a+b");
+  eq(r.key, "lan-dieu"); eq(r.params[0], "ca-ngoi-viet-nam"); eq(r.query["chu-de"], "giao-duyen"); eq(r.query.x, "a b");
+  eq(SD.router.parse("").key, ""); eq(SD.router.parse("#/").key, "");
+});
+
+/* REQ-03 */
+const T = SD.playerTiming;
+test("REQ-03 nhịp: thời gian tăng dần, liền mạch, câu dài lâu hơn câu ngắn", () => {
+  const lines = [{ pa: "Háo hói en" }, { pa: "Nhòng kim dzíu thùi tiêm mạo rèn" }];
+  const t = T.compute(lines, 5);
+  eq(t.length, 2); eq(t[0].start, 0); eq(t[0].end, t[1].start); ok(t[1].end - t[1].start > t[0].end - t[0].start);
+  ok(Math.abs((t[1].end - t[1].start) - 5) < 0.01, "câu 7 chữ = secondsPerLine");
+});
+test("REQ-03 có mốc t: dùng đúng mốc; câu cuối kết thúc ở thời lượng media", () => {
+  const t = T.compute([{ pa: "a", t: 1 }, { pa: "b", t: 4.5 }], 5, 9);
+  eq(t[0].start, 1); eq(t[0].end, 4.5); eq(t[1].end, 9);
+});
+test("REQ-03 có media nhưng thiếu t: chia theo thời lượng bản ghi", () => {
+  const t = T.compute([{ pa: "a b c d e f g" }, { pa: "a b c d e f g" }], 5, 40);
+  ok(Math.abs(t[1].end - 40) < 1e-9 && Math.abs(t[0].end - 20) < 1e-9);
+});
+test("REQ-03 activeIndex chọn đúng câu theo thời điểm", () => {
+  const t = [{ start: 0, end: 2 }, { start: 2, end: 5 }, { start: 5, end: 9 }];
+  eq(T.activeIndex(t, 0), 0); eq(T.activeIndex(t, 2.5), 1); eq(T.activeIndex(t, 8.9), 2); eq(T.activeIndex(t, -1), -1);
+});
+test("REQ-03 mọi bài trong kho tính được thời lượng 10–90 giây ở chế độ nhịp", () => {
+  for (const s of SD.songs) {
+    const t = T.compute(U.songLines(s), SD.config.secondsPerLine);
+    const d = t[t.length - 1].end; ok(d >= 10 && d <= 90, s.id + " = " + d.toFixed(1) + "s");
+  }
+});
+test("fmt định dạng m:ss", () => { eq(T.fmt(0), "0:00"); eq(T.fmt(65.4), "1:05"); });
+
+/* REQ-04 */
+test("REQ-04 tìm không dấu: 'soong co' ra 'soọng cô' đầu tiên", () => eq(SD.dict.search("soong co")[0].word, "soọng cô"));
+test("REQ-04 tìm theo nghĩa: 'khach' ra 'hác'", () => ok(SD.dict.search("khach").some((e) => e.word === "hác")));
+test("REQ-04 tìm theo nghĩa có dấu: 'cưới' ra 'pại' và 'khâu nhục'", () => {
+  const w = SD.dict.search("cưới").map((e) => e.word); ok(w.includes("pại") && w.includes("khâu nhục"));
+});
+test("REQ-04 lọc nhóm 'dem-hat' trả đúng 7 chặng", () => eq(SD.dict.search("", "dem-hat").length, 7));
+test("REQ-04 không khớp → rỗng", () => eq(SD.dict.search("xyzxyz").length, 0));
+test("REQ-04 ví dụ tự tìm trong lời: 'Súi Nam' xuất hiện ở bài ca ngợi Việt Nam", () => {
+  const e = SD.dictionary.find((x) => x.word === "Súi Nam");
+  ok(SD.dict.examples(e).some((x) => x.song.id === "ca-ngoi-viet-nam"));
+});
+test("REQ-04 mọi mục 'suy-luan' đều có ít nhất 1 ví dụ trong lời hát (bằng chứng đối chiếu)", () => {
+  for (const e of SD.dictionary.filter((x) => x.status === "suy-luan")) ok(SD.dict.examples(e).length > 0, e.word);
+});
+
+/* REQ-05 */
+const G = SD.quizGen;
+test("REQ-05 đoán nghĩa: 4 lựa chọn khác nhau, đáp án đúng là dịch nghĩa của câu", () => {
+  const all = G.allLines();
+  for (const q of G.guess(8, seeded(1))) {
+    eq(q.options.length, 4); eq(new Set(q.options).size, 4);
+    const line = all.find((x) => x.line.pa === q.lyric); ok(line); eq(q.options[q.answer], line.line.vn);
+  }
+});
+test("REQ-05 văn hóa: trộn lựa chọn nhưng giữ đúng đáp án", () => {
+  for (const q of G.culture(20, seeded(7))) {
+    const orig = SD.quizCulture.find((c) => c.q === q.q); eq(q.options[q.answer], orig.options[orig.answer]);
+  }
+});
+test("REQ-05 nối đối đáp: 3 cặp, thứ tự bên phải là hoán vị", () => {
+  const m = G.match("doi-dap", seeded(3)); eq(m.pairs.length, 3); eq([...m.rightOrder].sort().join(), "0,1,2");
+});
+test("REQ-05 nối chặng hát & từ vựng: 4 cặp, chỉ dùng mục có nguồn công bố", () => {
+  for (const k of ["chang-hat", "tu-vung"]) {
+    const m = G.match(k, seeded(5)); eq(m.pairs.length, 4, k);
+    for (const p of m.pairs) { const e = SD.dictionary.find((x) => x.word === p.l); ok(e && e.status === "nguon-cong-bo", p.l); }
+  }
+});
+test("REQ-05 cấu hình 4 chế độ đúng số câu", () => {
+  eq(G.build("doan-nghia", seeded()).length, 8); eq(G.build("noi-doi-dap", seeded()).length, 3);
+  eq(G.build("van-hoa", seeded()).length, 10); eq(G.build("tong-hop", seeded()).length, 10);
+});
+test("REQ-05 điểm câu nối: đúng hết = 10, sai 1/3 lần ≈ 7, sai nhiều = 0", () => {
+  eq(G.matchScore(3, 0), 10); eq(G.matchScore(3, 1), 7); eq(G.matchScore(3, 9), 0);
+});
+
+/* REQ-07 */
+const A = SD.assistant;
+const ask = (q) => A.answer(q);
+const cases = [
+  ["Soọng cô là gì?", "soong-co-la-gi"], ["soong co la gi", "soong-co-la-gi"],
+  ["Hát soọng cô có dùng nhạc cụ không?", "nhac-cu"], ["di san nam nao", "di-san"],
+  ["Phụ nữ Sán Dìu mặc gì?", "trang-phuc-nu"], ["trang phuc nam gioi", "trang-phuc-nam"],
+  ["Trịnh Ngọc Thông là ai", "nghe-nhan-thong"], ["truyền thuyết quả bầu", "nguon-goc-truyen-thuyet"],
+  ["các chặng hát đêm giao duyên", "chang-dem-hat"], ["khâu nhục là món gì", "am-thuc-le-tet"],
+  ["xã nam hòa thuộc huyện nào", "dia-gioi"], ["vùng chè nam hòa", "che-nam-hoa"],
+  ["hát đám cưới gồm những phần nào", "hat-dam-cuoi"], ["cô dâu đội gì", "trang-phuc-cuoi-trang-suc"],
+  ["lớp truyền dạy năm 2023", "truyen-day-2023"], ["thể thơ của soọng cô", "the-tho"],
+  ["quần áo cô dâu", "trang-phuc-cuoi-trang-suc"], ["bao nhiêu người sán dìu", "dan-so"], ["váy", "trang-phuc-nu"],
+  ["soọng cô có từ bao giờ", "nguon-goc-truyen-thuyet"], ["clb còn hoạt động không", "cau-lac-bo"]
+];
+for (const [q, id] of cases) test(`REQ-07 “${q}” → ${id}`, () => { const r = ask(q); eq(r.type, "answer", "loại"); eq(r.entry.id, id); });
+test("REQ-07 câu ngoài phạm vi → 'none', không bịa", () => {
+  for (const q of ["giá vàng hôm nay", "thời tiết Hà Nội ngày mai", "công thức nấu phở bò", "toán lớp 5", "bóng đá"]) eq(ask(q).type, "none", q);
+});
+test("REQ-07 lời chào → smalltalk", () => eq(ask("xin chào").type, "smalltalk"));
+test("REQ-07 câu rỗng → none", () => eq(ask("   ").type, "none"));
+
+/* REQ-08 */
+test("REQ-08 formLink: link viewform → embed", () => {
+  const l = SD.formLink("https://docs.google.com/forms/d/e/1FAIpQLSabc_DEF-123/viewform?usp=sf_link");
+  eq(l.embed, "https://docs.google.com/forms/d/e/1FAIpQLSabc_DEF-123/viewform?embedded=true");
+});
+test("REQ-08 formLink: forms.gle → chỉ mở link; rỗng/sai → null", () => {
+  eq(SD.formLink("https://forms.gle/AbC123").embed, null);
+  eq(SD.formLink(""), null); eq(SD.formLink("javascript:alert(1)"), null); eq(SD.formLink("https://evil.com/forms/d/x"), null);
+});
+done("unit");

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kiểm thử đầu-cuối — Soọng Cô Nam Hòa</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; display: flex; gap: 16px; padding: 12px; background: #f4f4f4; }
+    #frames { display: flex; flex-direction: column; gap: 8px; }
+    iframe { width: 390px; height: 844px; border: 1px solid #999; background: #fff; }
+    #print-frame { height: 300px; }
+    #log { flex: 1; font: 13px/1.5 ui-monospace, monospace; white-space: pre-wrap; }
+    .ok { color: #17803d; } .bad { color: #c0261b; font-weight: 700; } h1 { font-size: 18px; margin: 0 0 8px; }
+    #summary { font-size: 20px; font-weight: 800; margin: 8px 0; }
+  </style>
+</head>
+<body>
+  <div id="frames">
+    <iframe id="app" allow="autoplay" src="../index.html" title="Ứng dụng (khung điện thoại 390px)"></iframe>
+    <iframe id="print-frame" title="Trang in"></iframe>
+  </div>
+  <div><h1>Kiểm thử đầu-cuối (REQ-01 … REQ-12)</h1><div id="summary">Đang chạy…</div><div id="log"></div></div>
+  <script src="../assets/vendor/qrcode/qrcode.js"></script>
+  <script>
+  /* Bộ kiểm thử chạy trong trình duyệt: mở index.html trong khung 390px (điện thoại), thao tác như người dùng, kiểm tra kết quả.
+   * Mở: <địa chỉ web>/tests/e2e.html — kết quả cuối cùng ghi vào window.E2E_RESULT */
+  (function () {
+    "use strict";
+    var frame = document.getElementById("app"), pframe = document.getElementById("print-frame"), logEl = document.getElementById("log");
+    var W, D, SD, errors = [], pass = 0, fail = 0, failures = [];
+    function log(cls, msg) { var s = document.createElement("div"); s.className = cls; s.textContent = msg; logEl.appendChild(s); }
+    function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+    async function until(fn, ms, label) {
+      var t0 = Date.now(); ms = ms || 3000;
+      while (Date.now() - t0 < ms) { try { var v = fn(); if (v) return v; } catch (e) { /* chờ */ } await sleep(40); }
+      throw new Error("Hết thời gian chờ: " + (label || fn.toString().slice(0, 80)));
+    }
+    function ok(v, msg) { if (!v) throw new Error(msg || "điều kiện sai"); }
+    function eq(a, b, msg) { if (a !== b) throw new Error((msg || "") + " — nhận " + JSON.stringify(a) + ", mong đợi " + JSON.stringify(b)); }
+    async function t(name, fn) {
+      try { await fn(); pass++; log("ok", "✔ " + name); }
+      catch (e) { fail++; failures.push(name + ": " + e.message); log("bad", "✘ " + name + "\n    → " + e.message); }
+    }
+    var $ = function (s) { return D.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(D.querySelectorAll(s)); };
+    async function go(hash, readySel) {
+      W.location.hash = hash; await sleep(30);
+      if (readySel) await until(function () { return $(readySel); }, 4000, readySel);
+    }
+    function click(el) { if (typeof el === "string") el = $(el); ok(el, "không tìm thấy phần tử để bấm"); el.click(); }
+    function noOverflow(label) { var w = D.documentElement.scrollWidth; ok(w <= 391, label + ": tràn ngang " + w + "px > 390px"); }
+    /* Tạo file WAV im lặng (giây) để thử chế độ có bản ghi */
+    function silentWav(sec) {
+      var rate = 8000, n = rate * sec, buf = new ArrayBuffer(44 + n), v = new DataView(buf);
+      function s(o, str) { for (var i = 0; i < str.length; i++) v.setUint8(o + i, str.charCodeAt(i)); }
+      s(0, "RIFF"); v.setUint32(4, 36 + n, true); s(8, "WAVE"); s(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+      v.setUint32(24, rate, true); v.setUint32(28, rate, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); s(36, "data"); v.setUint32(40, n, true);
+      for (var i = 0; i < n; i++) v.setUint8(44 + i, 128);
+      return new W.Blob([buf], { type: "audio/wav" });
+    }
+
+    async function run() {
+      await until(function () { return frame.contentWindow && frame.contentWindow.SD && frame.contentWindow.SD.pages && frame.contentWindow.document.querySelector("#main h1"); }, 8000, "nạp ứng dụng");
+      W = frame.contentWindow; D = W.document; SD = W.SD;
+      W.addEventListener("error", function (e) { errors.push(e.message); });
+      W.addEventListener("unhandledrejection", function (e) { errors.push("Promise: " + (e.reason && e.reason.message || e.reason)); });
+
+      /* REQ-12 */
+      await t("REQ-12 nạp đủ dữ liệu + 8 trang, đường dẫn tương đối chạy dưới thư mục con", function () {
+        ["home", "library", "dictionary", "quiz", "map", "contribute", "resources", "sources"].forEach(function (p) { ok(SD.pages[p], "thiếu trang " + p); });
+        ok(SD.songs.length && SD.dictionary.length && SD.places.length && SD.knowledge.length, "thiếu dữ liệu");
+        ok(typeof W.L === "object" && typeof W.qrcode === "function", "thiếu thư viện vendored");
+        ok(!/^\//.test($("link[rel=stylesheet][href*=style]").getAttribute("href")), "đường dẫn CSS tuyệt đối");
+      });
+
+      /* REQ-01, REQ-10 */
+      await go("#/", ".hero h1");
+      await t("REQ-01 trang chủ: tiêu đề, QĐ 3465, 8 lối tắt, số liệu khớp dữ liệu", function () {
+        ok(/Soọng Cô/.test($(".hero h1").textContent));
+        ok(/3465\/QĐ-BVHTTDL/.test($("#main").textContent), "thiếu thông tin quyết định di sản");
+        eq($$(".feature").length, 8, "số lối tắt");
+        eq($$(".stat b")[0].textContent, String(SD.songs.length), "số bài");
+        eq($$(".stat b")[1].textContent, String(SD.dictionary.length), "số từ");
+      });
+      await t("REQ-10 điện thoại 390px: có thanh điều hướng dưới, ẩn menu trên, không tràn ngang", function () {
+        ok(W.getComputedStyle($("#bottomnav")).display !== "none", "thanh dưới bị ẩn");
+        eq(W.getComputedStyle($("#topnav")).display, "none", "menu trên");
+        noOverflow("trang chủ");
+        var small = $$("#bottomnav a, #bottomnav button").filter(function (a) { return a.getBoundingClientRect().height < 44; });
+        eq(small.length, 0, "vùng chạm < 44px");
+      });
+      await t("REQ-10 nút 'Thêm' mở bảng chức năng, chạm 1 mục thì đóng", async function () {
+        click("#more-btn"); ok(!$("#more-sheet").hidden, "không mở");
+        click('#more-grid a[href="#/nguon"]'); await sleep(80); ok($("#more-sheet").hidden, "không đóng");
+        await until(function () { return /Nguồn tham khảo/.test($("#main h1").textContent); });
+      });
+
+      /* REQ-02 */
+      await go("#/lan-dieu", ".song-card");
+      await t("REQ-02 kho làn điệu: đủ bài, lọc theo chủ đề", async function () {
+        eq($$(".song-card").length, SD.songs.length, "tổng số bài");
+        click('[data-theme="giao-duyen"]');
+        await until(function () { return $('[data-theme="giao-duyen"][aria-pressed="true"]'); });
+        eq($$(".song-card").length, SD.songs.filter(function (s) { return s.theme === "giao-duyen"; }).length, "số bài giao duyên");
+        click('[data-theme="lao-dong"]');
+        await until(function () { return $('[data-theme="lao-dong"][aria-pressed="true"]'); });
+        ok($(".theme-intro .notice"), "chủ đề hái chè thiếu lời mời đóng góp");
+        noOverflow("kho làn điệu");
+      });
+
+      /* REQ-03 chế độ nhịp */
+      await go("#/lan-dieu/ca-ngoi-viet-nam", ".player");
+      await t("REQ-03 lời 3 cột: mỗi câu có chữ gốc / phiên âm / dịch nghĩa", function () {
+        eq($$(".line").length, 4, "số câu");
+        $$(".line").forEach(function (l) { ok(l.querySelector(".c.sd") && l.querySelector(".c.pa") && l.querySelector(".c.vn"), "thiếu cột"); });
+        eq($(".line .c.pa").textContent, "Sọng theo sếnh cô hồ Súi Nam");
+        ok(/chưa có bản ghi/.test($(".p-mode").textContent), "nhãn chế độ nhịp");
+        noOverflow("trình phát");
+      });
+      await t("REQ-03 phát: câu đang hát được tô sáng và chạy tiếp theo thời gian", async function () {
+        var p = SD.currentPlayer; click(".b-play");
+        await until(function () { return $(".line.active"); }, 1500, "tô sáng câu 1");
+        eq(p.activeIndex, 0); ok(p.isPlaying(), "không phát");
+        p.seek(p.getTimes()[1].start - 0.3);
+        await until(function () { return p.activeIndex === 1; }, 1500, "tự chuyển sang câu 2");
+        click(".b-play"); ok(!p.isPlaying(), "không dừng");
+      });
+      await t("REQ-03 bấm câu để nhảy, nút câu sau/trước", async function () {
+        var p = SD.currentPlayer;
+        click($$(".line")[3]); await until(function () { return p.activeIndex === 3; }, 1000, "nhảy câu 4");
+        p.pause(); click(".b-prev"); await until(function () { return p.activeIndex === 2; }, 1000, "câu trước");
+        click(".b-next"); await until(function () { return p.activeIndex === 3; }, 1000, "câu sau");
+      });
+      await t("REQ-03 bật/tắt cột, luôn giữ ít nhất 1 cột", function () {
+        click('[data-layer="vn"]'); ok($(".lyrics").classList.contains("hide-vn"), "không ẩn cột dịch");
+        click('[data-layer="sd"]'); click('[data-layer="pa"]');
+        ok(!$(".lyrics").classList.contains("hide-pa"), "đã cho tắt hết cả 3 cột");
+        click('[data-layer="vn"]'); click('[data-layer="sd"]');
+        ok(!$(".lyrics").className.match(/hide-/), "không bật lại được");
+      });
+      await t("REQ-03 rời trang thì dừng trình phát", async function () {
+        SD.currentPlayer.play(); await go("#/tu-dien", "#dict-q");
+        ok(!SD.currentPlayer, "trình phát chưa được hủy");
+      });
+
+      /* REQ-03 chế độ có bản ghi (file WAV tạo tại chỗ) */
+      await t("REQ-03 có bản ghi: đồng bộ theo mốc t của file âm thanh", async function () {
+        var url = W.URL.createObjectURL(silentWav(8));
+        SD.songs.push({ id: "e2e-ban-ghi", title: "E2E bản ghi", theme: "que-huong", region: "x", performer: "x", context: "x", source: "S2", status: "nguon-cong-bo",
+          media: { type: "audio", src: url, credit: "thử" }, parts: [{ label: "", lines: [{ sd: "", pa: "a b c", vn: "1", t: 0.5 }, { sd: "", pa: "d e f", vn: "2", t: 3 }, { sd: "", pa: "g h i", vn: "3", t: 5.5 }] }] });
+        await go("#/lan-dieu/e2e-ban-ghi", ".player");
+        var p = SD.currentPlayer; eq(p.getMode(), "media", "chế độ");
+        await until(function () { return p.media.readyState >= 1; }, 3000, "nạp metadata");
+        p.media.muted = true; p.seek(3.2);
+        await until(function () { return p.activeIndex === 1; }, 2000, "câu 2 tại 3.2s");
+        p.seek(6); await until(function () { return p.activeIndex === 2; }, 2000, "câu 3 tại 6s");
+        /* (Phát thật cần thao tác người dùng — Chrome chặn tự phát; được kiểm thử tay, xem docs/testing.md TC-M03) */
+        ok(/Bản ghi/.test($(".p-mode").textContent));
+      });
+      SD.songs = SD.songs.filter(function (s) { return s.id.indexOf("e2e-") !== 0; });
+      await t("REQ-03 file bản ghi bị thiếu → tự chuyển sang chạy lời theo nhịp", async function () {
+        SD.songs.push({ id: "e2e-thieu-file", title: "E2E thiếu file", theme: "que-huong", region: "x", performer: "x", context: "x", source: "S2", status: "nguon-cong-bo",
+          media: { type: "audio", src: "media/khong-ton-tai.mp3" }, parts: [{ label: "", lines: [{ sd: "", pa: "a b", vn: "1" }, { sd: "", pa: "c d", vn: "2" }] }] });
+        await go("#/lan-dieu/e2e-thieu-file", ".player");
+        await until(function () { return SD.currentPlayer.getMode() === "nhip"; }, 4000, "chuyển chế độ");
+      });
+      SD.songs = SD.songs.filter(function (s) { return s.id.indexOf("e2e-") !== 0; });
+
+      /* REQ-04 */
+      await go("#/tu-dien", "#dict-q");
+      async function search(q) { var i = $("#dict-q"); i.value = q; i.dispatchEvent(new W.Event("input")); await sleep(200); }
+      await t("REQ-04 tìm không dấu 'khach' → có 'hác'; có ví dụ trong lời hát", async function () {
+        await search("khach");
+        ok($$(".entry-word").some(function (e) { return e.textContent === "hác"; }), "không thấy 'hác'");
+        ok($(".entry-ex a"), "thiếu ví dụ liên kết bài hát");
+      });
+      await t("REQ-04 tìm 'soong co' → mục đầu là 'soọng cô', có tô sáng", async function () {
+        await search("soong co"); eq($(".entry-word").textContent, "soọng cô"); ok($(".entry-word mark"), "không tô sáng");
+      });
+      await t("REQ-04 lọc nhóm chặng hát → 7 mục; từ lạ → trạng thái trống", async function () {
+        await search(""); click('[data-g="dem-hat"]'); await sleep(60); eq($$(".entry").length, 7);
+        click('[data-g="tat-ca"]'); await search("qwertyzz"); ok($("#dict-list .empty"), "không có trạng thái trống");
+        await search(""); eq($$(".entry").length, SD.dictionary.length); noOverflow("từ điển");
+      });
+
+      /* REQ-05 */
+      function correctIndexFor() {
+        var qtext = $(".question").textContent, lyric = $(".q-lyric .pa");
+        var opts = $$(".opt").map(function (o) { return o.textContent.replace(/^[A-D]\.\s*/, ""); });
+        if (lyric) {
+          var pa = lyric.textContent.replace(/[“”]/g, "");
+          var line = null; SD.songs.forEach(function (s) { SD.util.songLines(s).forEach(function (l) { if (l.pa === pa) line = l; }); });
+          return opts.indexOf(line.vn);
+        }
+        var c = SD.quizCulture.filter(function (x) { return x.q === qtext; })[0];
+        return opts.indexOf(c.options[c.answer]);
+      }
+      async function answerMcq(right) {
+        var ci = correctIndexFor(); ok(ci >= 0, "không xác định được đáp án");
+        var pick = right ? ci : (ci + 1) % 4;
+        click($$(".opt")[pick]); await sleep(30);
+        ok($(".opt.correct"), "không hiện đáp án đúng");
+        if (!right) ok($(".opt.wrong"), "không đánh dấu sai");
+        click("#q-next"); await sleep(40);
+      }
+      async function solveMatch(mistakes) {
+        for (var m = 0; m < mistakes; m++) {
+          var l = $('.mitem[data-side="l"]:not(.paired)'), k = l.getAttribute("data-k");
+          var wrongR = $$('.mitem[data-side="r"]:not(.paired)').filter(function (r) { return r.getAttribute("data-k") !== k; })[0];
+          click(l); click(wrongR); await sleep(20);
+        }
+        var lefts = $$('.mitem[data-side="l"]');
+        for (var i = 0; i < lefts.length; i++) {
+          var key = lefts[i].getAttribute("data-k");
+          click(lefts[i]); click($('.mitem[data-side="r"][data-k="' + key + '"]')); await sleep(10);
+        }
+        await until(function () { return $("#q-next"); }, 1000, "hoàn thành câu nối");
+      }
+      await t("REQ-05 văn hóa: 9 đúng + 1 sai = 90/100, có ôn lại câu sai", async function () {
+        await go("#/tro-choi", "[data-mode]");
+        click('[data-mode="van-hoa"]'); await until(function () { return $(".question"); });
+        for (var i = 0; i < 10; i++) await answerMcq(i !== 4);
+        await until(function () { return $(".score-big"); }, 2000, "màn kết quả");
+        ok(/^90\/100/.test($(".score-big").textContent.replace(/\s/g, "")), "điểm: " + $(".score-big").textContent);
+        eq($$(".review li").length, 1, "số câu ôn lại");
+        noOverflow("kết quả quiz");
+      });
+      await t("REQ-05 nối đối đáp: đúng hết = 10, sai 1 lần ở vòng 4 cặp = 8 → tổng 28/30", async function () {
+        click("#q-menu"); click('[data-mode="noi-doi-dap"]'); await until(function () { return $(".match"); });
+        await solveMatch(0); click("#q-next"); await until(function () { return $(".match"); });
+        await solveMatch(1); click("#q-next"); await until(function () { return $(".match"); });
+        await solveMatch(0); click("#q-next");
+        await until(function () { return $(".score-big"); }, 2000);
+        ok(/^28\/30/.test($(".score-big").textContent.replace(/\s/g, "")), "điểm: " + $(".score-big").textContent);
+      });
+      await t("REQ-05 đoán nghĩa câu hát: hiện câu phiên âm + 4 lựa chọn", async function () {
+        click("#q-menu"); click('[data-mode="doan-nghia"]'); await until(function () { return $(".q-lyric"); });
+        eq($$(".opt").length, 4); await answerMcq(true);
+      });
+      await t("REQ-05 thi đấu theo đội: lượt luân phiên, điểm cộng đúng đội", async function () {
+        await go("#/lan-dieu", ".song-card"); await go("#/tro-choi", "[data-mode]");
+        click("#team-on"); var names = $$(".team-name"); names[0].value = "Đội A"; names[1].value = "Đội B"; names[2].value = ""; names[3].value = "";
+        click('[data-mode="van-hoa"]'); await until(function () { return $(".scoreboard"); });
+        ok(/Đội A/.test($(".team.turn").textContent), "lượt 1 phải là Đội A");
+        await answerMcq(true);
+        ok(/Đội B/.test($(".team.turn").textContent), "lượt 2 phải là Đội B");
+        ok(/Đội A: 10/.test($(".scoreboard").textContent), "Đội A chưa được cộng điểm");
+        await answerMcq(false);
+        ok(/Đội B: 0/.test($(".scoreboard").textContent), "Đội B bị cộng sai");
+      });
+      await t("REQ-05 lưu kỷ lục cá nhân", function () { ok(SD.util.store.get("best", {})["van-hoa"] >= 90); });
+
+      /* REQ-06 */
+      await go("#/ban-do", ".leaflet-container");
+      await t("REQ-06 bản đồ: đủ ghim, ghim minh họa nét đứt, đường hành trình", async function () {
+        await until(function () { return $$(".leaflet-marker-icon").length === SD.places.length; }, 3000, "đủ ghim");
+        eq($$(".pin.approx").length, SD.places.filter(function (p) { return p.status === "minh-hoa"; }).length, "ghim minh họa");
+        ok($("path.leaflet-interactive"), "thiếu đường hành trình");
+        ok($(".notice.warn"), "thiếu cảnh báo vị trí minh họa");
+      });
+      await t("REQ-06 lọc loại điểm và bấm danh sách → mở popup", async function () {
+        var before = $$(".leaflet-marker-icon").length;
+        click('[data-type="clb"]'); await sleep(50);
+        eq($$(".leaflet-marker-icon").length, before - SD.places.filter(function (p) { return p.type === "clb"; }).length, "lọc CLB");
+        click('[data-type="clb"]'); await sleep(50);
+        click('.place[data-id="bao-tang"]');
+        await until(function () { return $(".leaflet-popup-content"); }, 3000, "popup");
+        ok(/Bảo tàng/.test($(".leaflet-popup-content").textContent) && $(".leaflet-popup-content a[href*='google.com/maps']"), "popup thiếu chỉ đường");
+        noOverflow("bản đồ");
+      });
+
+      await t("REQ-06 rời bản đồ ngay khi đang thu phóng không gây lỗi (hồi quy _leaflet_pos)", async function () {
+        var n0 = errors.length;
+        for (var i = 0; i < 3; i++) {
+          await go("#/ban-do", ".leaflet-container"); click('.place[data-id="xom-na-quan"]');
+          W.location.hash = "#/nguon"; await sleep(120);
+        }
+        await sleep(700); eq(errors.length, n0, errors.slice(n0).join(" | "));
+      });
+
+      /* REQ-07 */
+      await t("REQ-07 trợ lý: mở khung chat, trả lời có nguồn; câu ngoài phạm vi không bịa", async function () {
+        click(".fab-ai"); await until(function () { return !$("#assistant").hidden; });
+        var inp = $("#assistant-input");
+        inp.value = "soong co la gi"; $("#assistant-form").dispatchEvent(new W.Event("submit", { cancelable: true }));
+        await until(function () { return $$(".msg.bot").length >= 2; });
+        var last = $$(".msg.bot").pop(); ok(/Soọng/.test(last.textContent) && last.querySelector(".src-line a"), "câu trả lời thiếu nguồn");
+        inp.value = "giá vàng hôm nay"; $("#assistant-form").dispatchEvent(new W.Event("submit", { cancelable: true }));
+        await sleep(50); ok(/chưa có dữ liệu/.test($$(".msg.bot").pop().textContent), "đã trả lời câu ngoài phạm vi");
+        click($("#assistant-suggest .chip")); await sleep(50); ok($$(".msg.user").length === 3, "chip gợi ý không gửi câu hỏi");
+        click("[data-close-assistant]"); ok($("#assistant").hidden, "không đóng");
+      });
+      await t("REQ-07 đường dẫn #/tro-ly mở trợ lý", async function () {
+        await go("#/tro-ly", ".hero"); await until(function () { return !$("#assistant").hidden; }); click("[data-close-assistant]");
+      });
+
+      /* REQ-08 */
+      await t("REQ-08 chưa cấu hình Form → báo rõ; có link → nhúng iframe embedded=true", async function () {
+        var saved = SD.config.googleFormUrl;
+        SD.config.googleFormUrl = ""; await go("#/dong-gop", ".page-head");
+        ok(/chưa được cấu hình/.test($("#main").textContent), "thiếu thông báo chưa cấu hình");
+        SD.config.googleFormUrl = "https://docs.google.com/forms/d/e/1FAIpQLSf_TEST/viewform";
+        await go("#/lan-dieu", ".song-card"); await go("#/dong-gop", "iframe.form-embed");
+        eq($("iframe.form-embed").getAttribute("src"), "https://docs.google.com/forms/d/e/1FAIpQLSf_TEST/viewform?embedded=true");
+        SD.config.googleFormUrl = saved; await go("#/lan-dieu", ".song-card");
+      });
+
+      /* REQ-09 */
+      await go("#/hoc-lieu", "#qr-box canvas");
+      await t("REQ-09 QR mã hóa đúng địa chỉ web (đối chiếu từng ô với bộ mã hóa chuẩn)", function () {
+        var url = $("#main").getAttribute("data-qr-url"); eq(url, SD.config.siteUrl, "địa chỉ QR");
+        var c = $("#qr-box canvas"), g = c.getContext("2d");
+        var ref = window.qrcode(0, "M"); ref.addData(url, "Byte"); ref.make();
+        var n = ref.getModuleCount(), scale = c.width / (n + 8), bad = 0;
+        ok(Math.abs(scale - 8) < 0.01, "kích thước QR lệch");
+        for (var r = 0; r < n; r++) for (var k = 0; k < n; k++) {
+          var px = g.getImageData(Math.floor((k + 4.5) * scale), Math.floor((r + 4.5) * scale), 1, 1).data;
+          if ((px[0] < 128) !== ref.isDark(r, k)) bad++;
+        }
+        eq(bad, 0, "số ô sai");
+        ok(/^data:image\/png/.test($("#qr-dl").href), "nút tải PNG không có dữ liệu");
+      });
+      await t("REQ-09 đổi đích QR sang một bài hát", async function () {
+        var sel = $("#qr-target"); sel.value = "6"; sel.dispatchEvent(new W.Event("change")); await sleep(30);
+        ok(/#\/lan-dieu\//.test($("#qr-url").textContent), "QR không đổi theo bài hát");
+      });
+      async function printDoc(doc, check) {
+        await new Promise(function (res, rej) {
+          var tm = setTimeout(function () { rej(new Error("Hết thời gian tải trang in " + doc)); }, 6000);
+          pframe.onload = function () { clearTimeout(tm); res(); };
+          pframe.src = "../print.html?doc=" + doc;
+        });
+        await until(function () { return pframe.contentDocument.querySelector("#doc h1, #doc .poster"); }, 3000, "nội dung trang in " + doc);
+        var pd = pframe.contentDocument;
+        await check(pd, pd.querySelectorAll.bind(pd));
+      }
+      var totalParts = SD.songs.reduce(function (a, s) { return a + s.parts.length; }, 0);
+      await t("REQ-09 học liệu: tập lời hát (mỗi phần 1 bảng, đủ cột)", function () {
+        return printDoc("loi-hat", function (pd, qa) { eq(qa("table").length, totalParts, "số bảng"); eq(qa("table tr:first-child th").length, totalParts * 3, "số cột"); });
+      });
+      await t("REQ-09 học liệu: lời 1 bài riêng", function () {
+        return printDoc("loi-hat&bai=kia-em-ao-tim", function (pd, qa) { eq(qa("table").length, 2); ok(/Kìa em áo tím/.test(pd.querySelector("h1").textContent)); });
+      });
+      await t("REQ-09 học liệu: từ điển đủ mục", function () {
+        return printDoc("tu-dien", function (pd, qa) { eq(qa("td.pa").length, SD.dictionary.length); });
+      });
+      await t("REQ-09 học liệu: phiếu trắc nghiệm + bảng đáp án", function () {
+        return printDoc("phieu-trac-nghiem", function (pd, qa) { eq(qa(".q").length, SD.quizCulture.length); eq(qa(".answers tr").length, SD.quizCulture.length + 1); });
+      });
+      await t("REQ-09 học liệu: poster QR", function () {
+        return printDoc("poster-qr", function (pd, qa) { ok(qa("#qr canvas").length === 1 && /github\.io\/sandiu/.test(pd.body.textContent)); });
+      });
+
+      /* REQ-11 */
+      await go("#/nguon", "table");
+      await t("REQ-11 trang nguồn: đủ nguồn, bảng tình trạng, nhãn trạng thái", function () {
+        eq($$("ol > li[id^=src-]").length, Object.keys(SD.sources).length);
+        ok($$("table tr").length >= 6 && $$(".badge").length >= 4);
+      });
+      await t("REQ-11 trang chi tiết bài hiện nguồn + trạng thái", async function () {
+        await go("#/lan-dieu/mung-nha-moi", ".song-info");
+        ok($(".song-info .src-line a") && $(".song-info .badge"), "thiếu nguồn/nhãn");
+      });
+
+      /* Định tuyến */
+      await t("Trang không tồn tại → thông báo + nút về trang chủ", async function () {
+        await go("#/khong-co-trang-nay", ".empty"); ok(/Không tìm thấy/.test($("#main").textContent));
+        await go("#/lan-dieu/khong-co-bai", ".empty"); ok(/Không tìm thấy bài hát/.test($("#main").textContent));
+      });
+      await t("Không có lỗi JavaScript trong suốt quá trình", function () { eq(errors.length, 0, errors.join(" | ")); });
+
+      await go("#/", ".hero");
+      var sum = document.getElementById("summary");
+      sum.textContent = (fail ? "❌ " : "✅ ") + pass + " đạt, " + fail + " lỗi";
+      sum.className = fail ? "bad" : "ok";
+      window.E2E_RESULT = { pass: pass, fail: fail, failures: failures, done: true };
+    }
+    run().catch(function (e) { document.getElementById("summary").textContent = "Lỗi bộ test: " + e.message; window.E2E_RESULT = { pass: pass, fail: fail + 1, failures: failures.concat([e.message]), done: true }; });
+  })();
+  </script>
+</body>
+</html>
