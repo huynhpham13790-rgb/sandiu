@@ -47,6 +47,7 @@ nên không còn chèn được file thử. Logic thời gian vẫn được ki�
 | Đo tràn ngang trang chủ ở 1280 → 2560px (11 độ rộng) | Không tràn |
 | TC-M01, TC-M02, TC-M09 (xem bằng mắt 390px, ~1500px, 2493px) | Đạt |
 | TC-M04 (giao diện công cụ sau khi đổi CSS) | Giao diện hiển thị đúng; chưa thao tác lại với file ghi âm thật |
-| TC-M07 (trên GitHub Pages) | Ghi ở CHANGELOG sau khi đăng |
+| TC-M07 (trên GitHub Pages, sau khi Actions đăng) | 38/38 đạt; liên kết cũ `#/lan-dieu/ca-ngoi-viet-nam` mở mới → chuyển đúng trang bài; trang 404 hiện đúng |
+| TC-M10 (phát video thật trên bản đăng) | Đạt với 1 video (bấm bằng chuột thật, video phát); các video khác mới kiểm tra nhúng được qua oEmbed |
 | TC-M03 | Không áp dụng — chưa bài nào có bản ghi trong `media/` |
-| TC-M06 (quét QR bằng điện thoại thật), TC-M08, TC-M10 (phát video YouTube thật) | **Chưa làm** |
+| TC-M06 (quét QR bằng điện thoại thật), TC-M08 (xem trước khi chia sẻ Facebook/Zalo, Rich Results Test) | **Chưa làm** |

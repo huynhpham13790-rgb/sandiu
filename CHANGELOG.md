@@ -30,6 +30,10 @@ Làm lại theo góp ý: giao diện ngang trang mẫu của thầy, chuẩn SEO
 ### Gỡ bỏ
 - `index.html` một trang, `assets/css/style.css`, `assets/js/pages/{home,library,sources}.js`, bộ định tuyến `#/`, ảnh `og.png`.
 
+### Kết quả kiểm thử
+- `npm test`: 16 + 47 + 10 + 22 ca đạt. `tests/e2e.html`: 38/38 đạt tại máy và trên GitHub Pages.
+- GitHub Pages chuyển từ "nhánh main / thư mục gốc" sang **GitHub Actions** (bắt buộc vì trang giờ được dựng).
+
 ### Còn thiếu (xem `docs/content-status.md`)
 - Chưa có ảnh tự do nào chụp người Sán Dìu hát Soọng Cô ở Nam Hòa; ảnh đồi chè là vùng chè Thái Nguyên khác (đã ghi rõ).
 - Video chưa được nghe lại để chọn đoạn 30–60 giây và khớp với lời trong kho; 3 điểm xóm vẫn là vị trí ước lượng.

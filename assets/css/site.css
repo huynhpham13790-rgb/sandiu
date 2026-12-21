@@ -397,6 +397,7 @@ button { cursor: pointer; }
 .prose h2 { margin-top: 1.6em; }
 .empty { text-align: center; padding: 60px 16px; color: var(--muted); }
 .empty .i { width: 56px; height: 56px; color: var(--gold); stroke-width: 1.4; }
+.empty .btn .i { width: 18px; height: 18px; color: currentColor; stroke-width: 2; }
 .faq details { background: #fff; border: 1px solid var(--line); border-radius: var(--r-sm); margin-bottom: 10px; }
 .faq summary { cursor: pointer; padding: 16px 20px; font-weight: 600; color: var(--navy); list-style: none; display: flex; gap: 12px; align-items: center; }
 .faq summary::-webkit-details-marker { display: none; }
