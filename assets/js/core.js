@@ -51,20 +51,37 @@
   U.songLines = function (song) {
     var out = [];
     (song.parts || []).forEach(function (p, pi) {
-      p.lines.forEach(function (l, li) { out.push({ sd: l.sd || "", pa: l.pa || "", vn: l.vn || "", t: l.t, part: pi, partLabel: p.label || "", first: li === 0 }); });
+      p.lines.forEach(function (l, li) { out.push({ sd: l.sd || "", sdStatus: l.sdStatus || "", pa: l.pa || "", vn: l.vn || "", t: l.t, part: pi, partLabel: p.label || "", first: li === 0 }); });
     });
     return out;
   };
-  /* Đọc bằng giọng máy (Web Speech API) — chỉ để tham khảo cách đọc chữ quốc ngữ */
+  /* Đọc bằng giọng máy (Web Speech API) — chỉ để tham khảo cách đọc chữ quốc ngữ.
+   * CHỈ đọc khi máy có giọng tiếng Việt: không có thì báo, tuyệt đối không để trình duyệt đọc bằng giọng tiếng Anh/Đức… */
   U.canSpeak = function () { return "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined"; };
+  U.viVoice = function (cb) {
+    if (!U.canSpeak()) return cb(null);
+    var pick = function () { return window.speechSynthesis.getVoices().filter(function (v) { return /^vi([-_]|$)/i.test(v.lang); })[0] || null; };
+    var v = pick();
+    if (v || window.speechSynthesis.getVoices().length) return cb(v);
+    var done = false, fin = function () { if (done) return; done = true; cb(pick()); };
+    window.speechSynthesis.addEventListener("voiceschanged", fin, { once: true });
+    setTimeout(fin, 1500);
+  };
   U.speak = function (text, rate) {
     if (!U.canSpeak()) { U.toast("Trình duyệt chưa hỗ trợ đọc thành tiếng."); return; }
-    window.speechSynthesis.cancel();
-    var u = new SpeechSynthesisUtterance(text);
-    u.lang = "vi-VN"; u.rate = rate || 0.85;
-    var vs = window.speechSynthesis.getVoices().filter(function (v) { return /^vi/i.test(v.lang); });
-    if (vs.length) u.voice = vs[0];
-    window.speechSynthesis.speak(u);
+    U.viVoice(function (voice) {
+      if (!voice) { U.toast("Máy này chưa có giọng đọc tiếng Việt nên không đọc được (điện thoại Android/iPhone thường có sẵn). Hãy nghe giọng thật ở tab Nghe bản ghi thật."); return; }
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = voice.lang; u.voice = voice; u.rate = rate || 0.85;
+      window.speechSynthesis.speak(u);
+    });
   };
+  /* Ẩn mọi nút đọc giọng máy nếu máy không có giọng tiếng Việt */
+  var checkVoice = function () {
+    if (!document.querySelector("[data-say],[data-say-word]")) return;
+    U.viVoice(function (v) { if (!v) document.documentElement.classList.add("no-vi-voice"); });
+  };
+  if (typeof document !== "undefined") { if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", checkVoice); else checkVoice(); }
 
 })();

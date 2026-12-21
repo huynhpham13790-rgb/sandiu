@@ -155,8 +155,8 @@ SD.videos = [
    "duration": "18:14",
    "region": "Nam Hòa, Thái Nguyên (xóm Na Quán)",
    "performers": "Nghệ nhân Trịnh Ngọc Thông, CLB Soọng Cô xóm Na Quán",
-   "content": "Giao lưu, trò chuyện với nghệ nhân Trịnh Ngọc Thông — chủ nhiệm CLB Soọng Cô xóm Na Quán (theo mô tả của kênh).",
-   "start": 0,
+   "content": "Giao lưu với nghệ nhân Trịnh Ngọc Thông — chủ nhiệm CLB Soọng Cô xóm Na Quán. Theo phụ đề tự động của YouTube: ông hát bài ca ngợi Tam Đảo từ khoảng 2:06, ca ngợi cán bộ khoảng 3:30 (video mở từ 2:06).",
+   "start": 126,
    "verified": false,
    "featured": true
   },

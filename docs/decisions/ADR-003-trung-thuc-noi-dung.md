@@ -1,6 +1,6 @@
 # ADR-003: Trung thực nội dung — không tự sáng tác tiếng Sán Dìu, mọi dữ liệu có nguồn & trạng thái
 
-- Ngày: 2026-12-21 · Trạng thái: Chấp nhận
+- Ngày: 2026-12-21 · Trạng thái: Chấp nhận · Riêng cột chữ gốc: sửa đổi bởi ADR-006 (chữ Hán phục dựng, có gắn nhãn)
 
 ## Bối cảnh
 Không có bản ghi âm, chữ gốc Hán Nôm, tọa độ xóm, dữ liệu chè. Tự "điền cho đủ" sẽ tạo thông tin sai về

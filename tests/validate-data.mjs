@@ -94,6 +94,16 @@ test("kho tri thức: id duy nhất, có câu hỏi mẫu, từ khóa, trả l�
     if (k.link) ok(PAGE_OK(k.link), k.id + " link " + k.link);
   }
 });
+test("chữ gốc (ADR-006): có sdStatus hợp lệ; mỗi âm tiết phiên âm đúng 1 chữ Hán; '[ ]' chỉ bọc chữ Hán", () => {
+  const syl = (pa) => pa.split(/[\s,.;:!?…–—"“”()]+/).filter(Boolean).length;
+  for (const s of SD.songs) for (const l of s.parts.flatMap((p) => p.lines)) {
+    if (!l.sd) { ok(!l.sdStatus, "sdStatus mà không có chữ gốc: " + l.pa); continue; }
+    ok(["suy-luan", "da-kiem-dinh", "nguon-cong-bo"].includes(l.sdStatus), "chữ gốc thiếu/sai sdStatus: " + l.pa);
+    ok(/^(?:[\u3400-\u9fff\uf900-\ufaff\u{20000}-\u{3134f}]|\[[\u3400-\u9fff\uf900-\ufaff\u{20000}-\u{3134f}]+\]|[，。、 ])+$/u.test(l.sd), "chữ gốc có ký tự lạ: " + l.sd);
+    const n = Array.from(l.sd.replace(/[\[\]，。、 ]/g, "")).length;
+    eq(n, syl(l.pa), "số chữ ≠ số âm tiết: " + l.pa + " | " + l.sd);
+  }
+});
 test("không có lời Sán Dìu nào bị đánh dấu 'minh-hoa' (ADR-003: không bịa lời)", () => {
   for (const s of SD.songs) ok(s.status !== "minh-hoa", s.id);
   for (const e of SD.dictionary) ok(e.status !== "minh-hoa", e.word);

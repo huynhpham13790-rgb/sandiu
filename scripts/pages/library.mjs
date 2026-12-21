@@ -35,7 +35,10 @@ function songPage(SD, s, idx) {
   const lines = SD.util.songLines(s);
   const sevens = lines.every((l) => l.pa.split(/\s+/).filter(Boolean).length === 7);
   const vids = (SD.videos || []).filter((v) => v.song === s.id);
-  const related = (SD.videos || []).filter((v) => v.song !== s.id && (s.isNamHoa ? /Nam Hòa|Đồng Hỷ|Thái Nguyên/.test(v.region) : /Lục Ngạn|Bắc Giang/.test(v.region))).slice(0, 2);
+  /* Cùng vùng; ưu tiên video có chính người hát của bài (vd. nghệ nhân Trịnh Ngọc Thông) */
+  const who = (s.performer || "").replace(/^Nghệ nhân\s+/i, "");
+  const related = (SD.videos || []).filter((v) => v.song !== s.id && (s.isNamHoa ? /Nam Hòa|Đồng Hỷ|Thái Nguyên/.test(v.region) : /Lục Ngạn|Bắc Giang/.test(v.region)))
+    .sort((a, b) => (who && (b.performers || "").includes(who) ? 1 : 0) - (who && (a.performers || "").includes(who) ? 1 : 0)).slice(0, 2);
   const words = SD.dictionary.filter((e) => SD.dict.examples(e, 50).some((x) => x.song.id === s.id));
   const prev = SD.songs[idx - 1], next = SD.songs[idx + 1];
   const crumbs = [HOME, LIB_CRUMB, { label: theme.name, path: `lan-dieu/${theme.id}/` }, { label: s.title, path: `bai-hat/${s.id}/` }];
@@ -72,13 +75,13 @@ function songPage(SD, s, idx) {
 
     <section class="tabpanel lesson card frame" id="hoc" role="tabpanel">
       <h2>Bản dịch &amp; học lời ca${sevens ? " (7 chữ)" : ""}</h2>
-      ${media || sync ? "" : `<div class="notice info mode-note">${icon("info")}<div><p>Bài này <b>chưa có bản ghi khớp lời</b>. Trình phát đang <b>chạy lời theo nhịp</b> (${cfg.secondsPerLine} giây/câu 7 chữ) để bạn đọc theo; nút ${icon("volume-2")} đọc thử bằng giọng máy — chỉ để tham khảo cách đọc chữ quốc ngữ.${vids.length || related.length ? " Nghe giọng hát thật ở tab <a href=\"#ghi-am\">Nghe bản ghi thật</a>." : ""}</p></div></div>`}
+      ${media || sync ? "" : `<div class="notice info mode-note">${icon("info")}<div><p>Bài này <b>chưa có bản ghi khớp lời</b>. Trình phát đang <b>chạy lời theo nhịp</b> (${cfg.secondsPerLine} giây/câu 7 chữ) để bạn đọc theo<span class="say-hint">; nút ${icon("volume-2")} đọc thử bằng giọng máy — chỉ để tham khảo cách đọc chữ quốc ngữ.</span><span class="say-none">.</span>${vids.length || related.length ? " Nghe giọng hát thật ở tab <a href=\"#ghi-am\">Nghe bản ghi thật</a>." : ""}</p></div></div>`}
       <div class="layer-row" role="group" aria-label="Chọn cột hiển thị"><span>Hiện cột:</span>
         <button type="button" class="chip" data-layer="sd" aria-pressed="true">Chữ gốc</button>
         <button type="button" class="chip" data-layer="pa" aria-pressed="true">Phiên âm</button>
         <button type="button" class="chip" data-layer="vn" aria-pressed="true">Dịch nghĩa</button></div>
       <div itemprop="lyrics" itemscope itemtype="https://schema.org/CreativeWork">${lyricTable(SD, s)}</div>
-      ${SD.util.songLines(s).some((l) => l.sd) ? "" : `<p class="small muted sd-note">${icon("scroll-text")} <b>Vì sao cột chữ gốc còn trống?</b> Lời Soọng Cô được chép tay bằng chữ Hán đọc theo âm Sán Dìu, trong sách riêng của các nghệ nhân. Các tài liệu đã công bố mà nhóm tìm được chỉ in phiên âm và dịch nghĩa; nhóm không tự “dịch ngược” ra chữ Hán. Ai có sách hát chép tay, mời <a href="${R}dong-gop/">gửi ảnh trang sách ở Góc đóng góp</a>.</p>`}
+      ${SD.util.songLines(s).some((l) => l.sd && l.sdStatus === "suy-luan") ? `<p class="small muted sd-note">${icon("scroll-text")} <b>Về cột chữ gốc:</b> lời Soọng Cô vốn được chép tay bằng chữ Hán đọc theo âm Sán Dìu, nhưng các tài liệu đã công bố mà nhóm tìm được chỉ in phiên âm và dịch nghĩa. Chữ Hán ở cột này là <b>bản phục dựng</b> từ phiên âm và lời dịch (đối chiếu cách đọc tiếng Quảng Đông – Hán Việt), <b>chưa được nghệ nhân kiểm chứng</b>; chữ mờ gạch chấm là chữ chưa chắc. Ai có sách hát chép tay hoặc thấy chữ sai, mời <a href="${R}dong-gop/">góp ý ở Góc đóng góp</a>.</p>` : SD.util.songLines(s).some((l) => l.sd) ? "" : `<p class="small muted sd-note">${icon("scroll-text")} <b>Vì sao cột chữ gốc còn trống?</b> Lời Soọng Cô được chép tay bằng chữ Hán đọc theo âm Sán Dìu, trong sách riêng của các nghệ nhân. Ai có sách hát chép tay, mời <a href="${R}dong-gop/">gửi ảnh trang sách ở Góc đóng góp</a>.</p>`}
       <div class="lesson-actions">
         <button type="button" class="btn btn-red" data-act="replay">${icon("play")} Nghe lại câu đang học</button>
         <button type="button" class="act" data-act="loop" aria-pressed="false">${icon("repeat-1")} Lặp lại câu</button>

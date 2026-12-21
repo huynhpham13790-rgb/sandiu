@@ -12,20 +12,24 @@ export const REGIONS = [
 export const regionOf = (s) => REGIONS.find((r) => r.test(s));
 
 /* Bảng lời 3 cột: Chữ gốc – Phiên âm – Dịch nghĩa (REQ-03) */
+/* Chữ gốc: "[字]" = chữ chưa chắc (hai lượt phục dựng không trùng nhau) — xem docs/contracts/data.md, ADR-006 */
+export const sdHtml = (sd) => esc(sd).replace(/\[([^\]]+)\]/g, '<span class="unsure" title="Chữ chưa chắc">$1</span>');
+const RECON_TITLE = "Chữ Hán phục dựng từ phiên âm và lời dịch (không có bản chép tay gốc) — chưa được nghệ nhân kiểm chứng. Chữ mờ gạch chấm là chữ chưa chắc.";
 export function lyricTable(SD, song, { interactive = true } = {}) {
   const lines = SD.util.songLines(song);
+  const recon = lines.some((l) => l.sd && l.sdStatus === "suy-luan");
   let i = 0;
   const rows = [];
   for (const l of lines) {
     if (l.first && l.partLabel) rows.push(`<tr class="part"><td colspan="3">${esc(l.partLabel)}</td></tr>`);
     rows.push(`<tr class="lrow" data-i="${i}"${interactive ? ' tabindex="0"' : ""}>
-      <td class="sd${l.sd ? " has" : ""}">${l.sd ? esc(l.sd) : "Chữ gốc chờ nghệ nhân số hóa"}</td>
+      <td class="sd${l.sd ? " has" : ""}${l.sdStatus === "suy-luan" ? " recon" : ""}"${l.sdStatus === "suy-luan" ? ` title="${RECON_TITLE}"` : ""} lang="${l.sd ? "zh-Hant" : "vi"}">${l.sd ? sdHtml(l.sd) : "Chữ gốc chờ nghệ nhân số hóa"}</td>
       <td class="pa">${esc(l.pa)}${interactive ? `<button type="button" class="say" data-say="${i}" aria-label="Đọc câu này bằng giọng máy" title="Giọng máy đọc theo chữ quốc ngữ — chỉ tham khảo">${icon("volume-2")}</button>` : ""}</td>
       <td class="vn">${esc(l.vn)}</td></tr>`);
     i++;
   }
   return `<div class="ltable-wrap"><table class="ltable" id="${interactive ? "lyrics" : ""}">
-    <thead><tr><th scope="col">Chữ gốc Sán Dìu</th><th scope="col">Phiên âm Sán Dìu</th><th scope="col">Dịch nghĩa tiếng Việt</th></tr></thead>
+    <thead><tr><th scope="col">Chữ gốc Sán Dìu${recon ? ` <span class="badge warn sd-badge" title="${RECON_TITLE}">phục dựng – chưa kiểm chứng</span>` : ""}</th><th scope="col">Phiên âm Sán Dìu</th><th scope="col">Dịch nghĩa tiếng Việt</th></tr></thead>
     <tbody>${rows.join("")}</tbody></table></div>`;
 }
 

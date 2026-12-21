@@ -30,3 +30,15 @@
   "Chữ gốc" trong Google Form.
 - **Google Form:** tạo trong tài khoản Google của người dùng theo yêu cầu, 11 câu hỏi; không dùng câu hỏi "Tải tệp lên" vì nó bắt người gửi đăng nhập
   Google và đổ tệp vào Drive của chủ biểu mẫu — thay bằng ô dán link. Không thu thập email; số điện thoại/Zalo là tùy chọn, ghi rõ không đăng công khai.
+
+## 2026-12-21 — Chữ gốc phục dựng, giọng máy, đoạn hát thật
+- **Giọng máy đọc phiên âm bằng tiếng Anh** (báo lỗi từ người dùng): máy không có giọng tiếng Việt (Chrome Linux có 19 giọng, không có `vi`)
+  → trình duyệt dùng giọng mặc định. Sửa: chờ danh sách giọng nạp xong; không có giọng `vi` thì **ẩn nút loa** và không bao giờ đọc bằng giọng khác.
+- **Tìm đoạn người thật hát đúng câu:** đọc phụ đề tự động YouTube (bảng "Hiện bản chép lời") của các video có phụ đề — U30dji4nHjM, SzFw93dnMBU;
+  phần lớn video không có phụ đề. Không thấy đoạn nào hát đúng lời bài trong kho. Tìm được: nghệ nhân Trịnh Ngọc Thông hát ca ngợi Tam Đảo (~2:06)
+  → video mở từ 2:06 và được ưu tiên ở trang bài của ông. Không tải/cắt âm thanh YouTube (vẫn ADR-005); muốn khớp từng câu cần người nghe được tiếng Sán Dìu đánh dấu mốc.
+- **Chữ gốc phục dựng (ADR-006, theo yêu cầu chủ dự án):** hai tác tử làm độc lập, mỗi bên chỉ có pa + vn; trùng 280/328 chữ.
+  Lưu ý: hai lượt cùng một loại mô hình nên "trùng" chỉ là cùng suy luận, **không** phải bằng chứng đúng. Chữ khác nhau hoặc cả hai đều tự đánh giá thấp → `[ ]`.
+  Quy luật âm dùng: thanh 3 tiếng Quảng ↔ dấu nặng (唱 sọng, 到 tạo); c- bật hơi ↔ s- (前 sèn, 茶 sà); -eu Khách Gia ↔ -oi (頭 thòi); f- ↔ h- (富 hu); 我 = ngơi.
+  Phiên âm nguồn còn lỗi: "hpp" (mung-nha-moi), câu 3 âm tiết "Nhóng hổng ngơi", "Hoi híu leo" (có thể là tiếng đệm, không có chữ).
+

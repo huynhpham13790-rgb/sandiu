@@ -26,7 +26,9 @@ trường `source` là mã trong `SD.sources`.
 { id: "kebab-case-duy-nhat", title, theme: "<id chủ đề>", region, isNamHoa: bool, performer, context,
   source: "S2", status: "nguon-cong-bo", note?: "...",
   media: null | { type: "audio" | "video", src: "media/<tệp>", credit?: "..." },
-  parts: [ { label: "Bên nam" | "", lines: [ { sd: "chữ gốc hoặc ''", pa: "phiên âm", vn: "dịch nghĩa", t?: giây } ] } ] }
+  parts: [ { label: "Bên nam" | "", lines: [ { sd: "chữ gốc hoặc ''", sdStatus?: "suy-luan"|"nguon-cong-bo"|"da-kiem-dinh", pa: "phiên âm", vn: "dịch nghĩa", t?: giây } ] } ] }
+  // sd (ADR-006): chữ Hán, đúng 1 chữ cho mỗi âm tiết của pa; "[字]" = chữ chưa chắc. Có sd thì bắt buộc sdStatus;
+  // sdStatus "suy-luan" = phục dựng từ phiên âm + lời dịch, chưa kiểm chứng (hiển thị nhãn "phục dựng").
 ```
 Quy tắc: `pa`, `vn` bắt buộc; `t` có cho **tất cả** câu hoặc không câu nào, tăng dần.
 `SD.dialoguePairs = [id…]` — bài có ≥ 2 phần (phần 0 = lời xướng, phần 1 = lời đáp).

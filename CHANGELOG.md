@@ -1,5 +1,18 @@
 # Nhật ký thay đổi
 
+## [2.2.0] — 2026-12-21
+### Thêm
+- **Chữ gốc (chữ Hán) cho cả 52 câu** — bản **phục dựng** từ phiên âm và lời dịch theo yêu cầu chủ dự án (ADR-006), vì không có sách chép tay công khai.
+  Có nhãn "phục dựng – chưa kiểm chứng" ở tiêu đề cột, chữ chưa chắc hiển thị mờ gạch chấm (80/328 chữ), lời giải thích dưới bảng, dấu * trên bản in.
+  Trường mới `sdStatus` (hợp đồng dữ liệu); kiểm thử: số chữ Hán = số âm tiết (18 ca).
+- Video giao lưu nghệ nhân Trịnh Ngọc Thông mở thẳng đoạn ông hát (2:06) và được ưu tiên ở trang bài của ông.
+
+### Sửa
+- Nút loa đọc phiên âm bằng **giọng tiếng Anh** khi máy không có giọng tiếng Việt → giờ chỉ đọc bằng giọng tiếng Việt; máy không có thì ẩn nút.
+
+### Ghi nhận
+- Chưa tìm được đoạn video nào có người hát đúng lời các bài trong kho (đã dò phụ đề tự động YouTube); xem `docs/dev-book.md`.
+
 ## [2.1.0] — 2026-12-21
 ### Thêm
 - **Google Form đóng góp đã gắn** (REQ-08): "Đóng góp tư liệu hát Soọng Cô Nam Hòa", 11 câu hỏi (người gửi, loại đóng góp gồm cả chữ gốc

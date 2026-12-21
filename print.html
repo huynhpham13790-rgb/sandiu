@@ -19,7 +19,7 @@
     table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; }
     th, td { border: 1px solid #cfc8b8; padding: 5px 7px; vertical-align: top; text-align: left; }
     th { background: #f3efe5; font-size: 12px; }
-    td.pa { font-weight: 700; color: #23305e; } td.sd { color: #888; font-style: italic; font-size: 12px; }
+    td.pa { font-weight: 700; color: #23305e; } td.sd { color: #888; font-style: italic; font-size: 12px; } td.sd.has { color: #222; font-style: normal; font-size: 15px; } u.unsure { text-decoration: underline dotted; color: #888; }
     .src { font-size: 11px; color: #5b6273; }
     .q { margin: 0 0 10px; break-inside: avoid; } .q ol { margin: 4px 0 0 0; padding-left: 22px; list-style: upper-alpha; }
     .poster { text-align: center; } .poster canvas { width: 120mm; height: 120mm; image-rendering: pixelated; }
@@ -62,8 +62,9 @@
         s.parts.forEach(function (pt) {
           if (pt.label) out.push("<h3>" + esc(pt.label) + "</h3>");
           out.push("<table><tr><th style=\"width:24%\">Tiếng Sán Dìu (chữ gốc)</th><th>Phiên âm tiếng Việt</th><th>Dịch nghĩa</th></tr>" +
-            pt.lines.map(function (l) { return "<tr><td class=\"sd\">" + (l.sd ? esc(l.sd) : "(chờ số hóa)") + "</td><td class=\"pa\">" + esc(l.pa) + "</td><td>" + esc(l.vn) + "</td></tr>"; }).join("") + "</table>");
+            pt.lines.map(function (l) { return "<tr><td class=\"sd" + (l.sd ? " has" : "") + "\">" + (l.sd ? esc(l.sd).replace(/\[([^\]]+)\]/g, "<u class=\"unsure\">$1</u>") + (l.sdStatus === "suy-luan" ? "<sup>*</sup>" : "") : "(chờ số hóa)") + "</td><td class=\"pa\">" + esc(l.pa) + "</td><td>" + esc(l.vn) + "</td></tr>"; }).join("") + "</table>");
         });
+        if (s.parts.some(function (pt) { return pt.lines.some(function (l) { return l.sd && l.sdStatus === "suy-luan"; }); })) out.push("<div class=\"src\">* Chữ gốc là bản phục dựng từ phiên âm và lời dịch, chưa được nghệ nhân kiểm chứng; chữ gạch chân chấm là chữ chưa chắc.</div>");
         if (s.note) out.push("<div class=\"src\">Ghi chú: " + esc(s.note) + "</div>");
         out.push(src(s.source) + "</div>");
       });

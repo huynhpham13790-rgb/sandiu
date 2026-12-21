@@ -4,7 +4,7 @@
 |---|---|---|---|---|---|
 | REQ-01 | 3, 2.2 | `scripts/pages/home.mjs` | `tests/check-site.mjs`, `tests/e2e.html` | TC-M01 | ADR-004 |
 | REQ-02 | 3, 2.3 | `scripts/pages/library.mjs`, `data/songs.js` | `tests/validate-data.mjs`, `tests/e2e.html` | — | ADR-003 |
-| REQ-03 | 3, 9, 2.3 | `assets/js/player.js`, `scripts/pages/parts.mjs`, `tools/dong-bo-loi.html` | `tests/unit.mjs`, `tests/e2e.html` | TC-M02, TC-M03, TC-M04 | — |
+| REQ-03 | 3, 9, 2.3 | `assets/js/player.js`, `scripts/pages/parts.mjs`, `tools/dong-bo-loi.html` | `tests/unit.mjs`, `tests/validate-data.mjs`, `tests/e2e.html` | TC-M02, TC-M03, TC-M04 | ADR-006 |
 | REQ-04 | 4, 2.5 | `assets/js/pages/dictionary.js`, `scripts/pages/dictionary.mjs`, `data/dictionary.js` | `tests/unit.mjs`, `tests/e2e.html` | — | ADR-003 |
 | REQ-05 | 5, 2.5 | `assets/js/pages/quiz.js`, `scripts/pages/quiz.mjs`, `data/quiz.js` | `tests/unit.mjs`, `tests/e2e.html` | — | — |
 | REQ-06 | 6, 2.5 | `assets/js/pages/map.js`, `scripts/pages/map.mjs`, `data/places.js` | `tests/validate-data.mjs`, `tests/e2e.html` | TC-M05 | ADR-003, ADR-005 |

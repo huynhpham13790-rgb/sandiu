@@ -592,3 +592,8 @@ button { cursor: pointer; }
 .pcard .vplay .i { width: 28px; height: 28px; }
 .sd-note { margin: 14px 0 0; line-height: 1.6; }
 .sd-note .i { width: 18px; height: 18px; vertical-align: -4px; margin-right: 4px; color: var(--gold); }
+.no-vi-voice [data-say], .no-vi-voice [data-say-word] { display: none !important; }
+.say-none { display: none; } .no-vi-voice .say-hint { display: none; } .no-vi-voice .say-none { display: inline; }
+.ltable td.sd.recon { color: #4a3b22; }
+.ltable td.sd .unsure { color: var(--muted); text-decoration: underline dotted; text-underline-offset: 4px; }
+.sd-badge { font-size: 11px; vertical-align: 1px; margin-left: 4px; text-transform: none; letter-spacing: 0; }

@@ -61,19 +61,20 @@ function sources(SD) {
   const songs = SD.songs, dict = SD.dictionary, places = SD.places;
   const withMedia = songs.filter((s) => s.media || (SD.videos || []).some((v) => v.song === s.id)).length;
   const withSd = songs.filter((s) => SD.util.songLines(s).some((l) => l.sd)).length;
+  const sdVerified = songs.filter((s) => { const ls = SD.util.songLines(s); return ls.length && ls.every((l) => l.sd && l.sdStatus !== "suy-luan"); }).length;
   const photos = Object.values(SD.photos || {});
   const rows = [
     ["Bài hát có lời (phiên âm + dịch)", songs.length, songs.filter((s) => s.isNamHoa).length + " bài sưu tầm tại Nam Hòa"],
     ["Bài có bản ghi khớp lời", withMedia, withMedia ? "" : "Chưa có — cần nghệ nhân thu âm"],
     ["Video Soọng Cô thật (nhúng từ YouTube)", (SD.videos || []).length, "Ghi rõ kênh và vùng; chưa nghe hết từng video"],
-    ["Bài có chữ gốc (Hán Nôm Sán Dìu)", withSd, withSd ? "" : "Chưa có — cần số hóa"],
+    ["Bài có chữ gốc (Hán Nôm Sán Dìu)", withSd, withSd ? (withSd - sdVerified) + " bài là chữ phục dựng, chưa kiểm chứng · " + sdVerified + " bài đã đối chiếu sách chép tay" : "Chưa có — cần số hóa"],
     ["Mục từ điển", dict.length, count(dict, "nguon-cong-bo") + " có nguồn · " + count(dict, "suy-luan") + " suy luận cần xác nhận"],
     ["Câu hỏi văn hóa", SD.quizCulture.length, "Đều có nguồn"],
     ["Điểm bản đồ", places.length, count(places, "minh-hoa") + " điểm vị trí ước lượng"],
     ["Ảnh thật có giấy phép", photos.length, "Ghi tác giả & giấy phép dưới mỗi ảnh"],
     ["Mục tri thức cho trợ lý", SD.knowledge.length, "Đều có nguồn"]
   ];
-  const body = `${hero(crumbs, "Minh bạch", "Nguồn tham khảo &amp; trạng thái nội dung", "Trang web chỉ dùng tư liệu đã công bố hoặc do nghệ nhân cung cấp, ảnh có giấy phép tự do và video công khai. Không tự sáng tác lời tiếng Sán Dìu, không dùng ảnh do AI tạo.", R)}
+  const body = `${hero(crumbs, "Minh bạch", "Nguồn tham khảo &amp; trạng thái nội dung", "Trang web chỉ dùng tư liệu đã công bố hoặc do nghệ nhân cung cấp, ảnh có giấy phép tự do và video công khai. Không tự sáng tác lời tiếng Sán Dìu (chữ Hán ở cột chữ gốc là bản phục dựng có gắn nhãn, chờ nghệ nhân kiểm chứng), không dùng ảnh do AI tạo.", R)}
 <section class="band tight"><div class="wrap" style="max-width:1080px">
   <div class="card"><h2 style="font-size:24px">Tình trạng dữ liệu</h2><div style="overflow-x:auto"><table class="table" id="status-table">${rows.map((r) => `<tr><td>${esc(r[0])}</td><td style="font-weight:800;color:var(--red)">${r[1]}</td><td class="small muted">${esc(r[2])}</td></tr>`).join("")}</table></div></div>
   <div class="card" style="margin-top:18px"><h2 style="font-size:24px">Nhãn trạng thái</h2>${Object.keys(SD.statusLabels).map((k) => `<p>${badge(SD, k)} ${esc(SD.statusLabels[k].hint)}</p>`).join("")}</div>

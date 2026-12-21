@@ -32,6 +32,13 @@ Sao chép một khối `{ id: …, … }` trong `data/songs.js` rồi sửa:
 
 ⚠️ **Không tự đặt lời tiếng Sán Dìu.** Chỉ nhập lời do nghệ nhân cung cấp hoặc đã công bố (ADR-003).
 
+## 3b. Sửa chữ gốc (chữ Hán) — ADR-006
+Chữ gốc hiện tại là **bản phục dựng** (`sdStatus: "suy-luan"`), chữ trong `[ ]` là chữ chưa chắc. Khi nghệ nhân đối chiếu sách chép tay:
+1. Mở `data/songs.js`, tìm câu theo phiên âm (`pa`).
+2. Sửa `sd` cho đúng sách — mỗi âm tiết đúng 1 chữ, bỏ hết `[ ]`.
+3. Đổi `sdStatus: "suy-luan"` thành `sdStatus: "da-kiem-dinh"`. Ghi tên người đối chiếu vào `note` của bài nếu muốn ghi công.
+4. Chạy `npm test` — báo lỗi nếu số chữ khác số âm tiết. Bài nào mọi câu đã kiểm định thì nhãn "phục dựng" tự mất.
+
 ## 4. Từ điển
 Thêm một dòng trong `data/dictionary.js`, ví dụ:
 `{ word: "…", mean: "…", group: "loi-hat", source: "S11", status: "da-kiem-dinh" },`
