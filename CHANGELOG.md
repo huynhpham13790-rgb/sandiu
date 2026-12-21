@@ -1,5 +1,16 @@
 # Nhật ký thay đổi
 
+## [2.1.0] — 2026-12-21
+### Thêm
+- **Google Form đóng góp đã gắn** (REQ-08): "Đóng góp tư liệu hát Soọng Cô Nam Hòa", 11 câu hỏi (người gửi, loại đóng góp gồm cả chữ gốc
+  Hán Nôm, bài hát, người hát và sự đồng ý công khai, link tệp, nội dung, liên hệ tùy chọn, xác nhận ghi công). Không thu thập email.
+- Trang bài hát: lời giải thích vì sao cột chữ gốc còn trống và lời mời gửi ảnh trang sách hát chép tay.
+- Kiểm thử dữ liệu: link Google Form phải đúng dạng nhúng được (17 ca).
+
+### Ghi nhận
+- Đã tìm chữ gốc của 52 câu trong kho ở mọi nguồn đã dùng và báo chí, Wikimedia Commons: **không nguồn công bố nào in chữ Hán** của các câu này,
+  nên cột chữ gốc vẫn để trống (ADR-003). Chi tiết: `docs/content-status.md`, `docs/dev-book.md`.
+
 ## [2.0.0] — 2026-12-21
 Làm lại theo góp ý: giao diện ngang trang mẫu của thầy, chuẩn SEO, bỏ icon emoji, thêm ảnh – giọng hát – vị trí thật.
 

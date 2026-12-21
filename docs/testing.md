@@ -4,7 +4,7 @@
 | Lệnh | Nội dung |
 |---|---|
 | `npm test` | Dựng `_site/` rồi chạy 4 bộ Node bên dưới (không cần cài gói) — GitHub Actions chạy lệnh này trước mỗi lần đăng |
-| `node tests/validate-data.mjs` | Hợp đồng dữ liệu (`docs/contracts/data.md`), gồm nghệ nhân (REQ-17), video và ảnh (REQ-16) — 16 ca |
+| `node tests/validate-data.mjs` | Hợp đồng dữ liệu (`docs/contracts/data.md`), gồm nghệ nhân (REQ-17), video và ảnh (REQ-16), link Google Form (REQ-08) — 17 ca |
 | `node tests/unit.mjs` | Hàm thuần: bỏ dấu, thời gian lời, từ điển, sinh câu hỏi, chấm điểm, trợ lý, link Form — 47 ca |
 | `node tests/check-site.mjs` | **Trang đã dựng (REQ-14 SEO):** title/description đúng độ dài và không trùng, canonical, Open Graph, đúng 1 `<h1>`, JSON-LD hợp lệ, sitemap đầy đủ, mọi liên kết nội bộ tương đối và tồn tại, không emoji, `<img>` đủ alt/kích thước, không nạp sẵn iframe YouTube — 10 ca |
 | `node tests/check-docs.mjs` | Tài liệu khớp code: mỗi REQ có code + test + dòng RTM; đường dẫn trong module-map/RTM tồn tại |
@@ -42,7 +42,7 @@ nên không còn chèn được file thử. Logic thời gian vẫn được ki�
 ## Kết quả lần chạy gần nhất (2026-12-21, Chrome trên Linux, máy chủ thử `/sandiu/`)
 | Bộ | Kết quả |
 |---|---|
-| `npm test` | dựng 30 trang; 16 + 47 + 10 + 22 ca — đạt hết |
+| `npm test` | dựng 30 trang; 17 + 47 + 10 + 22 ca — đạt hết |
 | `tests/e2e.html` tại máy | 38/38 đạt, không lỗi JavaScript |
 | Đo tràn ngang trang chủ ở 1280 → 2560px (11 độ rộng) | Không tràn |
 | TC-M01, TC-M02, TC-M09 (xem bằng mắt 390px, ~1500px, 2493px) | Đạt |

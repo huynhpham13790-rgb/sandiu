@@ -78,6 +78,7 @@ function songPage(SD, s, idx) {
         <button type="button" class="chip" data-layer="pa" aria-pressed="true">Phiên âm</button>
         <button type="button" class="chip" data-layer="vn" aria-pressed="true">Dịch nghĩa</button></div>
       <div itemprop="lyrics" itemscope itemtype="https://schema.org/CreativeWork">${lyricTable(SD, s)}</div>
+      ${SD.util.songLines(s).some((l) => l.sd) ? "" : `<p class="small muted sd-note">${icon("scroll-text")} <b>Vì sao cột chữ gốc còn trống?</b> Lời Soọng Cô được chép tay bằng chữ Hán đọc theo âm Sán Dìu, trong sách riêng của các nghệ nhân. Các tài liệu đã công bố mà nhóm tìm được chỉ in phiên âm và dịch nghĩa; nhóm không tự “dịch ngược” ra chữ Hán. Ai có sách hát chép tay, mời <a href="${R}dong-gop/">gửi ảnh trang sách ở Góc đóng góp</a>.</p>`}
       <div class="lesson-actions">
         <button type="button" class="btn btn-red" data-act="replay">${icon("play")} Nghe lại câu đang học</button>
         <button type="button" class="act" data-act="loop" aria-pressed="false">${icon("repeat-1")} Lặp lại câu</button>

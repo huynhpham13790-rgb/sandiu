@@ -9,11 +9,11 @@
 | Bản ghi khớp lời (30–60 giây) | **0 bài** — trình phát đang "chạy lời theo nhịp" | Thu âm nghệ nhân Nam Hòa (có sự đồng ý), đặt vào `media/`, lấy mốc bằng `tools/dong-bo-loi.html` | ⭐⭐⭐ |
 | Ảnh thật | **7 ảnh** giấy phép tự do (Wikimedia Commons): đồi chè Vô Tranh, Văn Hán; Núi Voi (Đồng Hỷ); Bảo tàng VHCDT; ẩm thực và hiện vật Sán Dìu | **Không có ảnh tự do nào chụp người Sán Dìu hát Soọng Cô ở Nam Hòa.** Ảnh đồi chè không phải Nam Hòa (chú thích ghi rõ). Cần ảnh tự chụp hoặc xin phép (Báo Thái Nguyên, Báo Văn hóa, Bảo tàng VHCDT) | ⭐⭐⭐ |
 | Lời hát Nam Hòa | **1 bài** (Hát ca ngợi Việt Nam — Báo QĐND 2025) | 9 bài còn lại là tư liệu **Lục Ngạn – Bắc Giang** (đã công bố). Nên thay/bổ sung bằng bài của nghệ nhân Nam Hòa | ⭐⭐⭐ |
-| Cột "Tiếng Sán Dìu (chữ gốc)" | Trống ở mọi bài (hiện "chờ nghệ nhân số hóa") | Nhờ nghệ nhân/thầy cúng chép chữ Hán Nôm Sán Dìu | ⭐⭐ |
+| Cột "Tiếng Sán Dìu (chữ gốc)" | Trống ở mọi bài (hiện "chờ nghệ nhân số hóa" + lời giải thích). Đã tìm (21/12/2026): các nguồn S2, S5 (cả bản PDF), S6, báo chí và Wikimedia Commons **không in chữ Hán** của các câu trong kho; không có ảnh sách hát chép tay nào có giấy phép tự do | Nhờ nghệ nhân (ông Diệp Minh Tài, bà Miêu Thị Nguyệt… có sách chép tay) chụp trang sách / chép chữ Hán của đúng các câu này, gửi qua Góc đóng góp | ⭐⭐ |
 | Bài "Hát khi hái chè" | Chưa có bài hái chè; chủ đề đang dùng bài hát lao động | Sưu tầm bài hái chè ở Nam Hòa | ⭐⭐ |
 | Từ điển | 30 mục: 20 có nguồn, **10 "suy luận"** (nghĩa suy từ đối chiếu lời ↔ dịch) | Nghệ nhân xác nhận 10 mục suy luận → đổi `status` thành `da-kiem-dinh` | ⭐⭐ |
 | Tọa độ bản đồ | 3 điểm có nguồn (trung tâm xã theo OSM, Bảo tàng, CLB Tam Thái — Đồng Hỷ); **3 điểm minh họa** (xóm Na Quán, Bờ Suối, Chí Son) | Đã tìm thấy vị trí nhà văn hóa xóm Na Quán và Chí Son trên Google Maps nhưng **chưa dùng** (cần người dùng tự mở Google Maps xác nhận). Bờ Suối: chưa tìm thấy. Vùng chè: có số liệu 183 ha (Báo TN 2023), chưa có tọa độ đồi chè | ⭐⭐ |
-| Google Form đóng góp | Chưa cấu hình | Tạo Form, dán link vào `data/config.js` → `googleFormUrl` | ⭐⭐⭐ |
+| Google Form đóng góp | **Đã gắn** (11 câu hỏi, không thu thập email, ai có link đều gửi được) — câu trả lời xem ở Google Forms của chủ biểu mẫu | Định kỳ xem câu trả lời, đối chiếu với nghệ nhân rồi cập nhật dữ liệu | ✅ |
 | Tên nhóm/trường | Trống | Điền `author` trong `data/config.js` (nếu muốn hiện) | ⭐ |
 | Ảnh nghệ nhân/trang phục | Chưa có (trang Nghệ nhân dùng chữ viết tắt thay ảnh) | Chỉ dùng ảnh tự chụp hoặc được phép; xin phép người trong ảnh | ⭐⭐ |
 

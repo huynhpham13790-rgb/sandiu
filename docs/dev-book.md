@@ -21,3 +21,12 @@
   chờ người dùng xác nhận thủ công trước khi đưa lên repo công khai.
 - **Tràn ngang ở 1141–1300px và 1440px** (thanh menu trên quá dài) — e2e phát hiện. Đổi điểm chuyển sang menu điện thoại thành 1300px; ô tìm co giãn; nút trợ lý chỉ còn biểu tượng dưới 1580px.
 - **Video ở trang chủ không bấm được** — `video.js` chỉ được nạp ở trang ghi âm/bài hát → nạp ở mọi trang (một lần).
+
+## 2026-12-21 — Tìm chữ gốc, gắn Google Form
+- **Chữ gốc (Hán Nôm Sán Dìu):** người dùng nhờ tìm. Đã kiểm tra S2, S5 (cả PDF 6 trang của bài nghiên cứu), S6, các bài báo VOV4, Báo Quảng Ninh,
+  Nhân Dân, Wikimedia Commons, tìm bằng tiếng Việt – Trung – Anh: chỉ có phiên âm La-tinh + dịch nghĩa; sách chép tay chữ Hán có thật (nghệ nhân Diệp
+  Minh Tài sao chép >300 cuốn, bà Miêu Thị Nguyệt chép ~7.000 bài) nhưng chưa số hóa công khai. **Không** tự chuyển phiên âm sang chữ Hán (ADR-003) —
+  dù tiếng Sán Dìu gần tiếng Quảng Đông, một âm có nhiều chữ Hán, đoán sẽ sai. Thay vào đó: thêm lời giải thích dưới bảng lời và lựa chọn
+  "Chữ gốc" trong Google Form.
+- **Google Form:** tạo trong tài khoản Google của người dùng theo yêu cầu, 11 câu hỏi; không dùng câu hỏi "Tải tệp lên" vì nó bắt người gửi đăng nhập
+  Google và đổ tệp vào Drive của chủ biểu mẫu — thay bằng ô dán link. Không thu thập email; số điện thoại/Zalo là tùy chọn, ghi rõ không đăng công khai.

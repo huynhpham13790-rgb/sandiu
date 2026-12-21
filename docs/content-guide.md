@@ -7,9 +7,12 @@ Không cần biết lập trình: chỉ sửa các file trong thư mục `data/`
 > Giữ nguyên dấu ngoặc kép `"…"`, dấu phẩy cuối mỗi dòng, và dấu `{ }` `[ ]`. Sau khi sửa trên máy, chạy `npm test` để kiểm tra lỗi.
 
 ## 1. Gắn Google Form đóng góp
-1. Vào forms.google.com → tạo biểu mẫu (gợi ý câu hỏi có sẵn ở trang **Góc đóng góp** của web).
-2. Bấm **Gửi** → biểu tượng 🔗 → sao chép link dạng `https://docs.google.com/forms/d/e/…/viewform`.
-3. Mở `data/config.js`, dán vào `googleFormUrl: "…"`.
+Đã gắn sẵn biểu mẫu "Đóng góp tư liệu hát Soọng Cô Nam Hòa" (11 câu hỏi). Câu trả lời xem ở tab **Câu trả lời** của biểu mẫu
+trong Google Forms của người tạo (có thể bấm "Liên kết với Trang tính" để ra bảng tính). Muốn đổi sang biểu mẫu khác:
+1. Vào forms.google.com → tạo biểu mẫu → bấm **Xuất bản** (chọn "Bất kỳ ai có đường liên kết").
+2. Bấm biểu tượng liên kết → sao chép link dạng `https://docs.google.com/forms/d/e/…/viewform` (không dùng link rút gọn forms.gle — không nhúng được).
+3. Mở `data/config.js`, dán vào `googleFormUrl: "…"`. Kiểm thử `npm test` sẽ báo lỗi nếu link sai dạng.
+4. Không bật "Thu thập địa chỉ email" nếu không thật cần — người gửi là học sinh, bà con.
 
 ## 2. Thêm bản ghi âm cho một bài
 1. Chép file (mp3/m4a/mp4, nên 30–60 giây) vào thư mục `media/`, tên không dấu, ví dụ `ca-ngoi-viet-nam.mp3`.
