@@ -16,7 +16,7 @@ tools/dong-bo-loi.html → công cụ giáo viên lấy mốc thời gian lời 
 ```
 
 ## Luồng chạy
-1. Các file `data/*.js` gán dữ liệu vào `window.SD` (không dùng `fetch` → mở trực tiếp `index.html` từ ổ đĩa vẫn chạy).
+1. Các file `data/*.js` gán dữ liệu vào `window.SD` (không dùng `fetch`, để có thể mở trực tiếp `index.html` từ ổ đĩa — điều này chưa được kiểm thử).
 2. `app.js` dựng thanh điều hướng (trên: màn hình ≥ 960px; dưới: điện thoại), khởi tạo trợ lý, gọi `SD.router.render()`.
 3. **Router hash** (`core.js`): `#/<khóa>/<tham số>?<query>` → `SD.pages[<tên>].render(main, params, query)`;
    trước khi đổi trang gọi `leave()` của trang cũ (dừng trình phát, gỡ bản đồ).

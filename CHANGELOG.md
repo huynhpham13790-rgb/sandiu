@@ -16,6 +16,7 @@ Phiên bản đầu tiên, đủ 9 chức năng trong `note sản phẩm.docx`.
 - Kiểm thử: `npm test` (dữ liệu 13 + đơn vị 48 + tài liệu 18 ca) và `tests/e2e.html` (37 ca trên Chrome, khung 390px).
 
 ### Sửa (phát hiện khi kiểm thử)
+- README không còn hứa chạy bằng cách mở trực tiếp `index.html` (chưa kiểm thử); bỏ ghi giấy phép MIT (chủ dự án chưa chọn).
 - Trợ lý trả lời nhầm câu ngoài phạm vi; từ dừng trùng từ có nghĩa sau khi bỏ dấu.
 - Lỗi Leaflet `_leaflet_pos` khi rời trang bản đồ lúc đang thu phóng.
 - Tên tệp ghi âm có dấu tiếng Việt trong công cụ giáo viên chưa được bỏ dấu.
@@ -24,3 +25,5 @@ Phiên bản đầu tiên, đủ 9 chức năng trong `note sản phẩm.docx`.
 ### Kết quả kiểm thử
 - `npm test`: tất cả đạt. `tests/e2e.html` trên Chrome: 37/37 đạt, không lỗi JavaScript.
 - Kiểm thử tay: phát bản ghi thật (TC-M03) và công cụ đồng bộ (TC-M04) đạt.
+- Đã bật GitHub Pages (nhánh `main`, thư mục gốc) → https://huynhpham13790-rgb.github.io/sandiu/ ; e2e trên bản thật 37/37 đạt (TC-M07).
+- Chưa kiểm thử: quét QR bằng điện thoại thật (TC-M06), mở trực tiếp từ `file://`.

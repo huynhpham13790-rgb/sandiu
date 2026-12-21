@@ -32,5 +32,13 @@ trang 404 · không có lỗi JavaScript.
 | TC-M06 | REQ-09 | Quét QR (poster in) bằng điện thoại | Mở đúng trang web công khai |
 | TC-M07 | REQ-12 | Mở bản trên GitHub Pages, chạy `tests/e2e.html` | Tất cả đạt |
 
-## Kết quả lần chạy gần nhất
-Xem `CHANGELOG.md` (mỗi phiên bản ghi kết quả kiểm thử).
+## Kết quả lần chạy gần nhất (2026-12-21, Chrome trên Linux)
+| Bộ | Kết quả |
+|---|---|
+| `npm test` | 13 + 48 + 18 ca — đạt hết |
+| `tests/e2e.html` tại máy (`/sandiu/` qua máy chủ thử, và `npm run serve`) | 37/37 đạt |
+| `tests/e2e.html` trên GitHub Pages (TC-M07) | 37/37 đạt, không lỗi console |
+| TC-M01, TC-M02, TC-M05 (xem giao diện 390px và màn hình máy tính) | Đạt |
+| TC-M03 (phát bản ghi thật bằng cú bấm thật), TC-M04 (công cụ đồng bộ) | Đạt |
+| TC-M06 (quét QR bằng điện thoại thật) | **Chưa làm** — mới đối chiếu từng ô QR với bộ mã hóa chuẩn trong e2e |
+| Mở trực tiếp `index.html` từ ổ đĩa (`file://`) | **Chưa kiểm thử** |

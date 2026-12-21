@@ -16,7 +16,7 @@ của người Sán Dìu ở xã Nam Hòa, tỉnh Thái Nguyên. Tối ưu cho �
 | 📱 QR & học liệu in | Mã QR tải về, tập lời hát, từ điển, phiếu trắc nghiệm, poster |
 
 ## Chạy tại máy
-Không cần cài đặt: mở `index.html` bằng trình duyệt. Hoặc (cần Node.js ≥ 18):
+Cần Node.js ≥ 18 (không cần cài gói):
 ```
 npm run serve     # http://localhost:8080
 npm test          # kiểm tra dữ liệu, hàm, tài liệu
@@ -33,4 +33,4 @@ Những gì còn thiếu: [`docs/content-status.md`](docs/content-status.md).
 
 ## Nguồn & giấy phép
 Nội dung lời hát, tri thức trích từ các nguồn đã công bố, ghi rõ ở trang **Nguồn** của web (`data/sources.js`).
-Mã nguồn: MIT. Thư viện: Leaflet (BSD-2), qrcode-generator (MIT). Bản đồ © OpenStreetMap contributors.
+Giấy phép mã nguồn: chủ dự án chưa chọn. Thư viện: Leaflet (BSD-2), qrcode-generator (MIT). Bản đồ © OpenStreetMap contributors.

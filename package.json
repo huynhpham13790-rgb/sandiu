@@ -8,6 +8,5 @@
     "test": "node tests/validate-data.mjs && node tests/unit.mjs && node tests/check-docs.mjs",
     "check": "node tests/check-docs.mjs",
     "serve": "node scripts/serve.mjs"
-  },
-  "license": "MIT"
+  }
 }
