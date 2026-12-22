@@ -8,7 +8,7 @@ của người Sán Dìu ở xã Nam Hòa, tỉnh Thái Nguyên. Tối ưu cho �
 | Chức năng | |
 |---|---|
 | Kho làn điệu | Theo chủ đề và địa phương; mỗi bài một trang: học từng câu, lời 3 cột (chữ gốc – phiên âm – dịch nghĩa), lặp câu, phát chậm |
-| Thư viện ghi âm | 15 video Soọng Cô (YouTube) theo vùng, ưu tiên Nam Hòa – Đồng Hỷ |
+| Thư viện video | 7 video của nhóm dự án (trên cùng) + 15 video Soọng Cô trên YouTube theo vùng |
 | Kho nghệ nhân | Nghệ nhân Nam Hòa theo tư liệu báo chí đã công bố |
 | Từ điển mini Sán Dìu – Việt | Tìm không dấu, ví dụ trong lời hát |
 | Học đối đáp & trò chơi | Đoán nghĩa, nối đối đáp, văn hóa; thi đội trong tiết Giáo dục địa phương |

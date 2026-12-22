@@ -1,6 +1,6 @@
 # ADR-005 — Hình ảnh, giọng hát, vị trí thật & bản quyền
 
-- Ngày: 2026-12-21 · Trạng thái: **Chấp nhận** · Bổ sung ADR-003
+- Ngày: 2026-12-21 · Trạng thái: **Chấp nhận** · Bổ sung ADR-003 · Tư liệu của chính nhóm: xem ADR-007
 
 ## Bối cảnh
 Chủ dự án yêu cầu "hình ảnh thật, giọng thật, vị trí thật" và đưa trang mẫu có ảnh người hát. Ảnh trong trang mẫu

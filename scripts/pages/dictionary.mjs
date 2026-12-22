@@ -1,5 +1,5 @@
 // REQ-04, REQ-14 — Từ điển Sán Dìu – Việt: mọi mục dựng sẵn trong HTML (máy tìm kiếm đọc được); JS chỉ lọc/tìm.
-import { esc, icon, breadcrumbs, badge, sourceLine } from "../lib/site.mjs";
+import { esc, icon, breadcrumbs, badge, sourceLine, photo, credit } from "../lib/site.mjs";
 
 export const wordId = (SD, w) => "tu-" + encodeURIComponent(SD.util.fold(w).replace(/ /g, "-"));
 
@@ -8,8 +8,8 @@ export default function dictionary(SD) {
   const crumbs = [{ label: "Trang chủ", path: "" }, { label: "Từ điển Sán Dìu – Việt", path: "tu-dien/" }];
   const groups = SD.dictGroups || [];
   const body = `
-<section class="page-hero"><div class="wrap">${breadcrumbs(crumbs, R)}<span class="eyebrow" style="color:#f0b39f">Từ điển mini</span><h1>Từ điển Sán Dìu – Việt</h1>
-  <p>${SD.dictionary.length} từ đặc trưng trong lời hát Soọng Cô, kèm câu ví dụ lấy từ chính lời hát. Gõ có dấu hay không dấu đều tìm được.</p></div></section>
+<section class="page-hero has-img"><div class="bg">${photo(SD, "students", { rel: R })}</div><div class="wrap">${breadcrumbs(crumbs, R)}<span class="eyebrow" style="color:#f0b39f">Từ điển mini</span><h1>Từ điển Sán Dìu – Việt</h1>
+  <p>${SD.dictionary.length} từ đặc trưng trong lời hát Soọng Cô, kèm câu ví dụ lấy từ chính lời hát. Gõ có dấu hay không dấu đều tìm được.</p></div>${credit(SD.photos.students)}</section>
 <section class="band tight"><div class="wrap">
   <div class="dict-tools">
     <div class="dict-search">${icon("search")}<label class="sr" for="dict-q">Tìm từ</label><input id="dict-q" type="search" placeholder="Ví dụ: soong, khach, cưới…" autocomplete="off"></div>

@@ -1,8 +1,11 @@
 /* Cấu hình chung — giáo viên chỉ cần sửa file này. Xem docs/content-guide.md */
 window.SD = window.SD || {};
 SD.config = {
-  siteName: "Soọng Cô Nam Hòa",
-  tagline: "Số hóa – bảo tồn làn điệu dân ca của người Sán Dìu ở xã Nam Hòa, tỉnh Thái Nguyên",
+  /* Tên web: hiện ở thẻ trình duyệt, Google, khi chia sẻ link */
+  siteName: "Văn hóa hát Soọng Cô",
+  /* Chữ cạnh logo (góc trái trên cùng, menu, chân trang) và dòng nhỏ bên dưới */
+  brandName: "Âm vang Soọng Cô",
+  tagline: "Nền tảng số bảo tồn, trao truyền và lan tỏa dân ca Sán Dìu Nam Hòa",
   /* Địa chỉ web công khai — dùng để tạo mã QR (REQ-09). */
   siteUrl: "https://huynhpham13790-rgb.github.io/sandiu/",
   /* REQ-08: dán link Google Form (dạng https://docs.google.com/forms/d/e/.../viewform). Để "" nếu chưa có. */

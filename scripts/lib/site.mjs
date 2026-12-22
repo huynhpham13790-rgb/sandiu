@@ -58,7 +58,7 @@ export const ORNAMENT = `<svg class="orn" viewBox="0 0 64 14" aria-hidden="true"
 export const NAV = [
   { path: "", label: "Trang chủ", icon: "house" },
   { path: "lan-dieu/", label: "Kho làn điệu", icon: "list-music" },
-  { path: "ghi-am/", label: "Thư viện ghi âm", short: "Ghi âm", icon: "headphones" },
+  { path: "ghi-am/", label: "Thư viện video", short: "Video", icon: "video" },
   { path: "hoc-doi-dap/", label: "Học đối đáp", short: "Học", icon: "gamepad-2" },
   { path: "ban-do/", label: "Bản đồ", icon: "map" },
   { path: "nghe-nhan/", label: "Nghệ nhân", icon: "users" },
@@ -76,13 +76,17 @@ const BOTTOM = ["", "lan-dieu/", "ghi-am/", "hoc-doi-dap/"];
 export function photo(SD, key, { rel, cls = "", sizes = "100vw", eager = false, caption = false } = {}) {
   const p = (SD.photos || {})[key];
   if (!p) return "";
-  const img = `<img class="${cls}" src="${rel}${p.src}" ${p.srcSmall ? `srcset="${rel}${p.srcSmall} 800w, ${rel}${p.src} ${p.w}w" sizes="${sizes}"` : ""} width="${p.w}" height="${p.h}" alt="${esc(p.alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+  const img = `<img class="${cls}"${p.focus != null ? ` style="object-position:center ${p.focus}%"` : ""} src="${rel}${p.src}" ${p.srcSmall ? `srcset="${rel}${p.srcSmall} 800w, ${rel}${p.src} ${p.w}w" sizes="${sizes}"` : ""} width="${p.w}" height="${p.h}" alt="${esc(p.alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
   return caption ? `<figure class="ph">${img}${credit(p)}</figure>` : img;
 }
 export function credit(p) {
   if (!p) return "";
+  if (p.own) return `<figcaption class="credit">${p.caption ? esc(p.caption) + " · " : ""}Ảnh: ${esc(p.author)}</figcaption>`;
   return `<figcaption class="credit">${p.caption ? esc(p.caption) + " · " : ""}Ảnh: <a href="${esc(p.page)}" target="_blank" rel="noopener">${esc(p.author)}</a> · <a href="${esc(p.licenseUrl)}" target="_blank" rel="noopener license">${esc(p.license)}</a></figcaption>`;
 }
+
+/* Ghi công ngắn (không liên kết) — ảnh của nhóm không có giấy phép tự do nên chỉ ghi tác giả */
+export const creditText = (p) => (p.own ? `Ảnh: ${p.author}` : `${p.author} · ${p.license}`);
 
 /* ---------- JSON-LD ---------- */
 export function ld(obj) { return `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>`; }
@@ -159,7 +163,7 @@ ${ldBlocks.map(ld).join("\n")}
 <a class="skip" href="#noi-dung">Bỏ qua tới nội dung</a>
 <header class="site-header">
   <div class="wrap hdr">
-    <a class="brand" href="${R || "./"}" aria-label="${esc(cfg.siteName)} — Trang chủ">${LOGO}<span class="brand-txt"><strong>Soọng Cô Nam Hòa</strong><small>Kho làn điệu &amp; học hát dân ca Sán Dìu</small></span></a>
+    <a class="brand" href="${R || "./"}" aria-label="${esc(cfg.brandName)} — Trang chủ">${LOGO}<span class="brand-txt"><strong>${esc(cfg.brandName)}</strong><small>${esc(cfg.tagline)}</small></span></a>
     <nav class="topnav" aria-label="Điều hướng chính">${navLinks}
       <div class="more-dd"><button type="button" class="more-btn" aria-expanded="false" aria-controls="more-menu">Thêm ${icon("chevron-down")}</button>
       <div class="more-menu" id="more-menu" hidden>${moreLinks}</div></div>
@@ -176,7 +180,7 @@ ${ldBlocks.map(ld).join("\n")}
 </header>
 <div class="drawer" id="drawer" hidden>
   <div class="drawer-panel" role="dialog" aria-label="Menu">
-    <div class="drawer-head">${LOGO}<strong>Soọng Cô Nam Hòa</strong><button type="button" class="icon-btn" data-close-drawer aria-label="Đóng menu">${icon("x")}</button></div>
+    <div class="drawer-head">${LOGO}<strong>${esc(cfg.brandName)}</strong><button type="button" class="icon-btn" data-close-drawer aria-label="Đóng menu">${icon("x")}</button></div>
     <form class="hsearch in-drawer" role="search" action="${R}tim-kiem/" data-search><label class="sr" for="q-dr">Tìm kiếm</label>${icon("search")}<input id="q-dr" name="q" type="search" placeholder="Tìm làn điệu, từ, nghệ nhân…" autocomplete="off"><div class="sresults" hidden></div></form>
     <nav class="drawer-nav" aria-label="Tất cả trang">${NAV.map((n) => `<a href="${R}${n.path}"${active(n.path) ? ' aria-current="page"' : ""}>${icon(n.icon)}<span>${esc(n.label)}</span></a>`).join("")}${moreLinks}</nav>
   </div>
@@ -187,10 +191,10 @@ ${page.body}
 <footer class="site-footer">
   <div class="brocade" aria-hidden="true"></div>
   <div class="wrap foot">
-    <div class="foot-brand">${LOGO}<div><strong>Soọng Cô Nam Hòa</strong><p>${esc(cfg.tagline)}.</p>${cfg.author ? `<p>Thực hiện: ${esc(cfg.author)}</p>` : ""}</div></div>
+    <div class="foot-brand">${LOGO}<div><strong>${esc(cfg.brandName)}</strong><p>${esc(cfg.tagline)}.</p>${cfg.author ? `<p>Thực hiện: ${esc(cfg.author)}</p>` : ""}</div></div>
     <div><h2>Khám phá</h2>${NAV.slice(1).map((n) => `<a href="${R}${n.path}">${esc(n.label)}</a>`).join("")}</div>
     <div><h2>Tư liệu</h2>${NAV_MORE.map((n) => `<a href="${R}${n.path}">${esc(n.label)}</a>`).join("")}<a href="${R}tools/dong-bo-loi.html">Công cụ đồng bộ lời (giáo viên)</a></div>
-    <div><h2>Trung thực nội dung</h2><p>Mọi lời hát, từ ngữ, ảnh và vị trí đều ghi nguồn &amp; nhãn kiểm định. Không có nội dung do AI sáng tác.</p><p class="small">Bản đồ © OpenStreetMap · Icon Lucide (ISC)</p></div>
+    <div><h2>Trung thực nội dung</h2><p>Mọi lời hát, từ ngữ, ảnh và vị trí đều ghi nguồn &amp; nhãn kiểm định. Phiên âm, lời dịch lấy từ tư liệu; chữ Hán phục dựng có gắn nhãn riêng.</p><p class="small">Bản đồ © OpenStreetMap · Icon Lucide (ISC)</p></div>
   </div>
 </footer>
 <nav class="bottomnav" aria-label="Điều hướng nhanh">

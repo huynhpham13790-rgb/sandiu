@@ -1,5 +1,5 @@
 // REQ-06, REQ-16 — Bản đồ hành trình: danh sách điểm dựng sẵn (SEO + chạy khi chưa tải bản đồ), Leaflet vẽ bằng assets/js/pages/map.js.
-import { esc, icon, breadcrumbs, sourceLine, photo, credit } from "../lib/site.mjs";
+import { esc, icon, breadcrumbs, sourceLine, photo, credit, creditText } from "../lib/site.mjs";
 import { pick } from "./parts.mjs";
 
 export default function map(SD) {
@@ -11,7 +11,7 @@ export default function map(SD) {
   const places = SD.places;
   const ordered = (SD.journey || []).map((id) => places.find((p) => p.id === id)).filter(Boolean).concat(places.filter((p) => !(SD.journey || []).includes(p.id)));
   const approx = places.filter((p) => p.status === "minh-hoa").length;
-  const bg = pick(SD, ["tea", "tea-2", "landscape"]);
+  const bg = pick(SD, ["tea", "landscape"]);
   const body = `
 <section class="page-hero${bg ? " has-img" : ""}">${bg ? `<div class="bg">${photo(SD, bg, { rel: R })}</div>` : ""}<div class="wrap">${breadcrumbs(crumbs, R)}<span class="eyebrow" style="color:#f0b39f">Bản đồ số</span><h1>Hành trình Soọng Cô &amp; Vùng chè Nam Hòa</h1>
   <p>Điểm sinh hoạt, truyền dạy Soọng Cô, nhà văn hóa, vùng chè và nơi lưu giữ tư liệu — gợi ý một hành trình trải nghiệm văn hóa Sán Dìu ở Thái Nguyên.</p></div>
@@ -25,7 +25,7 @@ export default function map(SD) {
       <div class="place-list" id="place-list">${ordered.map((p) => {
         const t = typeOf(p.type);
         return `<button type="button" class="place" data-id="${p.id}" data-ptype="${p.type}"><span class="num" style="background:${t.color}">${journeyNo(p.id) || "•"}</span>
-          <span><strong>${esc(p.name)}</strong>${p.status === "minh-hoa" ? ' <span class="badge warn">ước lượng</span>' : ""}<small style="display:block">${esc(t.name)}</small><small style="display:block;margin-top:4px">${esc(p.desc)}</small>${p.photo && SD.photos && SD.photos[p.photo] ? `<span class="place-ph">${photo(SD, p.photo, { rel: R, sizes: "420px" })}<small>${esc(SD.photos[p.photo].author)} · ${esc(SD.photos[p.photo].license)}</small></span>` : ""}</span></button>`;
+          <span><strong>${esc(p.name)}</strong>${p.status === "minh-hoa" ? ' <span class="badge warn">ước lượng</span>' : ""}<small style="display:block">${esc(t.name)}</small><small style="display:block;margin-top:4px">${esc(p.desc)}</small>${p.photo && SD.photos && SD.photos[p.photo] ? `<span class="place-ph">${photo(SD, p.photo, { rel: R, sizes: "420px" })}<small>${esc(creditText(SD.photos[p.photo]))}</small></span>` : ""}</span></button>`;
       }).join("")}</div>
       ${(SD.placeGaps || []).map((g) => `<div class="notice info" style="margin-top:12px">${icon("info")}<div><p><b>${esc(typeOf(g.type).name)}:</b> ${esc(g.text)}${g.source ? ` <a href="${R}nguon/#src-${g.source}">[${g.source}]</a>` : ""} <a href="${R}dong-gop/">Đóng góp →</a></p></div></div>`).join("")}
     </div>

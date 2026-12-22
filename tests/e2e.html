@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>Kiểm thử đầu-cuối — Soọng Cô Nam Hòa</title>
+  <title>Kiểm thử đầu-cuối — Văn hóa hát Soọng Cô</title>
   <style>
     body { font-family: system-ui, sans-serif; margin: 0; display: flex; gap: 16px; padding: 12px; background: #f4f4f4; }
     #wrapframe { max-width: 60vw; overflow: auto; border: 1px solid #999; background: #fff; flex: none; }
@@ -71,11 +71,9 @@
       await t("REQ-15 biểu tượng là SVG (Lucide), không có emoji trong nội dung", function () {
         ok($$("svg.i").length > 10, "ít icon SVG"); ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(D.body.innerText), "còn emoji");
       });
-      await t("REQ-16 trang chủ: bấm video bản ghi Nam Hòa → nạp trình phát youtube-nocookie", async function () {
-        var box = $(".yt"); ok(box, "không có video"); click(box.querySelector("button"));
-        var f = await until(function () { return box.querySelector("iframe"); }, 2000, "iframe");
-        ok(/^https:\/\/www\.youtube-nocookie\.com\/embed\//.test(f.src), "src");
-        f.remove();
+      await t("REQ-16 trang chủ: có 3 video của nhóm, có ảnh bìa, chưa tự tải; tên mới ở đầu trang", function () {
+        var v = $$("video.tv"); eq(v.length, 3, "số video"); ok(v.every(function (x) { return x.preload === "none" && x.poster; }), "preload/poster");
+        ok(/Âm vang Soọng Cô/.test($(".brand").textContent), "chữ cạnh logo"); ok(/Văn hóa hát Soọng Cô/.test(D.title), "tên web");
       });
       await t("REQ-10 menu kéo mở/đóng được, có đủ liên kết các mục", async function () {
         click(".menu-btn"); await until(function () { return vis("#drawer"); }, 2000, "menu mở");
@@ -162,11 +160,15 @@
       });
       await t("REQ-10 trang bài không tràn ngang trên điện thoại", function () { noOverflow("trang bài"); });
 
-      /* ---------- Thư viện ghi âm & nghệ nhân ---------- */
+      /* ---------- Thư viện video & nghệ nhân ---------- */
       sec("Giọng hát thật & nghệ nhân (REQ-16, REQ-17)");
       await open("ghi-am/", ".vcard");
-      await t("REQ-16 thư viện ghi âm: có video theo vùng, chưa nạp YouTube trước khi bấm", function () {
-        ok($$(".vcard").length >= 10, "số video"); ok(!$("iframe"), "đã nạp iframe sẵn"); noOverflow("ghi âm");
+      await t("REQ-16 video của nhóm nằm trên cùng, tải và phát được", async function () {
+        ok($(".vcard").classList.contains("tvcard"), "video đầu tiên phải là của nhóm"); ok($$("video.tv").length >= 7, "số video");
+        var v = $$("video.tv")[4]; v.muted = true; await v.play(); await until(function () { return v.currentTime > 0.2; }, 8000, "phát"); v.pause(); eq(v.videoWidth, 1280, "khổ hình");
+      });
+      await t("REQ-16 thư viện video: có video theo vùng, chưa nạp YouTube trước khi bấm", function () {
+        ok($$(".vcard").length >= 10, "số video"); ok(!$("iframe"), "đã nạp iframe sẵn"); noOverflow("thư viện video");
       });
       await t("REQ-16 bấm vào video → nạp trình phát youtube-nocookie đúng ID", async function () {
         var box = $(".yt"), id = box.getAttribute("data-yt"); click(box.querySelector("button"));
@@ -219,6 +221,9 @@
       });
       await t("REQ-06 bấm 1 địa điểm trong danh sách → mở chú thích trên bản đồ", async function () {
         click($$("#place-list .place")[0]); await until(function () { return $(".leaflet-popup-content"); }, 3000, "chú thích");
+      });
+      await t("REQ-06 nền bản đồ không xám: ảnh nền trong web đã hiện", async function () {
+        await until(function () { var i = $(".leaflet-nen-pane img"); return i && i.naturalWidth > 0; }, 6000, "ảnh nền");
       });
       await t("REQ-06 điểm vị trí ước lượng có cảnh báo trên trang", function () { ok(/ước lượng|minh họa/i.test(D.body.textContent), "cảnh báo"); });
 

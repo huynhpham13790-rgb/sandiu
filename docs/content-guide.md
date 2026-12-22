@@ -64,11 +64,20 @@ Trong `data/media.js`, thêm một mục vào `SD.videos`:
 - Nếu lời hát trong video trùng một bài trong kho, ghi `song: "<id bài>"` → video hiện ngay trong trang bài đó.
 - `featured: true` để đưa lên trang chủ. Không dùng video có tên/địa chỉ nhà riêng trong tiêu đề khi chưa được phép.
 
+## 8b. Video của nhóm (đăng thẳng lên web) — ADR-007
+1. Nén: `ffmpeg -i goc.mp4 -map_metadata -1 -c:v libx264 -crf 26 -maxrate 1400k -bufsize 2800k -c:a aac -b:a 112k -movflags +faststart media/video/ten-khong-dau.mp4`
+2. Ảnh bìa: `ffmpeg -ss 10 -i goc.mp4 -frames:v 1 media/video/ten-khong-dau.webp` (đổi `10` thành giây có hình đẹp).
+3. Thêm một mục vào `SD.teamVideos` trong `data/media.js` (chép mục có sẵn rồi sửa). `featured: true` → hiện ở trang chủ (tối đa 3).
+Thứ tự trong danh sách là thứ tự trên trang. Chỉ đăng khi người trong hình đồng ý (học sinh: cả phụ huynh).
+
+## 8c. Đổi tên web, chữ cạnh logo
+`data/config.js`: `siteName` (thẻ trình duyệt, Google), `brandName` (chữ cạnh logo), `tagline` (dòng nhỏ dưới logo).
+
 ## 9. Ảnh
 Chỉ dùng ảnh **tự chụp (được người trong ảnh đồng ý)** hoặc ảnh có giấy phép tự do (CC0, CC BY, CC BY-SA). Không dùng ảnh do AI tạo.
 1. Thu nhỏ ảnh còn rộng 1600px và một bản 800px, lưu WebP vào `assets/img/photos/` (tên không dấu).
 2. Thêm vào `SD.photos` trong `data/media.js`: `src`, `srcSmall`, `w`, `h`, `alt` (mô tả ảnh), `caption` (nơi chụp), `author`, `license`, `licenseUrl`, `page`.
-3. Đặt khóa `people` / `performance` / `costume` để ảnh tự hiện ở trang chủ, trang Ghi âm, Nghệ nhân.
+3. Đặt khóa `people` / `performance` / `costume` để ảnh tự hiện ở trang chủ, trang Thư viện video, Nghệ nhân.
 
 ## 10. Xem thử trên máy trước khi đẩy lên
 Cần Node.js ≥ 20: `npm start` (dựng + chạy) → mở `http://localhost:8080/sandiu/`. `npm test` để kiểm tra toàn bộ.

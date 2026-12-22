@@ -50,7 +50,8 @@ for (const p of pages) if (!p.noindex && p.path !== "") idx.push({ t: p.title, u
 for (const s of SD.songs) idx.push({ t: s.title, u: `bai-hat/${s.id}/`, k: "Bài hát", d: s.parts[0].lines[0].pa, x: SD.util.songLines(s).map((l) => l.pa + " " + l.vn).join(" ") });
 for (const e of SD.dictionary) idx.push({ t: e.word, u: `tu-dien/#tu-${encodeURIComponent(SD.util.fold(e.word).replace(/ /g, "-"))}`, k: "Từ điển", d: e.mean, x: (e.variants || []).join(" ") });
 for (const a of SD.artisans || []) idx.push({ t: a.name, u: `nghe-nhan/#${a.id}`, k: "Nghệ nhân", d: a.role });
-for (const v of SD.videos || []) idx.push({ t: v.title, u: `ghi-am/#v-${v.id}`, k: "Ghi âm", d: v.region });
+for (const v of SD.teamVideos || []) idx.push({ t: v.title, u: `ghi-am/#v-${v.id}`, k: "Video", d: v.content });
+for (const v of SD.videos || []) idx.push({ t: v.title, u: `ghi-am/#v-${v.id}`, k: "Video", d: v.region });
 for (const k of SD.knowledge) idx.push({ t: k.q[0], u: `hoi-dap/#${k.id}`, k: "Hỏi đáp", d: k.a.slice(0, 110), x: k.kw.join(" ") });
 fs.writeFileSync(path.join(OUT, "assets/js/search-index.js"), "/* Sinh tự động — scripts/build.mjs */\nwindow.SD=window.SD||{};SD.searchIndex=" + JSON.stringify(idx) + ";\n");
 

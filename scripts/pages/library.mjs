@@ -1,5 +1,5 @@
 // REQ-02, REQ-03, REQ-14, REQ-15 — Kho làn điệu (tất cả / theo chủ đề / theo vùng) và trang từng bài hát.
-import { esc, icon, breadcrumbs, sourceLine, badge, photo } from "../lib/site.mjs";
+import { esc, icon, breadcrumbs, sourceLine, badge, photo, credit } from "../lib/site.mjs";
 import { lyricTable, songSidebar, themeChips, songCard, REGIONS, regionOf, ytFacade, videoLd } from "./parts.mjs";
 
 const LIB_CRUMB = { label: "Kho làn điệu", path: "lan-dieu/" };
@@ -12,6 +12,7 @@ function listPage(SD, { path, title, h1, intro, songs, current, crumbs, note, de
     <div class="content-top">${breadcrumbs(crumbs, R)}</div>
     ${themeChips(SD, R, current)}
     <header class="page-title"><span class="eyebrow">Kho làn điệu Soọng Cô</span><h1>${esc(h1)}</h1></header>
+    ${SD.photos.lyrics ? `<div class="lib-banner">${photo(SD, "lyrics", { rel: R, sizes: "(max-width: 900px) 100vw, 70vw" })}${credit(SD.photos.lyrics)}</div>` : ""}
     <p class="theme-intro">${esc(intro)}</p>
     ${note ? `<div class="notice warn" style="margin-bottom:22px">${icon("triangle-alert")}<div><p>${esc(note)} <a href="${R}dong-gop/">Gửi đóng góp →</a></p></div></div>` : ""}
     ${songs.length ? `<div class="song-list" id="song-list">${songs.map((s) => songCard(SD, s, R)).join("")}</div>
@@ -93,7 +94,7 @@ function songPage(SD, s, idx) {
     <section class="tabpanel" id="ghi-am" role="tabpanel">
       ${vids.length ? `<h2 class="sr">Bản ghi của bài này</h2><div class="grid g2">${vids.map((v) => ytFacade(v)).join("")}</div>` : `<div class="notice warn">${icon("triangle-alert")}<div><p><b>Chưa có bản ghi của chính bài này.</b> Nếu bạn có bản ghi âm/video nghệ nhân hát bài “${esc(s.title)}”, hãy <a href="${R}dong-gop/">gửi cho dự án</a>.</p></div></div>`}
       ${related.length ? `<h3 style="margin-top:28px">Nghe giọng Soọng Cô thật cùng vùng</h3><div class="grid g2">${related.map((v) => `<div>${ytFacade(v)}<p class="small muted" style="margin-top:8px">${esc(v.title)} — ${esc(v.channel)}</p></div>`).join("")}</div>` : ""}
-      <p style="margin-top:18px"><a class="link-arrow" href="${R}ghi-am/">Vào thư viện ghi âm ${icon("arrow-right")}</a></p>
+      <p style="margin-top:18px"><a class="link-arrow" href="${R}ghi-am/">Vào thư viện video ${icon("arrow-right")}</a></p>
     </section>
 
     <section class="tabpanel" id="chu-giai" role="tabpanel">

@@ -31,9 +31,27 @@
   }
   var places = SD.places || [], types = SD.placeTypes || [];
   var map = L.map(el, { scrollWheelZoom: false }).setView([SD.mapCenter.lat, SD.mapCenter.lng], SD.mapCenter.zoom);
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-  }).addTo(map);
+  var OSM = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
+  /* Lớp 1: ảnh nền lưu trong web — hiện ngay, không phụ thuộc máy chủ ngoài */
+  if (SD.basemap) {
+    map.createPane("nen").style.zIndex = 150;
+    L.imageOverlay(ROOT + SD.basemap.src, SD.basemap.bounds, { pane: "nen", attribution: OSM, alt: "" }).addTo(map);
+  }
+  /* Lớp 2: nền chi tiết trực tuyến. Máy chủ nào không tải được ô nào thì chuyển sang máy chủ kế tiếp; hết thì còn lớp 1 */
+  var TILES = [
+    { url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png", opt: { maxZoom: 19, attribution: OSM } },
+    { url: "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png", opt: { maxZoom: 19, subdomains: "abcd", attribution: OSM + ' &copy; <a href="https://carto.com/attributions">CARTO</a>' } }
+  ];
+  function useTiles(i) {
+    if (!TILES[i]) return;
+    var layer = L.tileLayer(TILES[i].url, TILES[i].opt), got = 0, bad = 0, left = false, timer;
+    function next() { if (left || got) return; left = true; clearTimeout(timer); map.removeLayer(layer); useTiles(i + 1); }
+    layer.on("tileload", function () { got++; });
+    layer.on("tileerror", function () { bad++; if (bad >= 3) next(); });
+    layer.addTo(map);
+    timer = setTimeout(next, 6000);
+  }
+  useTiles(0);
   var markers = {}, groups = {};
   types.forEach(function (t) { groups[t.id] = L.layerGroup().addTo(map); });
   places.forEach(function (p) {

@@ -16,4 +16,10 @@
     /* tạm dừng trình phát lời nếu đang chạy */
     if (window.SD && SD.currentPlayer && SD.currentPlayer.isPlaying()) SD.currentPlayer.pause();
   });
+  /* Video của nhóm (thẻ <video>): phát một video thì dừng các video khác và trình phát lời */
+  document.addEventListener("play", function (e) {
+    if (!e.target.matches || !e.target.matches("video.tv")) return;
+    [].forEach.call(document.querySelectorAll("video.tv"), function (v) { if (v !== e.target) v.pause(); });
+    if (window.SD && SD.currentPlayer && SD.currentPlayer.isPlaying()) SD.currentPlayer.pause();
+  }, true);
 })();

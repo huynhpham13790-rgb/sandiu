@@ -14,6 +14,10 @@ SD.placeTypes = [
 
 SD.mapCenter = { lat: 21.6117, lng: 105.9173, zoom: 13 };
 
+/* Nền bản đồ dự phòng lưu ngay trong web (vẽ từ dữ liệu OpenStreetMap bằng scripts/make-basemap.py):
+ * luôn nằm dưới, nên bản đồ không bao giờ bị xám kể cả khi mạng chặn máy chủ ảnh nền. bounds = [[nam, tây], [bắc, đông]] */
+SD.basemap = { src: "assets/img/map/nen-ban-do.webp", bounds: [[21.53, 105.78], [21.69, 106.00]] };
+
 SD.places = [
   { id: "trung-tam-xa", name: "Xã Nam Hòa (khu vực trung tâm)", type: "tham-quan",
     lat: 21.6116959, lng: 105.9173142, status: "nguon-cong-bo", source: "S9",

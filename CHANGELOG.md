@@ -1,5 +1,16 @@
 # Nhật ký thay đổi
 
+## [2.3.0] — 2026-12-22
+### Thay đổi (theo góp ý của thầy)
+- Tên web: **Văn hóa hát Soọng Cô**. Chữ cạnh logo: **Âm vang Soọng Cô** — "Nền tảng số bảo tồn, trao truyền và lan tỏa dân ca Sán Dìu Nam Hòa".
+- Tab "Thư viện ghi âm" → **Thư viện video** (đường dẫn `ghi-am/` giữ nguyên).
+- Ảnh trang chủ và các tab thay bằng ảnh, khung hình của nhóm; bỏ 3 ảnh đồi chè nơi khác. Ảnh chia sẻ link (og.jpg) làm lại.
+### Thêm
+- **7 video của nhóm dự án** ở trên cùng Thư viện video, 3 video ở trang chủ (ADR-007).
+- **Nền bản đồ dự phòng** lưu trong web + máy chủ nền thứ hai: bản đồ không còn bị xám khi mạng không tải được OpenStreetMap.
+### Sửa
+- Chân trang ghi "Không có nội dung do AI sáng tác" không còn đúng từ khi có chữ Hán phục dựng → viết lại cho chính xác.
+
 ## [2.2.0] — 2026-12-21
 ### Thêm
 - **Chữ gốc (chữ Hán) cho cả 52 câu** — bản **phục dựng** từ phiên âm và lời dịch theo yêu cầu chủ dự án (ADR-006), vì không có sách chép tay công khai.

@@ -47,7 +47,7 @@ button { cursor: pointer; }
 .logo-mark { width: 44px; height: 44px; flex: none; }
 .brand-txt { display: flex; flex-direction: column; line-height: 1.15; }
 .brand-txt strong { font-family: var(--serif); font-size: 21px; font-weight: 800; text-transform: uppercase; letter-spacing: .02em; }
-.brand-txt small { font-size: 12.5px; color: var(--muted); }
+.brand-txt small { font-size: 10.5px; line-height: 1.3; max-width: 262px; margin-top: 2px; text-transform: uppercase; letter-spacing: .01em; font-weight: 600; color: var(--muted); }
 .topnav { display: flex; align-items: center; gap: 2px; margin-left: auto; }
 .topnav > a, .more-btn { position: relative; padding: 10px 11px; color: var(--navy); text-decoration: none; font-weight: 500; font-size: 15px; border: 0; background: none; border-radius: 8px; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; }
 .topnav > a:hover, .more-btn:hover { color: var(--red); }
@@ -80,7 +80,7 @@ button { cursor: pointer; }
   .menu-btn { display: inline-grid; margin-left: auto; }
   .hdr { gap: 12px; min-height: 64px; } :root { --hdr: 64px; }
 }
-@media (max-width: 420px) { .brand-txt strong { font-size: 18px; } .brand-txt small { font-size: 11.5px; } .logo-mark { width: 38px; height: 38px; } }
+@media (max-width: 420px) { .brand-txt strong { font-size: 18px; } .brand-txt small { font-size: 9px; max-width: 220px; } .logo-mark { width: 38px; height: 38px; } }
 
 /* ---------- Menu kéo (điện thoại) ---------- */
 .drawer { position: fixed; inset: 0; z-index: 70; background: rgba(15, 19, 38, .5); }
@@ -542,7 +542,7 @@ button { cursor: pointer; }
 @media (min-width: 1700px) {
   :root { --wrap: 84vw; --hdr: 84px; }
   body { font-size: 17.5px; }
-  .brand-txt strong { font-size: 24px; } .logo-mark { width: 50px; height: 50px; }
+  .brand-txt strong { font-size: 25px; } .brand-txt small { font-size: 12px; max-width: 300px; } .logo-mark { width: 50px; height: 50px; }
   .topnav > a, .more-btn { font-size: 16px; padding: 10px 10px; }
   .hsearch { width: 320px; flex-basis: 320px; } .hsearch input, .btn-ai { height: 48px; font-size: 16px; }
   .hero-inner { max-width: 900px; } .hero .lead { font-size: 22px; max-width: 760px; }
@@ -597,3 +597,36 @@ button { cursor: pointer; }
 .ltable td.sd.recon { color: #4a3b22; }
 .ltable td.sd .unsure { color: var(--muted); text-decoration: underline dotted; text-underline-offset: 4px; }
 .sd-badge { font-size: 11px; vertical-align: 1px; margin-left: 4px; text-transform: none; letter-spacing: 0; }
+
+/* ---------- v2.3: video & ảnh của nhóm dự án (ADR-007) ---------- */
+.vcard video.tv { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; object-fit: cover; }
+.lib-banner { position: relative; margin: 0 0 20px; border-radius: var(--r); overflow: hidden; }
+.lib-banner img { display: block; width: 100%; height: clamp(190px, 21vw, 520px); object-fit: cover; }
+.lib-banner .credit { position: absolute; right: 10px; bottom: 8px; font-size: 11.5px; color: #fff; background: rgba(0, 0, 0, .5); padding: 3px 8px; border-radius: 6px; }
+/* Ảnh đầu trang chủ: người ở nửa phải, chữ ở nửa trái — màn hình rộng thu ảnh về bên phải để chữ không đè lên mặt */
+@media (min-width: 1000px) {
+  .hero-bg { left: auto; width: 66%; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 26%); mask-image: linear-gradient(90deg, transparent 0, #000 26%); }
+  .hero::before { background: linear-gradient(90deg, rgba(14, 18, 30, .55) 0%, rgba(14, 18, 30, .35) 40%, transparent 62%), linear-gradient(0deg, rgba(14, 18, 30, .35) 0%, transparent 30%); }
+}
+@media (max-width: 999px) {
+  .hero { align-items: flex-end; }
+  .hero-bg { bottom: auto; aspect-ratio: 4 / 3; max-height: 460px; width: 100%; }
+  .hero::before { background: linear-gradient(180deg, transparent 0, transparent min(48vw, 290px), var(--navy) min(75vw, 460px)); }
+  .hero-inner { padding-top: min(66vw, 410px); }
+}
+@media (min-width: 1000px) { .hero .credit { bottom: auto; top: 12px; } }
+@media (max-width: 999px) { .hero .credit { bottom: auto; top: 8px; right: 8px; } }
+#map { background: #f1eee2; }
+.badge { white-space: nowrap; }
+/* Đầu các trang con: ảnh ở nửa phải, đủ cao để thấy mặt người */
+@media (min-width: 1000px) {
+  .page-hero.has-img { min-height: clamp(300px, 19vw, 460px); display: flex; flex-direction: column; justify-content: center; }
+  .page-hero.has-img > .wrap { width: 100%; }
+  .page-hero .bg { left: auto; width: 54%; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 34%); mask-image: linear-gradient(90deg, transparent 0, #000 34%); }
+  .page-hero.has-img::before { background: linear-gradient(90deg, rgba(20, 26, 50, .4), rgba(20, 26, 50, .1) 60%, transparent); }
+  .page-hero.has-img .wrap > p, .page-hero.has-img h1 { max-width: min(760px, 46vw); }
+  .page-hero.has-img .credit { position: absolute; right: 12px; bottom: 10px; margin: 0; padding: 3px 8px; background: rgba(0, 0, 0, .5); border-radius: 6px; color: #fff; }
+}
+.btn-ai { flex: none; }
+@media (max-width: 1440px) { .btn-ai { display: none; } } /* đã có nút tròn góc phải dưới */
+@media (max-width: 999px) { .hero .credit { display: none; } } /* ảnh của nhóm; ghi công đầy đủ ở trang Nguồn */

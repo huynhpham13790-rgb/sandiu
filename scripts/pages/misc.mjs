@@ -36,7 +36,7 @@ function contribute(SD) {
 function resources(SD) {
   const R = "../";
   const crumbs = [HOME, { label: "Mã QR & học liệu", path: "hoc-lieu/" }];
-  const targets = [["", "Trang chủ"], ["lan-dieu/", "Kho làn điệu"], ["ghi-am/", "Thư viện ghi âm"], ["hoc-doi-dap/", "Học đối đáp & trò chơi"], ["tu-dien/", "Từ điển"], ["ban-do/", "Bản đồ hành trình"], ["nghe-nhan/", "Nghệ nhân"], ["dong-gop/", "Góc đóng góp"]]
+  const targets = [["", "Trang chủ"], ["lan-dieu/", "Kho làn điệu"], ["ghi-am/", "Thư viện video"], ["hoc-doi-dap/", "Học đối đáp & trò chơi"], ["tu-dien/", "Từ điển"], ["ban-do/", "Bản đồ hành trình"], ["nghe-nhan/", "Nghệ nhân"], ["dong-gop/", "Góc đóng góp"]]
     .concat(SD.songs.map((s) => [`bai-hat/${s.id}/`, "Bài: " + s.title]));
   const docs = [["loi-hat", "scroll-text", "Tập lời hát Soọng Cô (3 cột)", "Toàn bộ lời: chữ gốc – phiên âm – dịch nghĩa, kèm nguồn"],
     ["tu-dien", "book-a", "Bảng từ điển mini Sán Dìu – Việt", "Dùng làm phiếu tra cứu trong lớp"],
@@ -66,20 +66,21 @@ function sources(SD) {
   const rows = [
     ["Bài hát có lời (phiên âm + dịch)", songs.length, songs.filter((s) => s.isNamHoa).length + " bài sưu tầm tại Nam Hòa"],
     ["Bài có bản ghi khớp lời", withMedia, withMedia ? "" : "Chưa có — cần nghệ nhân thu âm"],
+    ["Video nhóm dự án tự quay", (SD.teamVideos || []).length, "Phát thẳng trên trang, ở đầu Thư viện video"],
     ["Video Soọng Cô thật (nhúng từ YouTube)", (SD.videos || []).length, "Ghi rõ kênh và vùng; chưa nghe hết từng video"],
     ["Bài có chữ gốc (Hán Nôm Sán Dìu)", withSd, withSd ? (withSd - sdVerified) + " bài là chữ phục dựng, chưa kiểm chứng · " + sdVerified + " bài đã đối chiếu sách chép tay" : "Chưa có — cần số hóa"],
     ["Mục từ điển", dict.length, count(dict, "nguon-cong-bo") + " có nguồn · " + count(dict, "suy-luan") + " suy luận cần xác nhận"],
     ["Câu hỏi văn hóa", SD.quizCulture.length, "Đều có nguồn"],
     ["Điểm bản đồ", places.length, count(places, "minh-hoa") + " điểm vị trí ước lượng"],
-    ["Ảnh thật có giấy phép", photos.length, "Ghi tác giả & giấy phép dưới mỗi ảnh"],
+    ["Ảnh thật", photos.length, photos.filter((p) => p.own).length + " ảnh / khung hình của nhóm dự án · " + photos.filter((p) => !p.own).length + " ảnh giấy phép tự do"],
     ["Mục tri thức cho trợ lý", SD.knowledge.length, "Đều có nguồn"]
   ];
-  const body = `${hero(crumbs, "Minh bạch", "Nguồn tham khảo &amp; trạng thái nội dung", "Trang web chỉ dùng tư liệu đã công bố hoặc do nghệ nhân cung cấp, ảnh có giấy phép tự do và video công khai. Không tự sáng tác lời tiếng Sán Dìu (chữ Hán ở cột chữ gốc là bản phục dựng có gắn nhãn, chờ nghệ nhân kiểm chứng), không dùng ảnh do AI tạo.", R)}
+  const body = `${hero(crumbs, "Minh bạch", "Nguồn tham khảo &amp; trạng thái nội dung", "Trang web chỉ dùng tư liệu đã công bố hoặc do nghệ nhân cung cấp, ảnh – video của nhóm dự án, ảnh có giấy phép tự do và video công khai. Không tự sáng tác lời tiếng Sán Dìu (chữ Hán ở cột chữ gốc là bản phục dựng có gắn nhãn, chờ nghệ nhân kiểm chứng), không dùng ảnh do AI tạo.", R)}
 <section class="band tight"><div class="wrap" style="max-width:1080px">
   <div class="card"><h2 style="font-size:24px">Tình trạng dữ liệu</h2><div style="overflow-x:auto"><table class="table" id="status-table">${rows.map((r) => `<tr><td>${esc(r[0])}</td><td style="font-weight:800;color:var(--red)">${r[1]}</td><td class="small muted">${esc(r[2])}</td></tr>`).join("")}</table></div></div>
   <div class="card" style="margin-top:18px"><h2 style="font-size:24px">Nhãn trạng thái</h2>${Object.keys(SD.statusLabels).map((k) => `<p>${badge(SD, k)} ${esc(SD.statusLabels[k].hint)}</p>`).join("")}</div>
   <div class="card" style="margin-top:18px"><h2 style="font-size:24px">Danh mục nguồn</h2><ol>${Object.keys(SD.sources).map((id) => { const s = SD.sources[id]; return `<li id="src-${id}" style="margin-bottom:10px"><b>[${id}]</b> ${esc(s.title)}. <i>${esc(s.publisher)}</i>${s.date ? ", " + esc(s.date) : ""}. <a href="${esc(s.url)}" target="_blank" rel="noopener">Xem nguồn ${icon("external-link")}</a></li>`; }).join("")}</ol></div>
-  ${photos.length ? `<div class="card" style="margin-top:18px"><h2 style="font-size:24px">Ảnh sử dụng trên trang</h2><table class="table">${Object.entries(SD.photos).map(([k, p]) => `<tr><td><img src="${R}${p.srcSmall || p.src}" alt="" width="96" height="64" loading="lazy" style="width:96px;height:64px;object-fit:cover;border-radius:6px"></td><td>${esc(p.alt)}<br><span class="small muted">${esc(p.author)} · <a href="${esc(p.licenseUrl)}" target="_blank" rel="noopener">${esc(p.license)}</a> · <a href="${esc(p.page)}" target="_blank" rel="noopener">trang gốc</a></span></td></tr>`).join("")}</table></div>` : ""}
+  ${photos.length ? `<div class="card" style="margin-top:18px"><h2 style="font-size:24px">Ảnh sử dụng trên trang</h2><table class="table">${Object.entries(SD.photos).map(([k, p]) => `<tr><td><img src="${R}${p.srcSmall || p.src}" alt="" width="96" height="64" loading="lazy" style="width:96px;height:64px;object-fit:cover;border-radius:6px"></td><td>${esc(p.alt)}<br><span class="small muted">${p.own ? "Ảnh: " + esc(p.author) : `${esc(p.author)} · <a href="${esc(p.licenseUrl)}" target="_blank" rel="noopener">${esc(p.license)}</a> · <a href="${esc(p.page)}" target="_blank" rel="noopener">trang gốc</a>`}</span></td></tr>`).join("")}</table></div>` : ""}
   <div class="card" style="margin-top:18px"><h2 style="font-size:24px">Ghi công</h2><p>Trân trọng cảm ơn các nghệ nhân Soọng Cô xã Nam Hòa và các tác giả, cơ quan báo chí đã ghi chép, công bố tư liệu. Bản đồ © những người đóng góp OpenStreetMap. Thư viện: Leaflet (BSD-2), qrcode-generator (MIT), icon Lucide (ISC).</p></div>
 </div></section>`;
   return { path: "nguon/", title: "Nguồn tham khảo & trạng thái kiểm định", description: "Danh mục nguồn tư liệu về hát Soọng Cô Nam Hòa, nhãn kiểm định nội dung, giấy phép ảnh và tình trạng dữ liệu của trang web.", body, crumbs };

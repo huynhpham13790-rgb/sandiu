@@ -42,3 +42,8 @@
   Quy luật âm dùng: thanh 3 tiếng Quảng ↔ dấu nặng (唱 sọng, 到 tạo); c- bật hơi ↔ s- (前 sèn, 茶 sà); -eu Khách Gia ↔ -oi (頭 thòi); f- ↔ h- (富 hu); 我 = ngơi.
   Phiên âm nguồn còn lỗi: "hpp" (mung-nha-moi), câu 3 âm tiết "Nhóng hổng ngơi", "Hoi híu leo" (có thể là tiếng đệm, không có chữ).
 
+## 2026-12-22 — Góp ý của thầy (v2.3.0)
+- **Bản đồ xám trên máy thầy:** không tái hiện được (máy phát triển tải đủ 24/24 ô nền OSM) → **chưa biết nguyên nhân**, nhiều khả năng mạng chặn hoặc lỗi máy chủ nền.
+  Xử lý theo hướng không phụ thuộc: nền vẽ sẵn từ dữ liệu OSM lưu trong web nằm dưới; bên trên thử OSM rồi CARTO. Đã thử bằng cách đổi tên miền nền thành `chan.invalid`.
+- **Ảnh có người bị chữ đè / cắt mặt** ở dải đầu trang quá rộng → từ 1000px ảnh chỉ chiếm nửa phải, mờ dần sang trái; mỗi ảnh có `focus`.
+- Đường dẫn `ghi-am/` giữ nguyên dù tab đổi tên "Thư viện video", để mã QR và liên kết cũ không hỏng.

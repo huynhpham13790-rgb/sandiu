@@ -127,13 +127,28 @@ test("REQ-16 video (ADR-005): ID YouTube hợp lệ, không trùng, có tiêu đ
     if (v.song) ok(SD.songs.some((s) => s.id === v.song), "bài: " + v.song);
   }
 });
-test("REQ-16 ảnh (ADR-005): file có thật trong assets/img/photos/, có alt, tác giả, giấy phép tự do, trang gốc", () => {
+test("REQ-16 ảnh (ADR-005, ADR-007): file có thật, có alt, tác giả; ảnh ngoài nhóm phải có giấy phép tự do + trang gốc", () => {
   for (const [k, p] of Object.entries(SD.photos)) {
-    ok(/^assets\/img\/photos\/[a-z0-9-]+\.(webp|jpg)$/.test(p.src) && fs.existsSync(ROOT + "/" + p.src), "file: " + k);
+    ok((p.own ? /^(assets\/img\/photos|media\/video)\/[a-z0-9-]+\.(webp|jpg)$/ : /^assets\/img\/photos\/[a-z0-9-]+\.(webp|jpg)$/).test(p.src) && fs.existsSync(ROOT + "/" + p.src), "file: " + k);
     if (p.srcSmall) ok(fs.existsSync(ROOT + "/" + p.srcSmall), "file nhỏ: " + k);
     ok(p.alt && p.author && p.w > 0 && p.h > 0, "thông tin: " + k);
+    if (p.own) { ok(p.caption && !p.license, "ảnh của nhóm: có caption, không gắn giấy phép tự do: " + k); continue; }
     ok(/^(CC0|Public domain|CC BY(-SA)? [0-9.]+|Unsplash License|Pexels License)$/.test(p.license), "giấy phép: " + k + " " + p.license);
     ok(/^https:\/\//.test(p.licenseUrl) && /^https:\/\//.test(p.page), "link: " + k);
   }
+});
+test("REQ-16 video của nhóm (ADR-007): file mp4 + ảnh bìa có thật, < 25 MB, đủ thông tin, id không trùng", () => {
+  const ids = SD.teamVideos.map((v) => v.id);
+  ok(ids.length >= 7, "số video"); eq(new Set(ids).size, ids.length, "trùng id");
+  for (const v of SD.teamVideos) {
+    ok(/^[a-z0-9-]+$/.test(v.id) && v.src === `media/video/${v.id}.mp4`, "đường dẫn: " + v.id);
+    for (const f of [v.src, v.poster]) ok(fs.existsSync(ROOT + "/" + f), "thiếu file: " + f);
+    ok(fs.statSync(ROOT + "/" + v.src).size < 25e6, "quá nặng: " + v.id);
+    ok(v.title && v.content && v.author && v.w && v.h && v.seconds > 0 && /^\d{4}-\d{2}-\d{2}$/.test(v.date), "thông tin: " + v.id);
+  }
+});
+test("REQ-06 nền bản đồ dự phòng: có file và phủ hết mọi điểm trên bản đồ", () => {
+  const b = SD.basemap; ok(fs.existsSync(ROOT + "/" + b.src), "thiếu ảnh nền");
+  for (const p of SD.places) ok(p.lat > b.bounds[0][0] && p.lat < b.bounds[1][0] && p.lng > b.bounds[0][1] && p.lng < b.bounds[1][1], "ngoài nền: " + p.id);
 });
 done("validate-data");

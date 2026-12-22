@@ -4,17 +4,17 @@
 | Lệnh | Nội dung |
 |---|---|
 | `npm test` | Dựng `_site/` rồi chạy 4 bộ Node bên dưới (không cần cài gói) — GitHub Actions chạy lệnh này trước mỗi lần đăng |
-| `node tests/validate-data.mjs` | Hợp đồng dữ liệu (`docs/contracts/data.md`), gồm nghệ nhân (REQ-17), video và ảnh (REQ-16), link Google Form (REQ-08), chữ gốc phục dựng (ADR-006) — 18 ca |
+| `node tests/validate-data.mjs` | Hợp đồng dữ liệu (`docs/contracts/data.md`), gồm nghệ nhân (REQ-17), video và ảnh (REQ-16), link Google Form (REQ-08), chữ gốc phục dựng (ADR-006), video – ảnh của nhóm (ADR-007), nền bản đồ dự phòng (REQ-06) — 20 ca |
 | `node tests/unit.mjs` | Hàm thuần: bỏ dấu, thời gian lời, từ điển, sinh câu hỏi, chấm điểm, trợ lý, link Form — 47 ca |
 | `node tests/check-site.mjs` | **Trang đã dựng (REQ-14 SEO):** title/description đúng độ dài và không trùng, canonical, Open Graph, đúng 1 `<h1>`, JSON-LD hợp lệ, sitemap đầy đủ, mọi liên kết nội bộ tương đối và tồn tại, không emoji, `<img>` đủ alt/kích thước, không nạp sẵn iframe YouTube — 10 ca |
 | `node tests/check-docs.mjs` | Tài liệu khớp code: mỗi REQ có code + test + dòng RTM; đường dẫn trong module-map/RTM tồn tại |
-| Mở `<web>/tests/e2e.html` | **Đầu-cuối trên trình duyệt**: mở lần lượt từng trang trong khung 390px rồi 1440px, 2560px — 38 ca; kết quả ở `window.E2E_RESULT` |
+| Mở `<web>/tests/e2e.html` | **Đầu-cuối trên trình duyệt**: mở lần lượt từng trang trong khung 390px rồi 1440px, 2560px — 40 ca; kết quả ở `window.E2E_RESULT` |
 
 Chạy e2e tại máy: `npm start` rồi mở `http://localhost:8080/sandiu/tests/e2e.html`.
 
 ## Ca kiểm thử đầu-cuối (`tests/e2e.html`)
 REQ-01 trang chủ (1 H1, ảnh, số liệu, thẻ chức năng) · REQ-10 không tràn ngang ở 390px, thanh dưới, menu kéo, tìm nhanh không dấu ·
-REQ-15 biểu tượng SVG, không emoji; 1440px menu trên; **2560px nội dung trải ≥ 75% chiều rộng** · REQ-16 bấm video (trang chủ, thư viện ghi âm) → nạp
+REQ-15 biểu tượng SVG, không emoji; 1440px menu trên; **2560px nội dung trải ≥ 75% chiều rộng** · REQ-16 bấm video (thư viện video) → nạp
 `youtube-nocookie` đúng ID, chưa bấm thì không nạp · REQ-07 trợ lý tải kho tri thức khi mở, trả lời kèm liên kết; trang Hỏi đáp ·
 REQ-12 liên kết QR cũ `#/lan-dieu/<id>`, `#/tu-dien` chuyển sang URL mới · REQ-02 danh sách bài, lọc, trang chủ đề có thanh bên ·
 REQ-03 bảng 3 cột, thanh phát cố định, phát → tô sáng câu chạy tiếp, bấm câu, lặp câu, phát chậm, ẩn cột (giữ ≥ 1), tab ·
@@ -36,14 +36,15 @@ nên không còn chèn được file thử. Logic thời gian vẫn được ki�
 | TC-M06 | REQ-09 | Quét QR (poster in) bằng điện thoại | Mở đúng trang web công khai |
 | TC-M07 | REQ-12 | Mở bản trên GitHub Pages, chạy `tests/e2e.html` | Tất cả đạt |
 | TC-M08 | REQ-14 | Dán một URL trang bài hát vào Facebook/Zalo; kiểm tra bằng Rich Results Test của Google | Hiện ảnh chia sẻ + tiêu đề; dữ liệu có cấu trúc hợp lệ |
-| TC-M09 | REQ-15 | Xem trang chủ, bài hát, ghi âm ở 390px, 1440px, 2560px | Không bỏ trống hai bên, không tràn ngang, chữ đọc rõ |
-| TC-M10 | REQ-16 | Bấm phát 3 video ở trang Ghi âm | Video phát được; chú thích ảnh ghi đúng tác giả, giấy phép |
+| TC-M09 | REQ-15 | Xem trang chủ, bài hát, thư viện video ở 390px, 1440px, 2560px | Không bỏ trống hai bên, không tràn ngang, chữ đọc rõ |
+| TC-M10 | REQ-16 | Bấm phát 3 video của nhóm và 3 video YouTube ở Thư viện video | Video phát được; chú thích ảnh ghi đúng tác giả, giấy phép |
 
 ## Kết quả lần chạy gần nhất (2026-12-21, Chrome trên Linux, máy chủ thử `/sandiu/`)
 | Bộ | Kết quả |
 |---|---|
-| `npm test` | dựng 30 trang; 18 + 47 + 10 + 22 ca — đạt hết |
-| `tests/e2e.html` tại máy | 38/38 đạt, không lỗi JavaScript |
+| `npm test` | dựng 30 trang; 20 + 47 + 10 + 22 ca — đạt hết |
+| Chặn máy chủ nền bản đồ (OSM, CARTO) | 0 ô nền tải được, bản đồ vẫn hiện nhờ nền dự phòng |
+| `tests/e2e.html` tại máy | 40/40 đạt, không lỗi JavaScript |
 | Đo tràn ngang trang chủ ở 1280 → 2560px (11 độ rộng) | Không tràn |
 | TC-M01, TC-M02, TC-M09 (xem bằng mắt 390px, ~1500px, 2493px) | Đạt |
 | TC-M04 (giao diện công cụ sau khi đổi CSS) | Giao diện hiển thị đúng; chưa thao tác lại với file ghi âm thật |

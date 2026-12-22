@@ -7,7 +7,7 @@
 | REQ-03 | 3, 9, 2.3 | `assets/js/player.js`, `scripts/pages/parts.mjs`, `tools/dong-bo-loi.html` | `tests/unit.mjs`, `tests/validate-data.mjs`, `tests/e2e.html` | TC-M02, TC-M03, TC-M04 | ADR-006 |
 | REQ-04 | 4, 2.5 | `assets/js/pages/dictionary.js`, `scripts/pages/dictionary.mjs`, `data/dictionary.js` | `tests/unit.mjs`, `tests/e2e.html` | — | ADR-003 |
 | REQ-05 | 5, 2.5 | `assets/js/pages/quiz.js`, `scripts/pages/quiz.mjs`, `data/quiz.js` | `tests/unit.mjs`, `tests/e2e.html` | — | — |
-| REQ-06 | 6, 2.5 | `assets/js/pages/map.js`, `scripts/pages/map.mjs`, `data/places.js` | `tests/validate-data.mjs`, `tests/e2e.html` | TC-M05 | ADR-003, ADR-005 |
+| REQ-06 | 6, 2.5 | `assets/js/pages/map.js`, `scripts/pages/map.mjs`, `data/places.js`, `scripts/make-basemap.py` | `tests/validate-data.mjs`, `tests/e2e.html` | TC-M05 | ADR-003, ADR-005 |
 | REQ-07 | 7, 2.5 | `assets/js/assistant.js`, `scripts/pages/faq.mjs`, `data/knowledge.js` | `tests/unit.mjs`, `tests/e2e.html` | — | ADR-002 |
 | REQ-08 | 8, 2.5 | `assets/js/pages/contribute.js`, `scripts/pages/misc.mjs`, `data/config.js` | `tests/unit.mjs`, `tests/e2e.html` | — | — |
 | REQ-09 | 8, 2.5 | `assets/js/pages/resources.js`, `scripts/pages/misc.mjs`, `print.html` | `tests/e2e.html` | TC-M06 | — |
@@ -17,5 +17,5 @@
 | REQ-13 | 0 | `tests/check-docs.mjs`, `CLAUDE.md` | `tests/check-docs.mjs` | — | — |
 | REQ-14 | 2.7 | `scripts/lib/site.mjs`, `scripts/build.mjs` | `tests/check-site.mjs` | TC-M08 | ADR-004 |
 | REQ-15 | 2.1–2.5 | `assets/css/site.css`, `scripts/lib/site.mjs`, `assets/vendor/lucide/` | `tests/check-site.mjs`, `tests/e2e.html` | TC-M09 | ADR-005 |
-| REQ-16 | 2.6 | `data/media.js`, `assets/js/video.js`, `scripts/pages/recordings.mjs` | `tests/validate-data.mjs`, `tests/check-site.mjs` | TC-M10 | ADR-005 |
+| REQ-16 | 2.6 | `data/media.js`, `assets/js/video.js`, `scripts/pages/recordings.mjs`, `media/video/` | `tests/validate-data.mjs`, `tests/check-site.mjs` | TC-M10 | ADR-005, ADR-007 |
 | REQ-17 | 2.4 | `scripts/pages/recordings.mjs`, `scripts/pages/artisans.mjs`, `data/artisans.js` | `tests/validate-data.mjs`, `tests/e2e.html` | — | ADR-005 |

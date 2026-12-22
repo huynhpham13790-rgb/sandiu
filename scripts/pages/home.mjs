@@ -1,6 +1,6 @@
 // REQ-01, REQ-15 — Trang chủ kiểu cổng di sản: ảnh nền toàn chiều rộng, số liệu, thẻ khám phá có ảnh, giới thiệu, học thử, nghệ nhân.
-import { esc, icon, ORNAMENT, photo, credit, sourceLine } from "../lib/site.mjs";
-import { lyricTable, videoCard, pick, ytFacade } from "./parts.mjs";
+import { esc, icon, ORNAMENT, photo, credit, creditText, sourceLine } from "../lib/site.mjs";
+import { lyricTable, videoCard, teamVideoCard, pick, ytFacade } from "./parts.mjs";
 
 export default function home(SD) {
   const R = "";
@@ -8,13 +8,14 @@ export default function home(SD) {
   const P = SD.photos || {};
   const heroKey = pick(SD, ["hero", "tea-hills", "landscape"]);
   const nam = SD.songs.find((s) => s.isNamHoa) || SD.songs[0];
-  const vids = (SD.videos || []).filter((v) => v.featured).slice(0, 3);
-  const realVideos = (SD.videos || []).length;
+  const team = (SD.teamVideos || []).filter((v) => v.featured).slice(0, 3);
+  const vids = team.length ? [] : (SD.videos || []).filter((v) => v.featured).slice(0, 3);
+  const realVideos = (SD.videos || []).length + (SD.teamVideos || []).length;
 
   const cards = [
-    { href: "lan-dieu/", tag: `${SD.songs.length} bài có lời`, title: "Kho làn điệu", desc: "Lời Soọng Cô song song 3 lớp: chữ gốc – phiên âm – dịch nghĩa, chạy theo nhịp hát; học từng câu.", link: "Khám phá kho làn điệu", photo: pick(SD, ["book", "people", "costume"]), lyric: true, ic: "list-music", color: "" },
-    { href: "ghi-am/", tag: realVideos ? `${realVideos} video thật` : "Giọng hát thật", title: "Thư viện ghi âm", desc: "Nghe – xem các nghệ nhân Sán Dìu hát Soọng Cô qua bản ghi công khai của đài, báo, cộng đồng.", link: "Nghe giọng hát thật", photo: pick(SD, ["performance", "people", "festival"]), video: true, ic: "headphones", color: "red" },
-    { href: "ban-do/", tag: `${SD.places.length} địa điểm`, title: "Bản đồ hành trình", desc: "Hành trình Soọng Cô & vùng chè Nam Hòa: điểm sinh hoạt, truyền dạy, nương chè, bảo tàng.", link: "Xem bản đồ số", photo: pick(SD, ["tea-hills", "tea", "landscape"]), ic: "map", color: "" }
+    { href: "lan-dieu/", tag: `${SD.songs.length} bài có lời`, title: "Kho làn điệu", desc: "Lời Soọng Cô song song 3 lớp: chữ gốc – phiên âm – dịch nghĩa, chạy theo nhịp hát; học từng câu.", link: "Khám phá kho làn điệu", photo: pick(SD, ["book", "costume", "people"]), lyric: true, ic: "list-music", color: "" },
+    { href: "ghi-am/", tag: realVideos ? `${realVideos} video thật` : "Giọng hát thật", title: "Thư viện video", desc: "Video nhóm dự án quay cùng nghệ nhân, và các bản ghi Soọng Cô của đài, báo, cộng đồng.", link: "Xem video", photo: pick(SD, ["performance", "people", "festival"]), video: true, ic: "video", color: "red" },
+    { href: "ban-do/", tag: `${SD.places.length} địa điểm`, title: "Bản đồ hành trình", desc: "Hành trình Soọng Cô & vùng chè Nam Hòa: điểm sinh hoạt, truyền dạy, nương chè, bảo tàng.", link: "Xem bản đồ số", photo: pick(SD, ["tea", "landscape"]), ic: "map", color: "" }
   ];
   const small = [
     ["hoc-doi-dap/", "gamepad-2", "Học hát đối đáp", "Đoán nghĩa, nối câu xướng – đáp, thi đấu theo đội trong tiết học."],
@@ -26,7 +27,7 @@ export default function home(SD) {
   /* Hình cho thẻ: ảnh được phép → ảnh; thẻ kho làn điệu → trích câu hát thật; thẻ ghi âm → ảnh xem trước của video nổi bật */
   const fv = (SD.videos || []).find((v) => v.featured);
   const cardMedia = (c) => {
-    if (c.photo) return photo(SD, c.photo, { rel: R, sizes: "(max-width: 640px) 100vw, 33vw" });
+    if (c.photo) return photo(SD, c.photo, { rel: R, sizes: "(max-width: 640px) 100vw, 33vw" }) + (c.video ? `<span class="vplay">${icon("play")}</span>` : "");
     if (c.lyric) { const l = SD.util.songLines(nam)[0]; return `<div class="art lyric-art"><span class="q">${icon("quote")}</span><b>${esc(l.pa)}</b><i>${esc(l.vn)}</i><small>${esc(nam.title)} · ${esc(nam.region)}</small></div>`; }
     if (c.video && fv) return `<img src="https://i.ytimg.com/vi/${esc(fv.id)}/hqdefault.jpg" alt="Ảnh xem trước video: ${esc(fv.title)}" width="480" height="360" loading="lazy"><span class="credit">Video: ${esc(fv.channel)}</span><span class="vplay">${icon("play")}</span>`;
     return `<div class="art">${icon(c.ic)}</div>`;
@@ -45,7 +46,7 @@ export default function home(SD) {
   <div class="wrap"><div class="hero-inner">
     <span class="eyebrow">Di sản văn hóa phi vật thể quốc gia</span>
     <div class="divider" aria-hidden="true"></div>
-    <h1>Hát Soọng Cô <span>người Sán Dìu Nam&nbsp;Hòa</span></h1>
+    <h1>Văn hóa hát Soọng&nbsp;Cô <span>người Sán Dìu Nam&nbsp;Hòa</span></h1>
     <p class="lead">Lưu giữ và học hát làn điệu dân ca đối đáp của đồng bào Sán Dìu ở xã Nam Hòa, tỉnh Thái Nguyên — lời ba lớp, giọng hát thật, bản đồ và trò chơi cho tiết Giáo dục địa phương.</p>
     <div class="hero-cta"><a class="btn btn-red" href="lan-dieu/">${icon("play")} Nghe làn điệu</a><a class="btn btn-ghost-light" href="hoc-doi-dap/">Học hát đối đáp ${icon("arrow-right")}</a></div>
   </div></div>
@@ -55,7 +56,7 @@ export default function home(SD) {
 <div class="wrap"><div class="stats" role="list" aria-label="Số liệu nhanh">
   <div class="stat" role="listitem"><b>2015</b><span>Di sản quốc gia (QĐ 3465)</span></div>
   <div class="stat" role="listitem"><b>${SD.songs.length}</b><span>bài hát có lời 3 lớp</span></div>
-  <div class="stat" role="listitem"><b>${realVideos || SD.dictionary.length}</b><span>${realVideos ? "video Soọng Cô (YouTube)" : "mục từ điển"}</span></div>
+  <div class="stat" role="listitem"><b>${realVideos || SD.dictionary.length}</b><span>${realVideos ? "video về Soọng Cô" : "mục từ điển"}</span></div>
   <div class="stat" role="listitem"><b>5.000+</b><span>bài cổ nghệ nhân Trịnh Ngọc Thông sưu tầm</span></div>
 </div></div>
 
@@ -64,7 +65,7 @@ export default function home(SD) {
     <div class="sec-head"><span class="eyebrow">Khám phá hệ thống di sản</span><h2>${ORNAMENT}<span>Nội dung &amp; hoạt động tiêu biểu</span>${ORNAMENT}</h2></div>
     <div class="grid g3">
       ${cards.map((c) => `<a class="pcard" href="${c.href}">
-        <div class="media">${cardMedia(c)}<span class="tag">${esc(c.tag)}</span>${c.photo ? `<span class="credit">${esc(P[c.photo].author)} · ${esc(P[c.photo].license)}</span>` : ""}</div>
+        <div class="media">${cardMedia(c)}<span class="tag">${esc(c.tag)}</span>${c.photo ? `<span class="credit">${esc(creditText(P[c.photo]))}</span>` : ""}</div>
         <div class="body"><h3>${esc(c.title)}</h3><p>${esc(c.desc)}</p><span class="link-arrow${c.color ? " red" : ""}">${esc(c.link)} ${icon("arrow-right")}</span></div></a>`).join("")}
     </div>
     <div class="grid g4" style="margin-top:24px">
@@ -101,10 +102,16 @@ export default function home(SD) {
   </div>
 </section>
 
+${team.length ? `<section class="band cream"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Hình ảnh &amp; giọng hát thật</span><h2>${ORNAMENT}<span>Trên nương chè cùng nghệ nhân</span>${ORNAMENT}</h2><p>Video nhóm dự án quay cùng các ông, các bà người Sán Dìu — bấm để xem ngay.</p></div>
+  <div class="grid g3">${team.map((v) => teamVideoCard(v, R)).join("")}</div>
+  <p style="text-align:center;margin-top:26px"><a class="btn btn-navy" href="ghi-am/">${icon("video")} Vào thư viện video</a></p>
+</div></section>` : ""}
+
 ${vids.length ? `<section class="band cream"><div class="wrap">
   <div class="sec-head"><span class="eyebrow">Giọng hát thật</span><h2>${ORNAMENT}<span>Nghe nghệ nhân hát Soọng Cô</span>${ORNAMENT}</h2><p>Bản ghi công khai của đài, báo và cộng đồng — nhúng trực tiếp, chỉ tải khi bạn bấm xem.</p></div>
   <div class="grid g3">${vids.map((v) => videoCard(SD, v, R)).join("")}</div>
-  <p style="text-align:center;margin-top:26px"><a class="btn btn-navy" href="ghi-am/">${icon("headphones")} Vào thư viện ghi âm</a></p>
+  <p style="text-align:center;margin-top:26px"><a class="btn btn-navy" href="ghi-am/">${icon("video")} Vào thư viện video</a></p>
 </div></section>` : ""}
 
 <section class="band navy">
@@ -131,18 +138,18 @@ ${vids.length ? `<section class="band cream"><div class="wrap">
     <div><span class="eyebrow">Cộng đồng cùng làm</span><h2>Nhà bạn có người biết hát Soọng Cô?</h2>
       <p>Hãy ghi âm ông bà hát vài câu và gửi cho dự án, góp ý lời – phiên âm – dịch nghĩa, hoặc chỉ cho chúng tôi vị trí điểm sinh hoạt văn hóa của xóm.</p>
       <div class="hero-cta"><a class="btn btn-red" href="dong-gop/">${icon("hand-heart")} Gửi đóng góp</a><a class="btn btn-line" href="hoc-lieu/">${icon("qr-code")} Mã QR &amp; học liệu in</a></div></div>
-    <div class="notice info">${icon("info")}<div><p><b>Trung thực nội dung:</b> mọi lời hát, từ ngữ, ảnh và vị trí đều ghi nguồn và nhãn kiểm định. Trang không dùng ảnh hay lời hát do AI tạo ra.</p><p><a href="nguon/">Xem nguồn &amp; tình trạng kiểm định →</a></p></div></div>
+    <div class="notice info">${icon("info")}<div><p><b>Trung thực nội dung:</b> mọi lời hát, từ ngữ, ảnh và vị trí đều ghi nguồn và nhãn kiểm định. Trang không dùng ảnh hay lời hát do AI tạo ra; chữ Hán phục dựng có gắn nhãn riêng.</p><p><a href="nguon/">Xem nguồn &amp; tình trạng kiểm định →</a></p></div></div>
   </div>
 </section>`;
 
   return [{
-    path: "", title: "Kho làn điệu & học hát dân ca Sán Dìu",
+    path: "", title: "Dân ca Sán Dìu Nam Hòa, Thái Nguyên",
     description: "Hát Soọng Cô (Sọng cô) của người Sán Dìu ở xã Nam Hòa, Thái Nguyên — di sản văn hóa phi vật thể quốc gia. Lời hát 3 lớp, giọng hát thật, từ điển Sán Dìu – Việt, bản đồ và trò chơi học tập.",
     body, bodyClass: "home", priority: "1.0",
     ogImage: heroKey ? P[heroKey].src : null,
     preload: heroKey ? `<link rel="preload" as="image" href="${P[heroKey].src}">` : "",
     jsonld: [{
-      "@context": "https://schema.org", "@type": "WebSite", name: cfg.siteName, url: cfg.siteUrl, inLanguage: "vi",
+      "@context": "https://schema.org", "@type": "WebSite", name: cfg.siteName, alternateName: [cfg.brandName, "Soọng Cô Nam Hòa"], url: cfg.siteUrl, inLanguage: "vi",
       description: cfg.tagline,
       potentialAction: { "@type": "SearchAction", target: cfg.siteUrl + "tim-kiem/?q={q}", "query-input": "required name=q" }
     }, {

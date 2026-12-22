@@ -1,4 +1,4 @@
-# Yêu cầu sản phẩm — Website "Soọng Cô Nam Hòa"
+# Yêu cầu sản phẩm — Website "Văn hóa hát Soọng Cô" (trước 22/12/2026: "Soọng Cô Nam Hòa")
 
 > Nguồn yêu cầu gốc: `note sản phẩm.docx` (thư mục gốc dự án). Mỗi yêu cầu có mã `REQ-xx`;
 > mã này được ghi trong code, test và `docs/rtm.md` để truy vết. Chạy `npm run check` để kiểm tra
@@ -53,7 +53,7 @@
 | REQ-14 | **Chuẩn SEO** | Mỗi trang có URL thật (không dùng `#`), nội dung dựng sẵn trong HTML; `<title>`/mô tả/canonical/Open Graph riêng; dữ liệu có cấu trúc JSON-LD (WebSite, BreadcrumbList, bài hát, FAQ, nghệ nhân, video); `sitemap.xml`, `robots.txt`, trang 404; ảnh có `alt`, kích thước, nạp lười |
 | REQ-15 | **Giao diện & nhận diện ngang trang mẫu** | Bố cục toàn chiều rộng trên màn hình lớn (không bỏ trống hai bên), ảnh nền đầu trang, họa tiết thổ cẩm cách điệu, chữ tiêu đề có chân; **bộ icon SVG nét đồng nhất (không dùng emoji)**; thanh bên chủ đề + thanh phát nhạc cố định ở trang bài hát; tốt trên điện thoại 360px và màn hình 2560px |
 | REQ-16 | **Hình ảnh, giọng hát, vị trí thật** | Ảnh thật có giấy phép tự do (ghi tác giả + giấy phép); giọng hát thật bằng **nhúng video công khai** (không tải lại, không lưu trữ lại); tọa độ bản đồ có nguồn kiểm chứng; **không dùng ảnh AI làm ảnh thật** |
-| REQ-17 | **Thư viện ghi âm & Kho nghệ nhân** (theo trang mẫu) | Trang liệt kê bản ghi thật theo vùng; trang nghệ nhân có tiểu sử từ nguồn công bố |
+| REQ-17 | **Thư viện video & Kho nghệ nhân** (theo trang mẫu) | Video của nhóm dự án ở trên cùng, rồi bản ghi thật theo vùng; trang nghệ nhân có tiểu sử từ nguồn công bố |
 
 ## 4. Ngoài phạm vi (hiện tại)
 - Đăng nhập, quản trị nội dung trực tuyến (nội dung sửa trong `data/*.js`, xem `docs/content-guide.md`).

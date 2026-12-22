@@ -128,7 +128,7 @@ SD.knowledge = [
   { id: "ve-trang-web",
     q: ["Trang web này có những gì?", "Hướng dẫn sử dụng trang web"],
     kw: ["trang web", "website", "hướng dẫn", "sử dụng", "có gì", "chức năng", "dùng thế nào", "giúp"],
-    a: "Trang web gồm: Kho làn điệu (học từng câu với lời 3 lớp: chữ gốc, phiên âm, dịch nghĩa), Thư viện ghi âm (giọng hát thật), Kho nghệ nhân, Từ điển mini Sán Dìu – Việt, Học đối đáp & trò chơi (có chế độ thi đấu theo đội), Bản đồ hành trình, Hỏi đáp, Góc đóng góp, và Học liệu in kèm mã QR. Mọi nội dung đều ghi nguồn.",
+    a: "Trang web gồm: Kho làn điệu (học từng câu với lời 3 lớp: chữ gốc, phiên âm, dịch nghĩa), Thư viện video (hình ảnh, giọng hát thật), Kho nghệ nhân, Từ điển mini Sán Dìu – Việt, Học đối đáp & trò chơi (có chế độ thi đấu theo đội), Bản đồ hành trình, Hỏi đáp, Góc đóng góp, và Học liệu in kèm mã QR. Mọi nội dung đều ghi nguồn.",
     src: [], link: "" }
 ];
 

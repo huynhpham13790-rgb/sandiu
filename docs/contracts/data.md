@@ -42,6 +42,7 @@ Quy tắc: `pa`, `vn` bắt buộc; `t` có cho **tất cả** câu hoặc khôn
 ## `SD.placeTypes`, `SD.mapCenter`, `SD.places`, `SD.journey`, `SD.placeGaps`
 `places`: `{ id, name, type, lat, lng, status, source, desc, songs: [id bài], photo?: "<khóa SD.photos>" }` — tọa độ trong vùng Thái Nguyên.
 Chỉ ghim cấp xóm/địa điểm công cộng (không ghim nhà riêng). `status: "minh-hoa"` = vị trí ước lượng (ghim nét đứt).
+`basemap`: `{ src, bounds: [[nam, tây], [bắc, đông]] }` — nền dự phòng, phải phủ mọi điểm (chạy `scripts/make-basemap.py` nếu đổi vùng).
 `placeGaps`: `{ type, text, source? }` — lời mời đóng góp cho loại điểm chưa có tọa độ.
 
 ## `SD.knowledge`, `SD.smallTalk`
@@ -52,11 +53,14 @@ Chỉ ghim cấp xóm/địa điểm công cộng (không ghim nhà riêng). `st
 `{ id, name, born?, place, role, facts: [chuỗi], quote?, songs: [id bài], source: [mã nguồn], status }`
 Chỉ đưa thông tin nghệ nhân **đã được báo chí / cổng thông tin công bố**. Ảnh chân dung chỉ dùng khi có sự đồng ý.
 
-## `SD.photos`, `SD.videos` (`data/media.js`, từ v2.0 — REQ-16, ADR-005)
+## `SD.photos`, `SD.teamVideos`, `SD.videos` (`data/media.js`, từ v2.0 — REQ-16, ADR-005)
 `photos`: `{ "<khóa>": { src, srcSmall?, w, h, alt, caption?, author, license, licenseUrl, page } }`
 — file WebP trong `assets/img/photos/`; `license` ∈ CC0, Public domain, CC BY x.x, CC BY-SA x.x, Unsplash/Pexels License.
-Khóa trang web đang dùng: `hero`, `tea`, `tea-2`, `landscape`, `museum`, `culture`, `artifact`; khi có ảnh được phép có thể thêm
+Khóa ảnh giấy phép tự do đang dùng: `landscape`, `museum`, `culture`, `artifact`; khi có ảnh được phép có thể thêm
 `people`, `costume`, `performance`, `festival` (trang tự ưu tiên các khóa này).
+Ảnh của nhóm (ADR-007): `{ src, srcSmall?, w, h, alt, caption, author, own: true, focus? }` — không có `license`; `focus` = % chiều cao giữ lại khi cắt ngang;
+`src` có thể là ảnh bìa trong `media/video/`. Khóa của nhóm: `hero`, `costume`, `people`, `dinh`, `performance`, `lyrics`, `tea`, `students`, `dinh-wide`.
+`teamVideos`: `{ id, title, src: "media/video/<id>.mp4", poster, w, h, seconds, content, author, date: "YYYY-MM-DD", place?, featured? }` — phát thẳng, < 25 MB/tệp.
 `videos`: `{ id: "<ID YouTube 11 ký tự>", title, channel, published: "YYYY-MM-DD", duration?, region, performers?, content?,
 start: giây, end?: giây, verified: bool, featured?: bool, song?: "<id bài>" }` — chỉ **nhúng**, không tải về.
 `region` chứa "Nam Hòa"/"Đồng Hỷ"/"Thái Nguyên" quyết định nhóm hiển thị ở `ghi-am/`.

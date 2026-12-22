@@ -6,7 +6,7 @@ import { initials } from "./home.mjs";
 export default function artisans(SD) {
   const R = "../";
   const crumbs = [{ label: "Trang chủ", path: "" }, { label: "Nghệ nhân", path: "nghe-nhan/" }];
-  const bg = pick(SD, ["costume", "people", "tea-2", "landscape"]);
+  const bg = pick(SD, ["costume", "people", "landscape"]);
   const list = SD.artisans || [];
   const body = `
 <section class="page-hero${bg ? " has-img" : ""}">${bg ? `<div class="bg">${photo(SD, bg, { rel: R })}</div>` : ""}

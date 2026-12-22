@@ -51,6 +51,22 @@ export function videoCard(SD, v, R = "") {
       <a class="badge" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener" style="background:var(--paper);color:var(--navy)">${icon("external-link")} YouTube</a></div>
     </div></article>`;
 }
+/* Video do nhóm dự án quay — phát thẳng từ media/video/, chỉ tải khi bấm (preload="none"), ADR-007 */
+export const mmss = (s) => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+export function teamVideoCard(v, R = "") {
+  return `<article class="vcard tvcard" id="v-${esc(v.id)}">
+    <video class="tv" controls playsinline preload="none" width="${v.w}" height="${v.h}" poster="${R}${esc(v.poster)}" src="${R}${esc(v.src)}" aria-label="${esc(v.title)}"></video>
+    <div class="body"><h3>${esc(v.title)}</h3>
+      ${v.place ? `<p class="meta">${icon("map-pin")} ${esc(v.place)}</p>` : ""}
+      <p class="small muted" style="margin:0">${esc(v.content)}</p>
+      <div class="row"><span class="badge red">${icon("video")} Nhóm dự án quay</span><span class="badge info">${icon("clock")} ${mmss(v.seconds)}</span></div>
+    </div></article>`;
+}
+export function teamVideoLd(SD, v) {
+  const u = SD.config.siteUrl;
+  return { "@context": "https://schema.org", "@type": "VideoObject", name: v.title, description: v.content, thumbnailUrl: u + v.poster,
+    uploadDate: v.date, duration: `PT${v.seconds}S`, contentUrl: u + v.src, publisher: { "@type": "Organization", name: v.author } };
+}
 export function videoLd(v) {
   return {
     "@context": "https://schema.org", "@type": "VideoObject", name: v.title,
@@ -75,7 +91,7 @@ export function songSidebar(SD, R, current) {
     <hr><h2>Tư liệu &amp; học tập</h2>
     <a href="${R}hoc-doi-dap/">${icon("gamepad-2")}<span>Học hát đối đáp</span></a>
     <a href="${R}nghe-nhan/">${icon("users")}<span>Kho nghệ nhân</span></a>
-    <a href="${R}ghi-am/">${icon("headphones")}<span>Thư viện ghi âm</span></a>
+    <a href="${R}ghi-am/">${icon("video")}<span>Thư viện video</span></a>
     <a href="${R}tu-dien/">${icon("book-a")}<span>Từ điển Sán Dìu – Việt</span></a>
     <a href="${R}hoc-lieu/">${icon("printer")}<span>Học liệu in</span></a>
   </div></aside>`;

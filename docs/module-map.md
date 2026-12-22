@@ -12,7 +12,7 @@ GitHub Actions dựng và đăng). JavaScript phía trình duyệt chỉ **gắn
 | Phần dùng chung | `scripts/pages/parts.mjs` | REQ-02, REQ-03, REQ-16 | `lyricTable()`, `ytFacade()`, `videoCard()`, `songSidebar()`, `songCard()`, `REGIONS` |
 | Trang chủ | `scripts/pages/home.mjs` | REQ-01, REQ-15 | Ảnh lớn đầu trang, số liệu, thẻ chức năng, học thử, video nổi bật, nghệ nhân |
 | Kho làn điệu + trang bài | `scripts/pages/library.mjs` | REQ-02, REQ-03 | URL lan-dieu/, URL lan-dieu/<chủ đề hoặc vùng>/, URL bai-hat/<id>/ (thanh bên, tab, bảng 3 cột, thanh phát) |
-| Thư viện ghi âm | `scripts/pages/recordings.mjs` | REQ-16, REQ-17 | URL ghi-am/ — video YouTube nhúng theo vùng |
+| Thư viện video | `scripts/pages/recordings.mjs` | REQ-16, REQ-17 | URL ghi-am/ — video của nhóm (`SD.teamVideos`) trên cùng, rồi YouTube nhúng theo vùng |
 | Nghệ nhân | `scripts/pages/artisans.mjs` | REQ-17 | URL nghe-nhan/ |
 | Từ điển | `scripts/pages/dictionary.mjs` | REQ-04 | URL tu-dien/ — mọi mục từ dựng sẵn (có `id` để liên kết) |
 | Học đối đáp | `scripts/pages/quiz.mjs` | REQ-05 | URL hoc-doi-dap/ |
@@ -48,4 +48,6 @@ GitHub Actions dựng và đăng). JavaScript phía trình duyệt chỉ **gắn
 | Ảnh thật | `assets/img/photos/` | REQ-16 | WebP, ghi công trong `data/media.js` (ADR-005) |
 | Thư viện | `assets/vendor/leaflet/`, `assets/vendor/qrcode/`, `assets/vendor/lucide/` | REQ-06, REQ-09, REQ-15 | Leaflet 1.9.4 (BSD-2), qrcode-generator 2.0.4 (MIT), Lucide (ISC) |
 | Kiểm thử | `tests/validate-data.mjs`, `tests/unit.mjs`, `tests/check-site.mjs`, `tests/check-docs.mjs`, `tests/e2e.html` | REQ-13, REQ-14 | Xem `docs/testing.md` |
+| Nền bản đồ dự phòng | `scripts/make-basemap.py`, `assets/img/map/` | REQ-06 | Ảnh vẽ từ dữ liệu OSM, nằm dưới nền trực tuyến |
+| Video của nhóm | `media/video/` | REQ-16 | ADR-007: mp4 720p + ảnh bìa webp |
 | Media tự ghi | `media/` | REQ-02 | Đặt file ghi âm/video có phép của nghệ nhân ở đây |
