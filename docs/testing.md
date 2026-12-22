@@ -49,7 +49,8 @@ nên không còn chèn được file thử. Logic thời gian vẫn được ki�
 |---|---|
 | `npm test` | dựng 32 trang; 20 + 51 + 10 + 23 ca — đạt hết |
 | Chặn máy chủ nền bản đồ (OSM, CARTO) | 0 ô nền tải được, bản đồ vẫn hiện nhờ nền dự phòng |
-| `tests/e2e.html` tại máy | 43/43 đạt (bản nối bộ giả lập Firebase); địa chỉ mới bản 2.4.0: 40/40 |
+| `tests/e2e.html` tại máy | 43/43 đạt (bản nối bộ giả lập Firebase); bản đăng thật v2.5.0: 43/43 |
+| Đăng bài thật có ảnh + video, xem như khách, xóa (Firebase thật) | Đạt; bài và ảnh đều mất sau khi xóa |
 | Đo tràn ngang trang chủ ở 1280 → 2560px (11 độ rộng) | Không tràn |
 | TC-M01, TC-M02, TC-M09 (xem bằng mắt 390px, ~1500px, 2493px) | Đạt |
 | TC-M04 (giao diện công cụ sau khi đổi CSS) | Giao diện hiển thị đúng; chưa thao tác lại với file ghi âm thật |
