@@ -2,7 +2,7 @@
 
 Web tĩnh **nhiều trang, dựng sẵn HTML** (ADR-004), viết bằng HTML/CSS/JS thuần, không thư viện build (ADR-001).
 Một script Node (`scripts/build.mjs`) đọc dữ liệu `data/*.js` và sinh ra thư mục `_site/`; GitHub Actions
-(`.github/workflows/pages.yml`) chạy kiểm thử, dựng và đăng `_site/` lên GitHub Pages dưới đường dẫn con `/sandiu/`
+(`.github/workflows/pages.yml`) chạy kiểm thử, dựng và đăng `_site/` lên GitHub Pages ở gốc `vanhoasoongco.github.io` (ADR-008; repo cũ `sandiu` chỉ chuyển hướng)
 → mọi đường dẫn đều **tương đối** (mỗi trang có `<body data-root="../">` để JS biết gốc).
 
 ```
@@ -47,8 +47,7 @@ _site/<trang>/index.html ──nạp──▶ assets/css/site.css
 Mỗi trang: `<title>` riêng (≤ 70 ký tự), mô tả ≤ 160 ký tự, `canonical` tuyệt đối, Open Graph/Twitter (ảnh `assets/img/og.jpg`
 1200×630), JSON-LD phù hợp (WebSite, MusicComposition, VideoObject, Person, DefinedTermSet, FAQPage, BreadcrumbList), đúng một `<h1>`.
 `sitemap.xml` + `robots.txt` sinh tự động; `tim-kiem/`, `404.html`, `tests/`, `tools/` để `noindex`.
-Lưu ý: `robots.txt` đặt dưới `/sandiu/` **không** được máy tìm kiếm đọc (chỉ đọc ở gốc tên miền) — cần khai báo
-`sitemap.xml` trong Google Search Console.
+`robots.txt` nằm ở gốc tên miền nên máy tìm kiếm đọc được; nên khai báo thêm `sitemap.xml` trong Google Search Console.
 
 ## Lưu trữ phía trình duyệt
 `localStorage` khóa `sd:*`: `layers` (cột lời đang bật), `best` (kỷ lục quiz), `teams` (tên đội). Không thu thập dữ liệu cá nhân.

@@ -82,4 +82,4 @@ Chỉ dùng ảnh **tự chụp (được người trong ảnh đồng ý)** ho�
 Ảnh bìa trang Kho làn điệu (khóa `lyrics`) hiện rất rộng: cần ảnh rộng ≥ 2400px, không dùng khung hình video (sẽ mờ).
 
 ## 10. Xem thử trên máy trước khi đẩy lên
-Cần Node.js ≥ 20: `npm start` (dựng + chạy) → mở `http://localhost:8080/sandiu/`. `npm test` để kiểm tra toàn bộ.
+Cần Node.js ≥ 20: `npm start` (dựng + chạy) → mở `http://localhost:8080/`. `npm test` để kiểm tra toàn bộ.

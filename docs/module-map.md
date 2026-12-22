@@ -19,7 +19,8 @@ GitHub Actions dựng và đăng). JavaScript phía trình duyệt chỉ **gắn
 | Bản đồ | `scripts/pages/map.mjs` | REQ-06 | URL ban-do/ |
 | Hỏi đáp | `scripts/pages/faq.mjs` | REQ-07, REQ-14 | URL hoi-dap/ — FAQPage cho máy tìm kiếm |
 | Trang khác | `scripts/pages/misc.mjs` | REQ-08, REQ-09, REQ-11 | URL dong-gop/, URL hoc-lieu/, URL nguon/, URL tim-kiem/, URL 404.html |
-| Máy chủ thử | `scripts/serve.mjs` | REQ-12 | Phục vụ `_site/` dưới `/sandiu/` giống GitHub Pages |
+| Máy chủ thử | `scripts/serve.mjs` | REQ-12 | Phục vụ `_site/` theo đường dẫn của `siteUrl` |
+| Chuyển hướng địa chỉ cũ | `scripts/redirects.mjs` | REQ-12 | Chỉ chạy ở repo cũ `sandiu` (ADR-008) |
 | Đăng web | `.github/workflows/pages.yml` | REQ-12 | Kiểm thử → dựng → đăng GitHub Pages |
 
 ## Phía trình duyệt

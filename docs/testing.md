@@ -10,7 +10,7 @@
 | `node tests/check-docs.mjs` | Tài liệu khớp code: mỗi REQ có code + test + dòng RTM; đường dẫn trong module-map/RTM tồn tại |
 | Mở `<web>/tests/e2e.html` | **Đầu-cuối trên trình duyệt**: mở lần lượt từng trang trong khung 390px rồi 1440px, 2560px — 40 ca; kết quả ở `window.E2E_RESULT` |
 
-Chạy e2e tại máy: `npm start` rồi mở `http://localhost:8080/sandiu/tests/e2e.html`.
+Chạy e2e tại máy: `npm start` rồi mở `http://localhost:8080/tests/e2e.html`.
 
 ## Ca kiểm thử đầu-cuối (`tests/e2e.html`)
 REQ-01 trang chủ (1 H1, ảnh, số liệu, thẻ chức năng) · REQ-10 không tràn ngang ở 390px, thanh dưới, menu kéo, tìm nhanh không dấu ·

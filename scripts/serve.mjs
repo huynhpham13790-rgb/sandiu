@@ -1,12 +1,13 @@
-// REQ-12, REQ-13: máy chủ thử tại máy — phục vụ _site/ dưới /sandiu/ (giống GitHub Pages), không cache.
-// Chạy: npm run build && npm run serve  →  http://localhost:8080/sandiu/
+// REQ-12, REQ-13: máy chủ thử tại máy — phục vụ _site/ dưới đúng đường dẫn của siteUrl (giống GitHub Pages), không cache.
+// Chạy: npm run build && npm run serve  →  http://localhost:8080/
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { loadSD } from "./lib/site.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "_site");
 const PORT = Number(process.env.PORT || 8080);
-const BASE = "/sandiu/";
+const BASE = new URL(loadSD().config.siteUrl).pathname;
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8",
   ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".json": "application/json",
   ".xml": "application/xml", ".txt": "text/plain; charset=utf-8", ".mp3": "audio/mpeg", ".m4a": "audio/mp4", ".wav": "audio/wav", ".mp4": "video/mp4", ".webm": "video/webm" };

@@ -1,5 +1,10 @@
 # Nhật ký thay đổi
 
+## [2.4.0] — 2026-12-22
+### Thay đổi
+- Địa chỉ web mới: **https://vanhoasoongco.github.io/** (ADR-008). Mã QR, sitemap, liên kết chia sẻ dùng địa chỉ mới.
+- Địa chỉ cũ `…/sandiu/…` tự chuyển sang trang tương ứng.
+
 ## [2.3.1] — 2026-12-22
 ### Sửa
 - Ảnh bìa Kho làn điệu bị mờ (khung hình video 1280px phóng lên hơn 2000px) → thay bằng ảnh chụp gốc 2560px.

@@ -25,6 +25,9 @@ jobs:
           node-version: 22
       - name: Kiểm thử + dựng trang (npm test chạy scripts/build.mjs trước)
         run: npm test
+      - name: Repo cũ "sandiu" chỉ đăng trang chuyển hướng (ADR-008)
+        if: github.event.repository.name == 'sandiu'
+        run: node scripts/redirects.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

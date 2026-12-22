@@ -3,7 +3,7 @@
 Website số hóa và bảo tồn hát Soọng Cô (Sọng cô) — di sản văn hóa phi vật thể quốc gia (QĐ 3465/QĐ-BVHTTDL, 2015)
 của người Sán Dìu ở xã Nam Hòa, tỉnh Thái Nguyên. Tối ưu cho điện thoại.
 
-**Xem trực tuyến:** https://huynhpham13790-rgb.github.io/sandiu/
+**Xem trực tuyến:** https://vanhoasoongco.github.io/
 
 | Chức năng | |
 |---|---|
@@ -19,10 +19,10 @@ của người Sán Dìu ở xã Nam Hòa, tỉnh Thái Nguyên. Tối ưu cho �
 ## Chạy tại máy
 Cần Node.js ≥ 20 (không cần cài gói). Trang được **dựng sẵn** từ `data/` thành thư mục `_site/` (ADR-004):
 ```
-npm start         # dựng _site/ rồi chạy http://localhost:8080/sandiu/
+npm start         # dựng _site/ rồi chạy http://localhost:8080/
 npm test          # dựng + kiểm tra dữ liệu, hàm, SEO/liên kết, tài liệu
 ```
-Kiểm thử đầu-cuối: mở `http://localhost:8080/sandiu/tests/e2e.html`.
+Kiểm thử đầu-cuối: mở `http://localhost:8080/tests/e2e.html`.
 Mỗi lần đẩy lên nhánh `main`, GitHub Actions (`.github/workflows/pages.yml`) tự kiểm thử, dựng và đăng lên GitHub Pages.
 
 ## Cập nhật nội dung

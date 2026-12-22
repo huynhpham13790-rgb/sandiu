@@ -9,5 +9,5 @@ Bản đồ tài liệu: `docs/requirements.md` (REQ) → `docs/module-map.md` (
 3. **Không tự sáng tác lời/từ tiếng Sán Dìu** (ADR-003). Dữ liệu mới phải có `source` và `status`.
    Ngoại lệ duy nhất: chữ Hán ở cột chữ gốc được phục dựng **có gắn nhãn** `sdStatus: "suy-luan"` theo quy trình ADR-006.
 4. Không đưa khóa API / thông tin cá nhân vào repo (repo công khai).
-5. Chỉ dùng đường dẫn tương đối (site chạy dưới `/sandiu/`).
+5. Chỉ dùng đường dẫn tương đối (site chạy ở gốc `vanhoasoongco.github.io`; địa chỉ cũ `/sandiu/` chuyển hướng, ADR-008).
 6. Thay đổi cấu trúc dữ liệu (`docs/contracts/data.md`) là thay đổi rủi ro cao: cập nhật validator + tài liệu + ADR.

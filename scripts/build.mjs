@@ -16,7 +16,7 @@ import misc from "./pages/misc.mjs";
 const OUT = path.join(ROOT, "_site");
 const SD = loadSD();
 const cfg = SD.config;
-const BASE = new URL(cfg.siteUrl).pathname; // "/sandiu/"
+const BASE = new URL(cfg.siteUrl).pathname; // "/" (trước ADR-008: "/sandiu/")
 
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
