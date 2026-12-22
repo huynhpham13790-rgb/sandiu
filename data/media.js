@@ -65,14 +65,15 @@ SD.photos = {
     "focus": 45
   },
   "lyrics": {
-    "src": "media/video/dich-lan-dieu-ca-ngoi-dang.webp",
-    "w": 1280,
-    "h": 720,
-    "alt": "Các bà mặc trang phục Sán Dìu trò chuyện với học sinh trên nương chè",
-    "caption": "Các bà dịch lời hát cho học sinh",
+    "src": "assets/img/photos/bia-kho-lan-dieu.webp",
+    "srcSmall": "assets/img/photos/bia-kho-lan-dieu-800.webp",
+    "w": 2560,
+    "h": 920,
+    "alt": "Nghệ nhân và học sinh trong trang phục Sán Dìu giơ tay chào giữa nương chè",
+    "caption": "Nghệ nhân và học sinh trên nương chè",
     "author": "Nhóm dự án Soọng Cô Nam Hòa",
     "own": true,
-    "focus": 32
+    "focus": 31
   },
   "tea": {
     "src": "media/video/hai-che.webp",

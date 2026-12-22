@@ -79,5 +79,7 @@ Chỉ dùng ảnh **tự chụp (được người trong ảnh đồng ý)** ho�
 2. Thêm vào `SD.photos` trong `data/media.js`: `src`, `srcSmall`, `w`, `h`, `alt` (mô tả ảnh), `caption` (nơi chụp), `author`, `license`, `licenseUrl`, `page`.
 3. Đặt khóa `people` / `performance` / `costume` để ảnh tự hiện ở trang chủ, trang Thư viện video, Nghệ nhân.
 
+Ảnh bìa trang Kho làn điệu (khóa `lyrics`) hiện rất rộng: cần ảnh rộng ≥ 2400px, không dùng khung hình video (sẽ mờ).
+
 ## 10. Xem thử trên máy trước khi đẩy lên
 Cần Node.js ≥ 20: `npm start` (dựng + chạy) → mở `http://localhost:8080/sandiu/`. `npm test` để kiểm tra toàn bộ.

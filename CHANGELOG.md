@@ -1,5 +1,9 @@
 # Nhật ký thay đổi
 
+## [2.3.1] — 2026-12-22
+### Sửa
+- Ảnh bìa Kho làn điệu bị mờ (khung hình video 1280px phóng lên hơn 2000px) → thay bằng ảnh chụp gốc 2560px.
+
 ## [2.3.0] — 2026-12-22
 ### Thay đổi (theo góp ý của thầy)
 - Tên web: **Văn hóa hát Soọng Cô**. Chữ cạnh logo: **Âm vang Soọng Cô** — "Nền tảng số bảo tồn, trao truyền và lan tỏa dân ca Sán Dìu Nam Hòa".
