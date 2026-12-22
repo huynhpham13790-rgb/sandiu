@@ -20,7 +20,7 @@ _site/<trang>/index.html ──nạp──▶ assets/css/site.css
 | `/` | Trang chủ | `pages/home.mjs` | — |
 | `lan-dieu/`, `lan-dieu/<chủ đề>/`, `lan-dieu/<vùng>/` | Kho làn điệu | `pages/library.mjs` | `app.js` (lọc) |
 | `bai-hat/<id>/` | Bài hát: học từng câu, bản ghi, chú giải, nguồn | `pages/library.mjs` | `player.js` |
-| `ghi-am/` | Thư viện video (video của nhóm + YouTube nhúng) | `pages/recordings.mjs` | `video.js` |
+| `ghi-am/` | Thư viện video (video của nhóm + YouTube nhúng) | `pages/recordings.mjs` | `video.js`, `cloud.js`, `pages/library-videos.js` |
 | `nghe-nhan/` | Kho nghệ nhân | `pages/artisans.mjs` | — |
 | `tu-dien/` | Từ điển | `pages/dictionary.mjs` | `pages/dictionary.js` |
 | `hoc-doi-dap/` | Học đối đáp & trò chơi | `pages/quiz.mjs` | `pages/quiz.js` |

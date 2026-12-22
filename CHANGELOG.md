@@ -1,5 +1,9 @@
 # Nhật ký thay đổi
 
+## [2.6.0] — 2026-12-22
+### Thêm
+- Trang quản trị có thêm mục **Thư viện video**: dán link YouTube để đăng, xóa video; hiện ở mục "Video mới đăng" đầu Thư viện video (REQ-18).
+
 ## [2.5.0] — 2026-12-22
 ### Thêm
 - **Bài viết**: trang `bai-viet/`, mục "Bài viết mới" ở trang chủ, và trang quản trị `quan-tri/` để một admin đăng, xóa bài, đổi mật khẩu (REQ-18, ADR-009). Bài lưu ở Firebase gói miễn phí; video dán link YouTube.

@@ -85,10 +85,14 @@ Chỉ dùng ảnh **tự chụp (được người trong ảnh đồng ý)** ho�
 Cần Node.js ≥ 20: `npm start` (dựng + chạy) → mở `http://localhost:8080/`. `npm test` để kiểm tra toàn bộ.
 
 ## 11. Đăng bài và xóa bài — ADR-009
-**Đăng bài:** mở `quan-tri/` (link "Quản trị bài viết" ở chân trang) → đăng nhập → nhập tiêu đề, nội dung → bấm **Đăng bài**.
+**Đăng bài:** mở `quan-tri/` (link "Quản trị nội dung" ở chân trang) → đăng nhập → nhập tiêu đề, nội dung → bấm **Đăng bài**.
 - Video: đăng lên YouTube trước, bấm Chia sẻ, sao chép link rồi dán vào.
 - Ảnh: tối đa 6 ảnh JPG hoặc PNG, web tự thu nhỏ.
 - Chỉ đăng ảnh khi người trong ảnh đồng ý (học sinh: cả phụ huynh).
+
+**Đăng video vào tab Thư viện video:** trong trang quản trị bấm **Thư viện video** → dán link YouTube, nhập tên và mô tả → **Đăng video**.
+Video hiện ở mục "Video mới đăng" đầu trang. Video trên YouTube phải để Công khai hoặc Không công khai (không để Riêng tư) và cho phép nhúng.
+22 video có sẵn từ trước nằm trong `data/media.js`, không xóa được ở trang quản trị. Xóa ở đây chỉ gỡ khỏi web, không xóa trên YouTube.
 
 **Xóa bài:** ở mục "Bài đã đăng", bấm **Xóa** hai lần. Xóa là mất hẳn. Muốn sửa bài thì xóa rồi đăng lại.
 Dùng máy chung thì nhớ bấm **Đăng xuất**.

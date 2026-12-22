@@ -54,6 +54,7 @@
     if (/TOO_MANY_ATTEMPTS/.test(m)) return "Nhập sai quá nhiều lần. Chờ ít phút rồi thử lại.";
     if (/USER_DISABLED/.test(m)) return "Tài khoản này đã bị khóa.";
     if (m === "KHONG_QUYEN") return "Tài khoản này chưa được cấp quyền đăng bài.";
+    if (m === "TRUNG") return "Video này đã có trong mục Video mới đăng.";
     if (m === "HET_PHIEN" || e && e.status === 401 || /TOKEN_EXPIRED|INVALID_REFRESH_TOKEN/.test(m)) return "Phiên đăng nhập đã hết. Hãy đăng nhập lại.";
     if (e && e.status === 403) return "Không có quyền thực hiện, hoặc nội dung không hợp lệ.";
     if (e && e.status === 429) return "Đã hết lượt dùng miễn phí hôm nay. Mai thử lại nhé.";
@@ -61,8 +62,8 @@
   };
 
   /* ---------- Đọc bài (không cần đăng nhập) ---------- */
-  C.list = async function (limit, after) {
-    var q = { from: [{ collectionId: "bai" }], orderBy: [{ field: { fieldPath: "tao" }, direction: "DESCENDING" }], limit: limit };
+  C.list = async function (limit, after, col) { /* col: "bai" (mặc định) hoặc "video" */
+    var q = { from: [{ collectionId: col || "bai" }], orderBy: [{ field: { fieldPath: "tao" }, direction: "DESCENDING" }], limit: limit };
     if (after) q.startAt = { values: [{ timestampValue: after }], before: false };
     var rows = await post(key(base("db") + "/" + root() + ":runQuery"), { structuredQuery: q });
     return rows.filter(function (r) { return r.document; }).map(function (r) { return C.decode(r.document); });
@@ -115,6 +116,15 @@
     await post(key(base("db") + "/" + root() + ":commit"), { writes: w }, await token());
     return id;
   };
+  /* Video của Thư viện: mã tài liệu = mã YouTube nên không đăng trùng được */
+  C.createVideo = async function (v) {
+    var name = root() + "/video/" + v.youtube, had = true;
+    try { await call(key(base("db") + "/" + name)); } catch (e) { if (e.status !== 404) throw e; had = false; }
+    if (had) throw new Error("TRUNG");
+    await post(key(base("db") + "/" + root() + ":commit"), { writes: [{ update: { name: name, fields: C.encode({ tieuDe: v.tieuDe, moTa: v.moTa, youtube: v.youtube }) },
+      updateTransforms: [{ fieldPath: "tao", setToServerValue: "REQUEST_TIME" }], currentDocument: { exists: false } }] }, await token());
+  };
+  C.removeVideo = async function (v) { await post(key(base("db") + "/" + root() + ":commit"), { writes: [{ delete: root() + "/video/" + v.id }] }, await token()); };
   C.remove = async function (p) {
     var w = [{ delete: root() + "/bai/" + p.id }];
     for (var i = 0; i < (p.soAnh || 0); i++) w.push({ delete: root() + "/anh/" + p.id + "-" + i });

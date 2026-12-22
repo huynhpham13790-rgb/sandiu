@@ -70,4 +70,5 @@ start: giây, end?: giây, verified: bool, featured?: bool, song?: "<id bài>" }
 Luật kiểm tra nằm ở `firebase/firestore.rules`; đổi trường nào phải sửa luật và `assets/js/cloud.js` cùng lúc.
 - `bai/{id}`: `tieuDe` (≤150), `noiDung` (≤20000, chữ thuần), `tacGia` (≤80), `youtube` (mã 11 ký tự hoặc `""`), `thumb` (ảnh bìa data URL), `soAnh` (0–6), `tao` (giờ máy chủ).
 - `anh/{id}-{0..5}`: `du` (ảnh data URL, ≤900000 ký tự).
+- `video/{mã YouTube}`: `tieuDe` (≤150), `moTa` (≤500), `youtube` (trùng mã tài liệu), `tao`.
 - `quan_tri/{uid}`: tài liệu rỗng; có mặt = được đăng, xóa bài. Chỉ sửa trong Firebase Console.

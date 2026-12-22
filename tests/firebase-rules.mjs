@@ -34,6 +34,14 @@ T("không liệt kê được danh sách admin",(await J(`${F}/${ROOT}/quan_tri`
 T("không sửa đè bài cũ",await J(`${F}/${ROOT}/bai/${id}`,"PATCH",{fields:C.encode(base)},tk).then(r=>r.s)===403);
 C.user().exp=0; await C.remove(g); T("phiên cũ tự gia hạn rồi xóa bài",await G.get(id).then(()=>0,e=>e.status===404));
 T("ảnh cũng bị xóa",(await J(`${F}/${ROOT}/anh/${id}-5`,"GET")).s===404);
+const vid=[...crypto.randomBytes(8).toString("base64url")].join("").slice(0,11).padEnd(11,"x"), V={tieuDe:"Video thử",moTa:"",youtube:vid};
+const wv=(id,f,t)=>J(`${F}/${ROOT}:commit`,"POST",{writes:[{update:{name:ROOT+"/video/"+id,fields:C.encode(f)},updateTransforms:[{fieldPath:"tao",setToServerValue:"REQUEST_TIME"}]}]},t).then(r=>r.s);
+const tk2=C.user().id;
+T("khách/người lạ không thêm được video",await wv(vid,V)===403&&await wv(vid,V,out.idToken)===403);
+T("mã tài liệu khác mã YouTube bị chặn",await wv("aaaaaaaaaaa",V,tk2)===403); T("mô tả quá dài bị chặn",await wv(vid,{...V,moTa:"x".repeat(501)},tk2)===403);
+await C.createVideo(V); T("admin thêm video, khách thấy",(await G.list(5,null,"video"))[0].id===vid);
+T("đăng trùng video thì báo",await C.createVideo(V).then(()=>0,e=>e.message==="TRUNG")); T("khách không xóa được video",await del("video/"+vid)===403);
+await C.removeVideo({id:vid}); T("admin xóa video",!(await G.list(5,null,"video")).some(v=>v.id===vid));
 await C.changePassword("sai",pw+"-moi").then(()=>T("đổi mật khẩu khi sai mật khẩu cũ",0),()=>T("sai mật khẩu cũ thì không đổi được",1));
 await C.changePassword(pw,pw+"-moi"); const N=mk();
 T("mật khẩu cũ hết dùng được",await N.login(ADM,pw).then(()=>0,()=>1)); await N.login(ADM,pw+"-moi"); T("đăng nhập bằng mật khẩu mới",!!N.user());

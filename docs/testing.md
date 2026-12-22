@@ -15,7 +15,7 @@ Chạy e2e tại máy: `npm start` rồi mở `http://localhost:8080/tests/e2e.h
 ### Thử luật Firebase (REQ-18) — chạy tay khi sửa `firebase/` hoặc `assets/js/cloud.js`
 Cần Java. Chạy trong `firebase/`: `npx firebase-tools emulators:start --project demo-soongco --only auth,firestore`,
 rồi ở cửa sổ khác: `node tests/firebase-rules.mjs`. Dự án `demo-…` chỉ nằm trên máy, không chạm dữ liệu thật.
-Lần chạy gần nhất (2026-12-22): 22 ca đạt.
+Lần chạy gần nhất (2026-12-22): 29 ca đạt.
 
 ## Ca kiểm thử đầu-cuối (`tests/e2e.html`)
 REQ-01 trang chủ (1 H1, ảnh, số liệu, thẻ chức năng) · REQ-10 không tràn ngang ở 390px, thanh dưới, menu kéo, tìm nhanh không dấu ·
@@ -44,12 +44,12 @@ nên không còn chèn được file thử. Logic thời gian vẫn được ki�
 | TC-M09 | REQ-15 | Xem trang chủ, bài hát, thư viện video ở 390px, 1440px, 2560px | Không bỏ trống hai bên, không tràn ngang, chữ đọc rõ |
 | TC-M10 | REQ-16 | Bấm phát 3 video của nhóm và 3 video YouTube ở Thư viện video | Video phát được; chú thích ảnh ghi đúng tác giả, giấy phép |
 
-## Kết quả lần chạy gần nhất (2026-12-22, v2.5.0, Chrome trên Linux; các dòng TC-M là từ bản trước)
+## Kết quả lần chạy gần nhất (2026-12-22, v2.6.0, Chrome trên Linux; các dòng TC-M là từ bản trước)
 | Bộ | Kết quả |
 |---|---|
 | `npm test` | dựng 32 trang; 20 + 51 + 10 + 23 ca — đạt hết |
 | Chặn máy chủ nền bản đồ (OSM, CARTO) | 0 ô nền tải được, bản đồ vẫn hiện nhờ nền dự phòng |
-| `tests/e2e.html` tại máy | 43/43 đạt (bản nối bộ giả lập Firebase); bản đăng thật v2.5.0: 43/43 |
+| `tests/e2e.html` tại máy | 45/45 đạt (thẻ phải luôn hiển thị; thẻ ra nền thì ca REQ-03 trình phát có thể lỗi vì Chrome dừng khung hình); bản đăng thật v2.5.0: 43/43 |
 | Đăng bài thật có ảnh + video, xem như khách, xóa (Firebase thật) | Đạt; bài và ảnh đều mất sau khi xóa |
 | Đo tràn ngang trang chủ ở 1280 → 2560px (11 độ rộng) | Không tràn |
 | TC-M01, TC-M02, TC-M09 (xem bằng mắt 390px, ~1500px, 2493px) | Đạt |

@@ -20,6 +20,8 @@ export default function recordings(SD) {
   ${bg ? credit(SD.photos[bg]) : ""}
 </section>
 <section class="band tight"><div class="wrap">
+  <div id="cloud-videos" hidden style="margin-bottom:48px"><h2>Video mới đăng</h2><div class="grid g3"></div>
+    <p style="text-align:center;margin-top:22px"><button type="button" class="btn btn-line" id="cloud-more" hidden>Xem thêm video</button></p></div>
   ${team.length ? `<h2 id="nhom-du-an">Video của nhóm dự án <span class="badge red" style="vertical-align:middle">${team.length} video</span></h2>
   <div class="grid g3 team-grid" style="margin-bottom:48px">${team.map((v) => teamVideoCard(v, R)).join("")}</div>
   <h2 id="youtube">Video Soọng Cô trên YouTube</h2>` : ""}
@@ -38,6 +40,7 @@ export default function recordings(SD) {
   return [{
     path: "ghi-am/", title: "Thư viện video hát Soọng Cô",
     description: `Xem nghệ nhân Sán Dìu hát Soọng Cô: ${team.length} video nhóm dự án quay và ${vids.length} video công khai ở Nam Hòa, Đồng Hỷ, Thái Nguyên.`,
+    scripts: ["data/config.js", "assets/js/cloud.js", "assets/js/pages/library-videos.js"],
     body, crumbs, jsonld: [...team.map((v) => teamVideoLd(SD, v)), ...vids.map(videoLd)]
   }];
 }

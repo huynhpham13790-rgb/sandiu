@@ -19,4 +19,4 @@
 | REQ-15 | 2.1–2.5 | `assets/css/site.css`, `scripts/lib/site.mjs`, `assets/vendor/lucide/` | `tests/check-site.mjs`, `tests/e2e.html` | TC-M09 | ADR-005 |
 | REQ-16 | 2.6 | `data/media.js`, `assets/js/video.js`, `scripts/pages/recordings.mjs`, `media/video/` | `tests/validate-data.mjs`, `tests/check-site.mjs` | TC-M10 | ADR-005, ADR-007 |
 | REQ-17 | 2.4 | `scripts/pages/recordings.mjs`, `scripts/pages/artisans.mjs`, `data/artisans.js` | `tests/validate-data.mjs`, `tests/e2e.html` | — | ADR-005 |
-| REQ-18 | 2.5.0 | `scripts/pages/posts.mjs`, `assets/js/cloud.js`, `assets/js/pages/posts.js`, `assets/js/pages/admin.js`, `firebase/firestore.rules` | `tests/unit.mjs`, `tests/firebase-rules.mjs`, `tests/e2e.html` | — | ADR-009 |
+| REQ-18 | 2.5.0 | `scripts/pages/posts.mjs`, `assets/js/cloud.js`, `assets/js/pages/posts.js`, `assets/js/pages/admin.js`, `assets/js/pages/library-videos.js`, `firebase/firestore.rules` | `tests/unit.mjs`, `tests/firebase-rules.mjs`, `tests/e2e.html` | — | ADR-009 |

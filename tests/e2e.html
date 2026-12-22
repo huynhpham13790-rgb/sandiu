@@ -260,7 +260,7 @@
       });
       await t("REQ-18 quản trị: chưa đăng nhập không thấy ô đăng bài; kiểm tra link; xóa phải bấm hai lần", async function () {
         await open("quan-tri/", "#ad-panel"); var C = W.SD.cloud, user = null, sent = null, removed = 0;
-        C.ready = function () { return true; }; C.user = function () { return user; }; C.list = async function () { return [Object.assign({}, P1)]; };
+        C.ready = function () { return true; }; C.user = function () { return user; }; C.list = async function (n, a, col) { return col === "video" ? [] : [Object.assign({}, P1)]; };
         C.create = async function (p) { sent = p; }; C.remove = async function () { removed++; };
         W.SD.admin.show(); ok(vis("#ad-login") && !vis("#ad-panel"));
         user = { email: "thu@thu.test" }; W.SD.admin.show(); await until(function () { return vis("#ad-panel") && $(".ad-del"); }); noOverflow("quan-tri");
@@ -270,6 +270,23 @@
         type("#ad-pw-old", "cu-cu-cu"); type("#ad-pw-new", "moi-moi-1"); type("#ad-pw-again", "khac-khac"); click("#ad-pw button"); await sleep(60); ok(!changed, "nhập lại khác nhau vẫn đổi");
         type("#ad-pw-again", "moi-moi-1"); click("#ad-pw button"); await until(function () { return changed === "moi-moi-1"; });
         await sleep(100); click(".ad-del"); await sleep(50); eq(removed, 0); click(".ad-del"); await until(function () { return removed === 1; });
+      });
+
+      var V1 = { id: "U30dji4nHjM", tieuDe: "Video <b>thử</b>", moTa: "Mô tả", youtube: "U30dji4nHjM", tao: "2026-12-22T03:00:00Z" };
+      await t("REQ-18 Thư viện video: video admin đăng hiện ở đầu trang, không hiểu thành HTML", async function () {
+        await open("ghi-am/", "#cloud-videos"); var C = W.SD.cloud;
+        C.ready = function () { return true; }; C.list = async function (n, a, col) { eq(col, "video"); return [Object.assign({}, V1)]; };
+        await W.SD.libraryVideos.start(); ok(vis("#cloud-videos")); eq($("#cloud-videos .vcard h3").textContent, "Video <b>thử</b>"); ok(!$("#cloud-videos h3 b")); noOverflow("ghi-am");
+      });
+      await t("REQ-18 quản trị video: đổi mục, kiểm tra link, đăng, xóa phải bấm hai lần", async function () {
+        await open("quan-tri/", "#ad-panel"); var C = W.SD.cloud, sent = null, removed = null;
+        C.ready = function () { return true; }; C.user = function () { return { email: "thu@thu.test" }; };
+        C.list = async function (n, a, col) { return col === "video" ? [Object.assign({}, V1)] : []; };
+        C.createVideo = async function (v) { sent = v; }; C.removeVideo = async function (v) { removed = v.id; };
+        W.SD.admin.show(); await until(function () { return $("#ad-vlist .ad-del"); }); ok(!vis("#ad-vpost")); click('[data-ad="video"]'); ok(vis("#ad-vpost") && !vis("#ad-post")); noOverflow("quan-tri video");
+        type("#ad-vyt", "https://example.com/x"); type("#ad-vtitle", "Tên"); click("#ad-vsend"); await sleep(60); ok(!sent, "link sai vẫn đăng");
+        type("#ad-vyt", "https://youtube.com/shorts/U30dji4nHjM"); click("#ad-vsend"); await until(function () { return sent; }); eq(sent.youtube, "U30dji4nHjM");
+        await sleep(100); click("#ad-vlist .ad-del"); await sleep(50); ok(!removed); click("#ad-vlist .ad-del"); await until(function () { return removed === "U30dji4nHjM"; });
       });
 
       sec("Màn hình máy tính & màn hình rất rộng (REQ-15)");

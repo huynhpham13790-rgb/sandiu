@@ -16,6 +16,7 @@ Thầy muốn đăng bài ngay trên web. GitHub Pages chỉ phát tệp tĩnh, 
 - Quyền nằm ở `firebase/firestore.rules`: ai cũng đọc được bài; chỉ UID có trong bộ sưu tập `quan_tri` được đăng và xóa.
   Danh sách này chỉ sửa được trong Firebase Console. Không ghi email hay mật khẩu admin vào repo.
 - Đăng nhập bằng tên ngắn `admin`: web tự ghép thành email nội bộ, không cần email thật. Đổi lại, không đặt lại mật khẩu qua thư được.
+- Từ v2.6: admin cũng thêm, xóa video YouTube ở Thư viện video (bộ sưu tập `video`, mã tài liệu = mã YouTube để không trùng).
 - Không dùng Cloud Storage (bắt buộc gói trả phí). Ảnh thu nhỏ trên máy người đăng, lưu ở bộ sưu tập `anh`, tối đa 6 ảnh/bài.
 - `apiKey` trong `data/config.js` là mã nhận dạng công khai của Firebase web, không phải khóa bí mật.
 - Phiên đăng nhập chỉ nhớ trong thẻ đang mở, vì máy ở trường thường dùng chung.

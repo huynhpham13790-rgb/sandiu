@@ -41,6 +41,7 @@ GitHub Actions dựng và đăng). JavaScript phía trình duyệt chỉ **gắn
 | Đóng góp | `assets/js/pages/contribute.js` | REQ-08 | `SD.formLink` |
 | QR & học liệu | `assets/js/pages/resources.js`, `print.html` | REQ-09 | `SD.qr` |
 | Bài viết | `assets/js/cloud.js`, `assets/js/pages/posts.js`, `assets/js/pages/admin.js` | REQ-18 | `SD.cloud` (Firebase REST), `SD.posts`, `SD.admin` |
+| Video admin đăng | `assets/js/pages/library-videos.js` | REQ-18 | Mục "Video mới đăng" ở đầu trang ghi-am/ |
 | Công cụ giáo viên | `tools/dong-bo-loi.html` | REQ-03 | Lấy mốc `t` cho lời hát |
 
 ## Dữ liệu, thư viện, kiểm thử

@@ -1,4 +1,4 @@
-// REQ-18, ADR-009 — Luật bảo vệ dữ liệu bài viết. Dán vào Firebase Console → Firestore → Rules → Publish.
+// REQ-18, ADR-009 — Luật bảo vệ dữ liệu bài viết và video. Dán vào Firebase Console → Firestore → Rules → Publish.
 // Ai cũng xem được bài; chỉ tài khoản có trong bộ sưu tập "quan_tri" (tên tài liệu = UID) mới đăng, xóa được.
 rules_version = '2';
 service cloud.firestore {
@@ -24,6 +24,19 @@ service cloud.firestore {
     match /anh/{id} {
       allow get: if true;
       allow create: if laAdmin() && request.resource.data.keys().hasOnly(['du']) && request.resource.data.du is string && request.resource.data.du.size() <= 900000;
+      allow delete: if laAdmin();
+    }
+    // Video của Thư viện video: mã tài liệu phải trùng mã YouTube
+    function videoHopLe(d, id) {
+      return d.keys().hasOnly(['tieuDe', 'moTa', 'youtube', 'tao'])
+        && d.tieuDe is string && d.tieuDe.size() > 0 && d.tieuDe.size() <= 150
+        && d.moTa is string && d.moTa.size() <= 500
+        && d.youtube is string && d.youtube.matches('^[A-Za-z0-9_-]{11}$') && d.youtube == id
+        && d.tao == request.time;
+    }
+    match /video/{id} {
+      allow read: if true;
+      allow create: if laAdmin() && videoHopLe(request.resource.data, id);
       allow delete: if laAdmin();
     }
     // Danh sách admin chỉ sửa được trong Firebase Console; mỗi người chỉ tự kiểm tra được chính mình
