@@ -65,6 +65,7 @@ export const NAV = [
   { path: "tu-dien/", label: "Từ điển", icon: "book-a" }
 ];
 export const NAV_MORE = [
+  { path: "bai-viet/", label: "Bài viết", icon: "file-text" },
   { path: "hoi-dap/", label: "Hỏi đáp về Soọng Cô", icon: "message-circle-question" },
   { path: "dong-gop/", label: "Góc đóng góp", icon: "hand-heart" },
   { path: "hoc-lieu/", label: "Mã QR & học liệu in", icon: "qr-code" },
@@ -193,7 +194,7 @@ ${page.body}
   <div class="wrap foot">
     <div class="foot-brand">${LOGO}<div><strong>${esc(cfg.brandName)}</strong><p>${esc(cfg.tagline)}.</p>${cfg.author ? `<p>Thực hiện: ${esc(cfg.author)}</p>` : ""}</div></div>
     <div><h2>Khám phá</h2>${NAV.slice(1).map((n) => `<a href="${R}${n.path}">${esc(n.label)}</a>`).join("")}</div>
-    <div><h2>Tư liệu</h2>${NAV_MORE.map((n) => `<a href="${R}${n.path}">${esc(n.label)}</a>`).join("")}<a href="${R}tools/dong-bo-loi.html">Công cụ đồng bộ lời (giáo viên)</a></div>
+    <div><h2>Tư liệu</h2>${NAV_MORE.map((n) => `<a href="${R}${n.path}">${esc(n.label)}</a>`).join("")}<a href="${R}tools/dong-bo-loi.html">Công cụ đồng bộ lời (giáo viên)</a><a href="${R}quan-tri/" rel="nofollow">Quản trị bài viết</a></div>
     <div><h2>Trung thực nội dung</h2><p>Mọi lời hát, từ ngữ, ảnh và vị trí đều ghi nguồn &amp; nhãn kiểm định. Phiên âm, lời dịch lấy từ tư liệu; chữ Hán phục dựng có gắn nhãn riêng.</p><p class="small">Bản đồ © OpenStreetMap · Icon Lucide (ISC)</p></div>
   </div>
 </footer>

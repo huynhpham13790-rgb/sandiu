@@ -1,0 +1,32 @@
+// REQ-18, ADR-009 — Luật bảo vệ dữ liệu bài viết. Dán vào Firebase Console → Firestore → Rules → Publish.
+// Ai cũng xem được bài; chỉ tài khoản có trong bộ sưu tập "quan_tri" (tên tài liệu = UID) mới đăng, xóa được.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function laAdmin() {
+      return request.auth != null && exists(/databases/$(database)/documents/quan_tri/$(request.auth.uid));
+    }
+    function baiHopLe(d) {
+      return d.keys().hasOnly(['tieuDe', 'noiDung', 'tacGia', 'youtube', 'thumb', 'soAnh', 'tao'])
+        && d.tieuDe is string && d.tieuDe.size() > 0 && d.tieuDe.size() <= 150
+        && d.noiDung is string && d.noiDung.size() <= 20000
+        && d.tacGia is string && d.tacGia.size() <= 80
+        && d.youtube is string && d.youtube.matches('^([A-Za-z0-9_-]{11})?$')
+        && d.thumb is string && d.thumb.size() <= 120000
+        && d.soAnh is int && d.soAnh >= 0 && d.soAnh <= 6
+        && d.tao == request.time;
+    }
+    match /bai/{id} {
+      allow read: if true;
+      allow create: if laAdmin() && baiHopLe(request.resource.data);
+      allow delete: if laAdmin();
+    }
+    match /anh/{id} {
+      allow get: if true;
+      allow create: if laAdmin() && request.resource.data.keys().hasOnly(['du']) && request.resource.data.du is string && request.resource.data.du.size() <= 900000;
+      allow delete: if laAdmin();
+    }
+    // Danh sách admin chỉ sửa được trong Firebase Console; mỗi người chỉ tự kiểm tra được chính mình
+    match /quan_tri/{uid} { allow get: if request.auth != null && request.auth.uid == uid; }
+  }
+}

@@ -12,6 +12,7 @@ trường `source` là mã trong `SD.sources`.
 | `siteName`, `tagline` | chuỗi | Tên, khẩu hiệu |
 | `siteUrl` | URL https kết thúc `/` | Địa chỉ công khai, dùng cho QR |
 | `googleFormUrl` | chuỗi | Link Google Form (`…/viewform`) hoặc `forms.gle/…`; `""` = chưa cấu hình |
+| `firebase` | `{ apiKey, projectId }` | Nơi lưu bài viết (REQ-18, ADR-009); mã công khai, không phải mật khẩu; `""` = chưa kết nối |
 | `author` | chuỗi | Tên nhóm/trường (tùy chọn) |
 | `secondsPerLine` | số | Giây cho câu 7 chữ ở chế độ chạy lời theo nhịp |
 
@@ -64,3 +65,9 @@ Khóa ảnh giấy phép tự do đang dùng: `landscape`, `museum`, `culture`, 
 `videos`: `{ id: "<ID YouTube 11 ký tự>", title, channel, published: "YYYY-MM-DD", duration?, region, performers?, content?,
 start: giây, end?: giây, verified: bool, featured?: bool, song?: "<id bài>" }` — chỉ **nhúng**, không tải về.
 `region` chứa "Nam Hòa"/"Đồng Hỷ"/"Thái Nguyên" quyết định nhóm hiển thị ở `ghi-am/`.
+
+## Firestore (ngoài repo, từ v2.5 — REQ-18, ADR-009)
+Luật kiểm tra nằm ở `firebase/firestore.rules`; đổi trường nào phải sửa luật và `assets/js/cloud.js` cùng lúc.
+- `bai/{id}`: `tieuDe` (≤150), `noiDung` (≤20000, chữ thuần), `tacGia` (≤80), `youtube` (mã 11 ký tự hoặc `""`), `thumb` (ảnh bìa data URL), `soAnh` (0–6), `tao` (giờ máy chủ).
+- `anh/{id}-{0..5}`: `du` (ảnh data URL, ≤900000 ký tự).
+- `quan_tri/{uid}`: tài liệu rỗng; có mặt = được đăng, xóa bài. Chỉ sửa trong Firebase Console.

@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 export const DATA_FILES = ["config", "sources", "songs", "dictionary", "quiz", "places", "knowledge", "artisans", "media"].map((f) => `data/${f}.js`);
-export const APP_FILES = ["assets/js/core.js", "assets/js/player.js", "assets/js/assistant.js",
+export const APP_FILES = ["assets/js/core.js", "assets/js/cloud.js", "assets/js/player.js", "assets/js/assistant.js",
   "assets/js/pages/dictionary.js", "assets/js/pages/quiz.js", "assets/js/pages/contribute.js"];
 
 export function load(files = DATA_FILES) {

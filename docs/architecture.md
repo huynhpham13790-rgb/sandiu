@@ -25,6 +25,7 @@ _site/<trang>/index.html ──nạp──▶ assets/css/site.css
 | `tu-dien/` | Từ điển | `pages/dictionary.mjs` | `pages/dictionary.js` |
 | `hoc-doi-dap/` | Học đối đáp & trò chơi | `pages/quiz.mjs` | `pages/quiz.js` |
 | `ban-do/` | Bản đồ | `pages/map.mjs` | `pages/map.js` + Leaflet |
+| `bai-viet/`, `quan-tri/` | Bài viết; quản trị (noindex) | `pages/posts.mjs` | `cloud.js`, `pages/posts.js`, `pages/admin.js` |
 | `hoi-dap/` | Hỏi đáp | `pages/faq.mjs` | — |
 | `dong-gop/`, `hoc-lieu/`, `nguon/`, `tim-kiem/`, `404.html` | Trang khác | `pages/misc.mjs` | `pages/resources.js` (QR) |
 
@@ -51,7 +52,8 @@ Mỗi trang: `<title>` riêng (≤ 70 ký tự), mô tả ≤ 160 ký tự, `can
 
 ## Lưu trữ phía trình duyệt
 `localStorage` khóa `sd:*`: `layers` (cột lời đang bật), `best` (kỷ lục quiz), `teams` (tên đội). Không thu thập dữ liệu cá nhân.
+`sessionStorage` khóa `sd:phien`: phiên đăng nhập của admin, mất khi đóng thẻ (ADR-009).
 
 ## Phụ thuộc bên ngoài lúc chạy
 Font Playfair Display + Be Vietnam Pro (Google Fonts, có font dự phòng), ô bản đồ OpenStreetMap, ảnh thu nhỏ và trình phát YouTube
-(chỉ khi bấm). Mất mạng thì nội dung chữ vẫn đọc được.
+(chỉ khi bấm). Mục Bài viết đọc từ Firestore (ADR-009). Mất mạng thì nội dung chữ vẫn đọc được.

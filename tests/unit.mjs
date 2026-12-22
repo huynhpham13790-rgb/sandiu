@@ -36,6 +36,20 @@ test("REQ-03 mọi bài trong kho tính được thời lượng 10–90 giây �
 });
 test("fmt định dạng m:ss", () => { eq(T.fmt(0), "0:00"); eq(T.fmt(65.4), "1:05"); });
 
+/* REQ-18 */
+test("REQ-18 nhận mọi dạng link YouTube, từ chối link lạ", () => {
+  const Y = SD.cloud.youtubeId, id = "U30dji4nHjM";
+  for (const u of [id, "https://youtu.be/" + id + "?si=abc", "https://www.youtube.com/watch?v=" + id + "&t=5s", "https://m.youtube.com/watch?app=desktop&v=" + id, "youtube.com/shorts/" + id, "https://www.youtube.com/live/" + id, "https://www.youtube-nocookie.com/embed/" + id]) eq(Y(u), id, u);
+  for (const u of ["", "https://example.com/watch?v=" + id, "javascript:alert(1)", "https://youtu.be/ngan", "https://youtu.be/" + id + "xx", "https://evil.com/?u=youtu.be/" + id]) eq(Y(u), "", u);
+});
+test("REQ-18 chỉ nhận ảnh dạng data URL sạch", () => {
+  ok(SD.cloud.isImage("data:image/jpeg;base64,AAAA")); ok(!SD.cloud.isImage('data:image/jpeg;base64,A" onerror="x')); ok(!SD.cloud.isImage("data:image/svg+xml;base64,AAAA")); ok(!SD.cloud.isImage("https://a.b/c.jpg"));
+});
+test("REQ-18 mã hóa/giải mã tài liệu Firestore khớp nhau", () => {
+  const d = SD.cloud.decode({ name: "projects/p/databases/(default)/documents/bai/abc", fields: SD.cloud.encode({ tieuDe: "A", soAnh: 2 }) });
+  eq(d.id, "abc"); eq(d.tieuDe, "A"); eq(d.soAnh, 2);
+});
+
 /* REQ-04 */
 test("REQ-04 tìm không dấu: 'soong co' ra 'soọng cô' đầu tiên", () => eq(SD.dict.search("soong co")[0].word, "soọng cô"));
 test("REQ-04 tìm theo nghĩa: 'khach' ra 'hác'", () => ok(SD.dict.search("khach").some((e) => e.word === "hác")));

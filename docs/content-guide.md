@@ -83,3 +83,21 @@ Chỉ dùng ảnh **tự chụp (được người trong ảnh đồng ý)** ho�
 
 ## 10. Xem thử trên máy trước khi đẩy lên
 Cần Node.js ≥ 20: `npm start` (dựng + chạy) → mở `http://localhost:8080/`. `npm test` để kiểm tra toàn bộ.
+
+## 11. Đăng bài và xóa bài — ADR-009
+**Đăng bài:** mở `quan-tri/` (link "Quản trị bài viết" ở chân trang) → đăng nhập → nhập tiêu đề, nội dung → bấm **Đăng bài**.
+- Video: đăng lên YouTube trước, bấm Chia sẻ, sao chép link rồi dán vào.
+- Ảnh: tối đa 6 ảnh JPG hoặc PNG, web tự thu nhỏ.
+- Chỉ đăng ảnh khi người trong ảnh đồng ý (học sinh: cả phụ huynh).
+
+**Xóa bài:** ở mục "Bài đã đăng", bấm **Xóa** hai lần. Xóa là mất hẳn. Muốn sửa bài thì xóa rồi đăng lại.
+Dùng máy chung thì nhớ bấm **Đăng xuất**.
+
+**Cài đặt Firebase (làm một lần):**
+1. https://console.firebase.google.com → tạo dự án, tắt Google Analytics, giữ gói **Spark** (không gắn thẻ).
+2. Authentication → Sign-in method → bật **Email/Password**. Users → **Add user**: nhập email, mật khẩu admin; sao chép **User UID**.
+3. Firestore Database → tạo cơ sở dữ liệu ở chế độ production. Rules → dán `firebase/firestore.rules` → **Publish**.
+4. Firestore → Data → tạo bộ sưu tập `quan_tri`, Document ID = User UID ở bước 2.
+5. Project settings → thêm ứng dụng Web → chép `apiKey`, `projectId` vào `firebase` trong `data/config.js`.
+
+**Quên mật khẩu:** Firebase Console → Authentication → Users → đặt lại. Không ghi mật khẩu vào repo.

@@ -14,6 +14,7 @@ GitHub Actions dựng và đăng). JavaScript phía trình duyệt chỉ **gắn
 | Kho làn điệu + trang bài | `scripts/pages/library.mjs` | REQ-02, REQ-03 | URL lan-dieu/, URL lan-dieu/<chủ đề hoặc vùng>/, URL bai-hat/<id>/ (thanh bên, tab, bảng 3 cột, thanh phát) |
 | Thư viện video | `scripts/pages/recordings.mjs` | REQ-16, REQ-17 | URL ghi-am/ — video của nhóm (`SD.teamVideos`) trên cùng, rồi YouTube nhúng theo vùng |
 | Nghệ nhân | `scripts/pages/artisans.mjs` | REQ-17 | URL nghe-nhan/ |
+| Bài viết, quản trị | `scripts/pages/posts.mjs` | REQ-18 | URL bai-viet/ và quan-tri/ (không cho lập chỉ mục) |
 | Từ điển | `scripts/pages/dictionary.mjs` | REQ-04 | URL tu-dien/ — mọi mục từ dựng sẵn (có `id` để liên kết) |
 | Học đối đáp | `scripts/pages/quiz.mjs` | REQ-05 | URL hoc-doi-dap/ |
 | Bản đồ | `scripts/pages/map.mjs` | REQ-06 | URL ban-do/ |
@@ -39,6 +40,7 @@ GitHub Actions dựng và đăng). JavaScript phía trình duyệt chỉ **gắn
 | Trợ lý AI mini | `assets/js/assistant.js` | REQ-07 | `SD.assistant` — tải kho tri thức khi mở lần đầu |
 | Đóng góp | `assets/js/pages/contribute.js` | REQ-08 | `SD.formLink` |
 | QR & học liệu | `assets/js/pages/resources.js`, `print.html` | REQ-09 | `SD.qr` |
+| Bài viết | `assets/js/cloud.js`, `assets/js/pages/posts.js`, `assets/js/pages/admin.js` | REQ-18 | `SD.cloud` (Firebase REST), `SD.posts`, `SD.admin` |
 | Công cụ giáo viên | `tools/dong-bo-loi.html` | REQ-03 | Lấy mốc `t` cho lời hát |
 
 ## Dữ liệu, thư viện, kiểm thử
@@ -52,3 +54,4 @@ GitHub Actions dựng và đăng). JavaScript phía trình duyệt chỉ **gắn
 | Nền bản đồ dự phòng | `scripts/make-basemap.py`, `assets/img/map/` | REQ-06 | Ảnh vẽ từ dữ liệu OSM, nằm dưới nền trực tuyến |
 | Video của nhóm | `media/video/` | REQ-16 | ADR-007: mp4 720p + ảnh bìa webp |
 | Media tự ghi | `media/` | REQ-02 | Đặt file ghi âm/video có phép của nghệ nhân ở đây |
+| Luật Firebase | `firebase/firestore.rules`, `firebase/firebase.json`, `tests/firebase-rules.mjs` | REQ-18 | Quyền đăng/xóa bài (ADR-009); firebase.json chỉ dùng cho bộ giả lập |

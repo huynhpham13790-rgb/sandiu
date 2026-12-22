@@ -12,6 +12,11 @@
 
 Chạy e2e tại máy: `npm start` rồi mở `http://localhost:8080/tests/e2e.html`.
 
+### Thử luật Firebase (REQ-18) — chạy tay khi sửa `firebase/` hoặc `assets/js/cloud.js`
+Cần Java. Chạy trong `firebase/`: `npx firebase-tools emulators:start --project demo-soongco --only auth,firestore`,
+rồi ở cửa sổ khác: `node tests/firebase-rules.mjs`. Dự án `demo-…` chỉ nằm trên máy, không chạm dữ liệu thật.
+Lần chạy gần nhất (2026-12-22): 19 ca đạt.
+
 ## Ca kiểm thử đầu-cuối (`tests/e2e.html`)
 REQ-01 trang chủ (1 H1, ảnh, số liệu, thẻ chức năng) · REQ-10 không tràn ngang ở 390px, thanh dưới, menu kéo, tìm nhanh không dấu ·
 REQ-15 biểu tượng SVG, không emoji; 1440px menu trên; **2560px nội dung trải ≥ 75% chiều rộng** · REQ-16 bấm video (thư viện video) → nạp
@@ -39,12 +44,12 @@ nên không còn chèn được file thử. Logic thời gian vẫn được ki�
 | TC-M09 | REQ-15 | Xem trang chủ, bài hát, thư viện video ở 390px, 1440px, 2560px | Không bỏ trống hai bên, không tràn ngang, chữ đọc rõ |
 | TC-M10 | REQ-16 | Bấm phát 3 video của nhóm và 3 video YouTube ở Thư viện video | Video phát được; chú thích ảnh ghi đúng tác giả, giấy phép |
 
-## Kết quả lần chạy gần nhất (2026-12-21, Chrome trên Linux, máy chủ thử `/sandiu/`)
+## Kết quả lần chạy gần nhất (2026-12-22, v2.5.0, Chrome trên Linux; các dòng TC-M là từ bản trước)
 | Bộ | Kết quả |
 |---|---|
-| `npm test` | dựng 30 trang; 20 + 47 + 10 + 22 ca — đạt hết |
+| `npm test` | dựng 32 trang; 20 + 50 + 10 + 23 ca — đạt hết |
 | Chặn máy chủ nền bản đồ (OSM, CARTO) | 0 ô nền tải được, bản đồ vẫn hiện nhờ nền dự phòng |
-| `tests/e2e.html` tại máy | 40/40 đạt, không lỗi JavaScript |
+| `tests/e2e.html` tại máy | 43/43 đạt (bản nối bộ giả lập Firebase); địa chỉ mới bản 2.4.0: 40/40 |
 | Đo tràn ngang trang chủ ở 1280 → 2560px (11 độ rộng) | Không tràn |
 | TC-M01, TC-M02, TC-M09 (xem bằng mắt 390px, ~1500px, 2493px) | Đạt |
 | TC-M04 (giao diện công cụ sau khi đổi CSS) | Giao diện hiển thị đúng; chưa thao tác lại với file ghi âm thật |

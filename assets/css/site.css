@@ -630,3 +630,27 @@ button { cursor: pointer; }
 .btn-ai { flex: none; }
 @media (max-width: 1440px) { .btn-ai { display: none; } } /* đã có nút tròn góc phải dưới */
 @media (max-width: 999px) { .hero .credit { display: none; } } /* ảnh của nhóm; ghi công đầy đủ ở trang Nguồn */
+
+/* ---------- Bài viết & quản trị (REQ-18) ---------- */
+[id^="ad-"][hidden], #home-posts[hidden], #post-more[hidden] { display: none !important; }
+.post .meta, .post-full .meta { font-size: 14px; color: var(--muted); margin: 0 0 6px; }
+.post h3, .post-full, .page-hero h1 { overflow-wrap: anywhere; }
+.post-full { max-width: 980px; margin: 0 auto; }
+.post-full .yt { margin: 14px 0 20px; }
+.post-text { font-size: 1.08em; line-height: 1.75; }
+.post-imgs { display: grid; gap: 14px; }
+.post-imgs img { display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: var(--r-sm); }
+.ad-wrap { max-width: 860px; } .ad-narrow { max-width: 440px; }
+.ad-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; } .ad-form input { max-width: 100%; min-width: 0; } .ad-form h2, .ad-form .btn { margin-top: 6px; }
+.ad-form label { font-weight: 600; margin-top: 6px; } .ad-form small { font-weight: 400; color: var(--muted); }
+.ad-form input:not([type="file"]), .ad-form textarea { width: 100%; font: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.ad-form input:focus, .ad-form textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-soft); }
+.ad-msg { margin: 6px 0 0; font-weight: 600; color: var(--navy); } .ad-msg.bad { color: var(--red); } .ad-msg:empty { display: none; }
+.ad-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; } .ad-bar span { overflow-wrap: anywhere; }
+.ad-pics { display: flex; flex-wrap: wrap; gap: 10px; }
+.ad-pic { position: relative; } .ad-pic img { width: 108px; height: 80px; object-fit: cover; border-radius: 8px; display: block; }
+.ad-pic button { position: absolute; top: -8px; right: -8px; width: 30px; height: 30px; border-radius: 50%; border: 0; background: var(--red); color: #fff; display: grid; place-items: center; }
+.ad-list { list-style: none; margin: 0; padding: 0; }
+.ad-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.ad-list a { font-weight: 600; overflow-wrap: anywhere; } .ad-list small { grid-row: 2; color: var(--muted); } .ad-list button { grid-column: 2; grid-row: 1 / 3; }
+.ad-del.arm { background: var(--red); color: #fff; border-color: var(--red); }

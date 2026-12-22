@@ -114,6 +114,12 @@ ${vids.length ? `<section class="band cream"><div class="wrap">
   <p style="text-align:center;margin-top:26px"><a class="btn btn-navy" href="ghi-am/">${icon("video")} Vào thư viện video</a></p>
 </div></section>` : ""}
 
+<section class="band" id="home-posts" hidden><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Thầy cô &amp; học sinh</span><h2>${ORNAMENT}<span>Bài viết mới</span>${ORNAMENT}</h2></div>
+  <div class="grid g3"></div>
+  <p style="text-align:center;margin-top:26px"><a class="btn btn-navy" href="bai-viet/">${icon("file-text")} Tất cả bài viết</a></p>
+</div></section>
+
 <section class="band navy">
   <div class="wrap quote-band">
     ${icon("quote")}
@@ -145,6 +151,7 @@ ${vids.length ? `<section class="band cream"><div class="wrap">
   return [{
     path: "", title: "Dân ca Sán Dìu Nam Hòa, Thái Nguyên",
     description: "Hát Soọng Cô (Sọng cô) của người Sán Dìu ở xã Nam Hòa, Thái Nguyên — di sản văn hóa phi vật thể quốc gia. Lời hát 3 lớp, giọng hát thật, từ điển Sán Dìu – Việt, bản đồ và trò chơi học tập.",
+    scripts: ["data/config.js", "assets/js/cloud.js", "assets/js/pages/posts.js"],
     body, bodyClass: "home", priority: "1.0",
     ogImage: heroKey ? P[heroKey].src : null,
     preload: heroKey ? `<link rel="preload" as="image" href="${P[heroKey].src}">` : "",

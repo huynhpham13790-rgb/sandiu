@@ -16,7 +16,7 @@
 </head>
 <body>
   <div id="wrapframe"><iframe id="app" allow="autoplay" title="Trang đang kiểm thử"></iframe></div>
-  <div><h1>Kiểm thử đầu-cuối (REQ-01 … REQ-17)</h1><div id="summary">Đang chạy…</div><div id="log"></div></div>
+  <div><h1>Kiểm thử đầu-cuối (REQ-01 … REQ-18)</h1><div id="summary">Đang chạy…</div><div id="log"></div></div>
   <script>
   /* Bộ kiểm thử chạy trong trình duyệt trên bản đã dựng (_site/): lần lượt mở từng trang trong khung 390px (điện thoại),
    * thao tác như người dùng và kiểm tra kết quả; cuối cùng thử khung 1440px và 2560px.
@@ -246,6 +246,29 @@
       });
 
       /* ---------- Màn hình rộng ---------- */
+      sec("Bài viết & quản trị (REQ-18) — dữ liệu giả, không ghi lên Firebase");
+      var P1 = { id: "bai1", tieuDe: "Bài <b>một</b>", noiDung: "Đoạn 1\n\nĐoạn 2", tacGia: "Nhóm thử", youtube: "U30dji4nHjM", thumb: "", soAnh: 0, tao: "2026-12-22T03:00:00Z" };
+      await t("REQ-18 danh sách bài: có thẻ, chữ không bị hiểu thành HTML, không tràn ngang", async function () {
+        await open("bai-viet/", "#posts"); var C = W.SD.cloud;
+        C.ready = function () { return true; }; C.list = async function () { return [Object.assign({}, P1)]; };
+        await W.SD.posts.start(); eq($$(".post").length, 1); eq($(".post h3").textContent, "Bài <b>một</b>"); ok(!$(".post h3 b")); noOverflow("bai-viet");
+      });
+      await t("REQ-18 xem một bài: đủ đoạn, có video", async function () {
+        await open("bai-viet/?id=bai1", "#posts"); var C = W.SD.cloud;
+        C.ready = function () { return true; }; C.get = async function () { return Object.assign({}, P1); }; C.images = async function () { return []; };
+        await W.SD.posts.start(); eq($(".page-hero h1").textContent, "Bài <b>một</b>"); eq($$(".post-text p").length, 2); ok($('.yt[data-yt="U30dji4nHjM"]'));
+      });
+      await t("REQ-18 quản trị: chưa đăng nhập không thấy ô đăng bài; kiểm tra link; xóa phải bấm hai lần", async function () {
+        await open("quan-tri/", "#ad-panel"); var C = W.SD.cloud, user = null, sent = null, removed = 0;
+        C.ready = function () { return true; }; C.user = function () { return user; }; C.list = async function () { return [Object.assign({}, P1)]; };
+        C.create = async function (p) { sent = p; }; C.remove = async function () { removed++; };
+        W.SD.admin.show(); ok(vis("#ad-login") && !vis("#ad-panel"));
+        user = { email: "thu@thu.test" }; W.SD.admin.show(); await until(function () { return vis("#ad-panel") && $(".ad-del"); }); noOverflow("quan-tri");
+        type("#ad-title", "Bài thử"); type("#ad-yt", "https://example.com/x"); click("#ad-send"); await sleep(80); ok(!sent, "link sai vẫn đăng"); ok($("#ad-post-msg.bad"));
+        type("#ad-yt", "https://youtu.be/U30dji4nHjM"); click("#ad-send"); await until(function () { return sent; }); eq(sent.youtube, "U30dji4nHjM");
+        await sleep(100); click(".ad-del"); await sleep(50); eq(removed, 0); click(".ad-del"); await until(function () { return removed === 1; });
+      });
+
       sec("Màn hình máy tính & màn hình rất rộng (REQ-15)");
       async function wide(w) {
         frame.style.width = w + "px"; frame.style.height = "900px";

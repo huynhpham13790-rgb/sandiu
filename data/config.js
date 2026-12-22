@@ -10,6 +10,9 @@ SD.config = {
   siteUrl: "https://vanhoasoongco.github.io/",
   /* REQ-08: dán link Google Form (dạng https://docs.google.com/forms/d/e/.../viewform). Để "" nếu chưa có. */
   googleFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfIuOJ0cKvA7LbkzIIT4D70gFqDMtAPHAG2o0a_aSZTXYuyCQ/viewform",
+  /* REQ-18: nơi lưu bài viết (Firebase). Hai mã này là mã nhận dạng công khai, không phải mật khẩu (ADR-009).
+   * Không đổi sang gói trả phí Blaze. Để "" thì mục Bài viết hiện "đang được chuẩn bị". */
+  firebase: { apiKey: "", projectId: "" },
   /* Tên nhóm/trường thực hiện (hiện ở chân trang và học liệu in). Để "" nếu chưa muốn hiện. */
   author: "",
   /* Thời lượng mặc định mỗi câu (giây) khi CHƯA có bản ghi — chế độ chạy lời theo nhịp (REQ-03). */
