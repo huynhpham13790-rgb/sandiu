@@ -20,6 +20,16 @@
   });
   $("#ad-logout").addEventListener("click", function () { C.logout(); list.innerHTML = ""; show(); });
 
+  $("#ad-pw").addEventListener("submit", async function (e) {
+    e.preventDefault(); var m = $("#ad-pw-msg"), b = $("#ad-pw button"), n = $("#ad-pw-new").value;
+    if (n.length < 8) return say(m, "Mật khẩu mới cần ít nhất 8 ký tự.", true);
+    if (n !== $("#ad-pw-again").value) return say(m, "Hai lần nhập mật khẩu mới không giống nhau.", true);
+    b.disabled = true; say(m, "Đang đổi…");
+    try { await C.changePassword($("#ad-pw-old").value, n); $("#ad-pw").reset(); say(m, "Đã đổi mật khẩu."); }
+    catch (x) { if (/INVALID_LOGIN|INVALID_PASSWORD/.test(x.message)) say(m, "Mật khẩu hiện tại chưa đúng.", true); else failed(x, m); }
+    b.disabled = false;
+  });
+
   /* Thu nhỏ ảnh ngay trên máy: ảnh lớn ≤ 1400px, ảnh bìa 480px; vẽ lại nên cũng mất luôn vị trí GPS trong ảnh */
   function draw(img, w, limit) {
     var k = Math.min(1, w / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement("canvas"), out, q = .82;

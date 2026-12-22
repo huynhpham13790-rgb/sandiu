@@ -266,6 +266,9 @@
         user = { email: "thu@thu.test" }; W.SD.admin.show(); await until(function () { return vis("#ad-panel") && $(".ad-del"); }); noOverflow("quan-tri");
         type("#ad-title", "Bài thử"); type("#ad-yt", "https://example.com/x"); click("#ad-send"); await sleep(80); ok(!sent, "link sai vẫn đăng"); ok($("#ad-post-msg.bad"));
         type("#ad-yt", "https://youtu.be/U30dji4nHjM"); click("#ad-send"); await until(function () { return sent; }); eq(sent.youtube, "U30dji4nHjM");
+        var changed = null; C.changePassword = async function (o, n) { changed = n; };
+        type("#ad-pw-old", "cu-cu-cu"); type("#ad-pw-new", "moi-moi-1"); type("#ad-pw-again", "khac-khac"); click("#ad-pw button"); await sleep(60); ok(!changed, "nhập lại khác nhau vẫn đổi");
+        type("#ad-pw-again", "moi-moi-1"); click("#ad-pw button"); await until(function () { return changed === "moi-moi-1"; });
         await sleep(100); click(".ad-del"); await sleep(50); eq(removed, 0); click(".ad-del"); await until(function () { return removed === 1; });
       });
 

@@ -15,7 +15,7 @@ Chạy e2e tại máy: `npm start` rồi mở `http://localhost:8080/tests/e2e.h
 ### Thử luật Firebase (REQ-18) — chạy tay khi sửa `firebase/` hoặc `assets/js/cloud.js`
 Cần Java. Chạy trong `firebase/`: `npx firebase-tools emulators:start --project demo-soongco --only auth,firestore`,
 rồi ở cửa sổ khác: `node tests/firebase-rules.mjs`. Dự án `demo-…` chỉ nằm trên máy, không chạm dữ liệu thật.
-Lần chạy gần nhất (2026-12-22): 19 ca đạt.
+Lần chạy gần nhất (2026-12-22): 22 ca đạt.
 
 ## Ca kiểm thử đầu-cuối (`tests/e2e.html`)
 REQ-01 trang chủ (1 H1, ảnh, số liệu, thẻ chức năng) · REQ-10 không tràn ngang ở 390px, thanh dưới, menu kéo, tìm nhanh không dấu ·

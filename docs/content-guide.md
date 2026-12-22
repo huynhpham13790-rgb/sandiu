@@ -100,4 +100,6 @@ Dùng máy chung thì nhớ bấm **Đăng xuất**.
 4. Firestore → Data → tạo bộ sưu tập `quan_tri`, Document ID = User UID ở bước 2.
 5. Project settings → thêm ứng dụng Web → chép `apiKey`, `projectId` vào `firebase` trong `data/config.js`.
 
+**Đổi mật khẩu:** đăng nhập `quan-tri/`, kéo xuống mục "Đổi mật khẩu".
+
 **Quên mật khẩu:** Firebase Console → Authentication → Users → xóa tài khoản cũ, tạo lại như bước 2, rồi thêm UID mới vào `quan_tri` (bước 4) và xóa UID cũ. Địa chỉ `admin@…` không nhận được thư đặt lại mật khẩu. Không ghi mật khẩu vào repo.

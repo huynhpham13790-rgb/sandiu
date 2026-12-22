@@ -36,6 +36,12 @@ export default function posts(SD) {
     </form>
     <div class="card" style="margin-top:22px"><h2>Bài đã đăng</h2><p id="ad-list-msg" class="ad-msg" role="status"></p><ul id="ad-list" class="ad-list"></ul>
       <button type="button" class="btn btn-line" id="ad-more" hidden>Xem thêm</button></div>
+    <form id="ad-pw" class="card ad-form ad-narrow" style="margin-top:22px"><h2>Đổi mật khẩu</h2>
+      <label for="ad-pw-old">Mật khẩu hiện tại</label><input id="ad-pw-old" type="password" autocomplete="current-password" required>
+      <label for="ad-pw-new">Mật khẩu mới <small>(ít nhất 8 ký tự)</small></label><input id="ad-pw-new" type="password" autocomplete="new-password" minlength="8" required>
+      <label for="ad-pw-again">Nhập lại mật khẩu mới</label><input id="ad-pw-again" type="password" autocomplete="new-password" required>
+      <button type="submit" class="btn btn-line">Đổi mật khẩu</button><p id="ad-pw-msg" class="ad-msg" role="status"></p>
+    </form>
   </div></div></section>`
   }];
 }

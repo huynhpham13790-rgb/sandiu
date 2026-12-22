@@ -50,6 +50,7 @@
     var m = String(e && e.message || e);
     if (m === "MANG") return "Không kết nối được. Kiểm tra mạng rồi thử lại.";
     if (/INVALID_LOGIN_CREDENTIALS|INVALID_PASSWORD|EMAIL_NOT_FOUND|INVALID_EMAIL/.test(m)) return "Sai tên đăng nhập hoặc mật khẩu.";
+    if (/WEAK_PASSWORD|PASSWORD_DOES_NOT_MEET/.test(m)) return "Mật khẩu mới quá yếu. Hãy đặt dài hơn.";
     if (/TOO_MANY_ATTEMPTS/.test(m)) return "Nhập sai quá nhiều lần. Chờ ít phút rồi thử lại.";
     if (/USER_DISABLED/.test(m)) return "Tài khoản này đã bị khóa.";
     if (m === "KHONG_QUYEN") return "Tài khoản này chưa được cấp quyền đăng bài.";
@@ -93,6 +94,15 @@
     try { await call(key(base("db") + "/" + root() + "/quan_tri/" + j.localId), { headers: { Authorization: "Bearer " + j.idToken } }); }
     catch (e) { throw e.status === 404 || e.status === 403 ? new Error("KHONG_QUYEN") : e; }
     save({ id: j.idToken, refresh: j.refreshToken, uid: j.localId, email: j.email, exp: Date.now() + Number(j.expiresIn) * 1000 });
+  };
+
+  /* Đổi mật khẩu: phải nhập đúng mật khẩu cũ; đổi xong các phiên ở máy khác hết hiệu lực khi tới hạn gia hạn */
+  C.changePassword = async function (oldPass, newPass) {
+    if (!S) throw new Error("HET_PHIEN");
+    var email = S.email;
+    await C.login(email, oldPass);
+    await post(key(base("auth") + "/accounts:update"), { idToken: S.id, password: newPass, returnSecureToken: true });
+    await C.login(email, newPass);
   };
 
   /* ---------- Đăng / xóa (bài và ảnh đi cùng một lần ghi: hoặc xong hết, hoặc không gì cả) ---------- */

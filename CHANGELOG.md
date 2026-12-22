@@ -2,7 +2,7 @@
 
 ## [2.5.0] — 2026-12-22
 ### Thêm
-- **Bài viết**: trang `bai-viet/`, mục "Bài viết mới" ở trang chủ, và trang quản trị `quan-tri/` để một admin đăng, xóa bài (REQ-18, ADR-009). Bài lưu ở Firebase gói miễn phí; video dán link YouTube.
+- **Bài viết**: trang `bai-viet/`, mục "Bài viết mới" ở trang chủ, và trang quản trị `quan-tri/` để một admin đăng, xóa bài, đổi mật khẩu (REQ-18, ADR-009). Bài lưu ở Firebase gói miễn phí; video dán link YouTube.
 
 ## [2.4.0] — 2026-12-22
 ### Thay đổi

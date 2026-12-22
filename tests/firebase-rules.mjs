@@ -34,4 +34,7 @@ T("không liệt kê được danh sách admin",(await J(`${F}/${ROOT}/quan_tri`
 T("không sửa đè bài cũ",await J(`${F}/${ROOT}/bai/${id}`,"PATCH",{fields:C.encode(base)},tk).then(r=>r.s)===403);
 C.user().exp=0; await C.remove(g); T("phiên cũ tự gia hạn rồi xóa bài",await G.get(id).then(()=>0,e=>e.status===404));
 T("ảnh cũng bị xóa",(await J(`${F}/${ROOT}/anh/${id}-5`,"GET")).s===404);
+await C.changePassword("sai",pw+"-moi").then(()=>T("đổi mật khẩu khi sai mật khẩu cũ",0),()=>T("sai mật khẩu cũ thì không đổi được",1));
+await C.changePassword(pw,pw+"-moi"); const N=mk();
+T("mật khẩu cũ hết dùng được",await N.login(ADM,pw).then(()=>0,()=>1)); await N.login(ADM,pw+"-moi"); T("đăng nhập bằng mật khẩu mới",!!N.user());
 console.log(bad?"CÓ LỖI "+bad:"TẤT CẢ ĐẠT");process.exit(bad?1:0);
