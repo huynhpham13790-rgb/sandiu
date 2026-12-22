@@ -13,7 +13,7 @@ const adm=await up(ADM), out=await up(LA);
 await J(`${F}/${ROOT}/quan_tri/${adm.localId}`,"PATCH",{fields:{}},"owner");
 const C=mk();
 await C.login(LA,pw).then(()=>T("người lạ đăng nhập bị từ chối",0),e=>T("người lạ bị từ chối: "+C.message(e),e.message==="KHONG_QUYEN"));
-await C.login(ADM,"sai").then(()=>T("sai mk",0),e=>T("sai mật khẩu: "+C.message(e),/Sai email/.test(C.message(e))));
+await C.login(ADM,"sai").then(()=>T("sai mk",0),e=>T("sai mật khẩu: "+C.message(e),/Sai tên đăng nhập/.test(C.message(e))));
 await C.login(ADM,pw); T("admin đăng nhập",!!C.user());
 const img="data:image/jpeg;base64,"+"A".repeat(550000);
 const p={tieuDe:"Thử <b>",noiDung:"a\n\nb",tacGia:"",youtube:"U30dji4nHjM",thumb:"data:image/jpeg;base64,AAAA"};

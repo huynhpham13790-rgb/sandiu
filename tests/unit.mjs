@@ -42,6 +42,9 @@ test("REQ-18 nhận mọi dạng link YouTube, từ chối link lạ", () => {
   for (const u of [id, "https://youtu.be/" + id + "?si=abc", "https://www.youtube.com/watch?v=" + id + "&t=5s", "https://m.youtube.com/watch?app=desktop&v=" + id, "youtube.com/shorts/" + id, "https://www.youtube.com/live/" + id, "https://www.youtube-nocookie.com/embed/" + id]) eq(Y(u), id, u);
   for (const u of ["", "https://example.com/watch?v=" + id, "javascript:alert(1)", "https://youtu.be/ngan", "https://youtu.be/" + id + "xx", "https://evil.com/?u=youtu.be/" + id]) eq(Y(u), "", u);
 });
+test("REQ-18 tên đăng nhập ngắn được ghép thành email nội bộ", () => {
+  eq(SD.cloud.loginEmail(" Admin "), "admin@vanhoasoongco.github.io"); eq(SD.cloud.loginEmail("a@b.vn"), "a@b.vn"); eq(SD.cloud.loginEmail(""), "");
+});
 test("REQ-18 chỉ nhận ảnh dạng data URL sạch", () => {
   ok(SD.cloud.isImage("data:image/jpeg;base64,AAAA")); ok(!SD.cloud.isImage('data:image/jpeg;base64,A" onerror="x')); ok(!SD.cloud.isImage("data:image/svg+xml;base64,AAAA")); ok(!SD.cloud.isImage("https://a.b/c.jpg"));
 });

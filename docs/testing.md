@@ -47,7 +47,7 @@ nên không còn chèn được file thử. Logic thời gian vẫn được ki�
 ## Kết quả lần chạy gần nhất (2026-12-22, v2.5.0, Chrome trên Linux; các dòng TC-M là từ bản trước)
 | Bộ | Kết quả |
 |---|---|
-| `npm test` | dựng 32 trang; 20 + 50 + 10 + 23 ca — đạt hết |
+| `npm test` | dựng 32 trang; 20 + 51 + 10 + 23 ca — đạt hết |
 | Chặn máy chủ nền bản đồ (OSM, CARTO) | 0 ô nền tải được, bản đồ vẫn hiện nhờ nền dự phòng |
 | `tests/e2e.html` tại máy | 43/43 đạt (bản nối bộ giả lập Firebase); địa chỉ mới bản 2.4.0: 40/40 |
 | Đo tràn ngang trang chủ ở 1280 → 2560px (11 độ rộng) | Không tràn |

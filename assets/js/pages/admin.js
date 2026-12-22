@@ -8,7 +8,7 @@
   function show() {
     var u = C.user(), on = C.ready();
     $("#ad-off").hidden = on; login.hidden = !on || !!u; panel.hidden = !on || !u;
-    if (on && u) { $("#ad-who").textContent = u.email; refresh(); }
+    if (on && u) { $("#ad-who").textContent = String(u.email).replace(/@vanhoasoongco\.github\.io$/, ""); refresh(); }
   }
   function failed(e, el) { say(el, C.message(e), true); if (!C.user()) { show(); say($("#ad-login-msg"), C.message(e), true); } }
 

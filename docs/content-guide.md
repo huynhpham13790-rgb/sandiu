@@ -95,9 +95,9 @@ Dùng máy chung thì nhớ bấm **Đăng xuất**.
 
 **Cài đặt Firebase (làm một lần):**
 1. https://console.firebase.google.com → tạo dự án, tắt Google Analytics, giữ gói **Spark** (không gắn thẻ).
-2. Authentication → Sign-in method → bật **Email/Password**. Users → **Add user**: nhập email, mật khẩu admin; sao chép **User UID**.
+2. Authentication → Sign-in method → bật **Email/Password**. Users → **Add user**: nhập `admin@vanhoasoongco.github.io` (trên web chỉ cần gõ `admin`) và mật khẩu mạnh; sao chép **User UID**.
 3. Firestore Database → tạo cơ sở dữ liệu ở chế độ production. Rules → dán `firebase/firestore.rules` → **Publish**.
 4. Firestore → Data → tạo bộ sưu tập `quan_tri`, Document ID = User UID ở bước 2.
 5. Project settings → thêm ứng dụng Web → chép `apiKey`, `projectId` vào `firebase` trong `data/config.js`.
 
-**Quên mật khẩu:** Firebase Console → Authentication → Users → đặt lại. Không ghi mật khẩu vào repo.
+**Quên mật khẩu:** Firebase Console → Authentication → Users → xóa tài khoản cũ, tạo lại như bước 2, rồi thêm UID mới vào `quan_tri` (bước 4) và xóa UID cũ. Địa chỉ `admin@…` không nhận được thư đặt lại mật khẩu. Không ghi mật khẩu vào repo.

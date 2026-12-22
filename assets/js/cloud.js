@@ -19,6 +19,8 @@
     var m = s.match(/^(?:https?:\/\/)?(?:www\.|m\.|music\.)?(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|live\/|embed\/))([A-Za-z0-9_-]{11})(?![A-Za-z0-9_-])/i);
     return m ? m[1] : "";
   };
+  /* Cho đăng nhập bằng tên ngắn: "admin" → "admin@vanhoasoongco.github.io" (Firebase bắt buộc dạng email; địa chỉ này không nhận thư) */
+  C.loginEmail = function (s) { s = String(s || "").trim().toLowerCase(); return s && s.indexOf("@") < 0 ? s + "@vanhoasoongco.github.io" : s; };
   C.isImage = function (s) { return /^data:image\/(jpeg|webp|png);base64,[A-Za-z0-9+\/=]+$/.test(String(s || "")); };
   C.encode = function (o) {
     var f = {};
@@ -47,7 +49,7 @@
   C.message = function (e) {
     var m = String(e && e.message || e);
     if (m === "MANG") return "Không kết nối được. Kiểm tra mạng rồi thử lại.";
-    if (/INVALID_LOGIN_CREDENTIALS|INVALID_PASSWORD|EMAIL_NOT_FOUND|INVALID_EMAIL/.test(m)) return "Sai email hoặc mật khẩu.";
+    if (/INVALID_LOGIN_CREDENTIALS|INVALID_PASSWORD|EMAIL_NOT_FOUND|INVALID_EMAIL/.test(m)) return "Sai tên đăng nhập hoặc mật khẩu.";
     if (/TOO_MANY_ATTEMPTS/.test(m)) return "Nhập sai quá nhiều lần. Chờ ít phút rồi thử lại.";
     if (/USER_DISABLED/.test(m)) return "Tài khoản này đã bị khóa.";
     if (m === "KHONG_QUYEN") return "Tài khoản này chưa được cấp quyền đăng bài.";
@@ -87,7 +89,7 @@
     return S.id;
   }
   C.login = async function (email, pass) {
-    var j = await post(key(base("auth") + "/accounts:signInWithPassword"), { email: email, password: pass, returnSecureToken: true });
+    var j = await post(key(base("auth") + "/accounts:signInWithPassword"), { email: C.loginEmail(email), password: pass, returnSecureToken: true });
     try { await call(key(base("db") + "/" + root() + "/quan_tri/" + j.localId), { headers: { Authorization: "Bearer " + j.idToken } }); }
     catch (e) { throw e.status === 404 || e.status === 403 ? new Error("KHONG_QUYEN") : e; }
     save({ id: j.idToken, refresh: j.refreshToken, uid: j.localId, email: j.email, exp: Date.now() + Number(j.expiresIn) * 1000 });

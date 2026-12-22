@@ -19,7 +19,7 @@ export default function posts(SD) {
     body: `<section class="band tight"><div class="wrap ad-wrap"><h1>Quản trị bài viết</h1>
   <div id="ad-off" class="notice warn" hidden>${icon("triangle-alert")}<div><p>Chưa kết nối Firebase. Xem hướng dẫn trong docs/content-guide.md, mục 11.</p></div></div>
   <form id="ad-login" class="card ad-form ad-narrow" hidden>
-    <label for="ad-email">Email</label><input id="ad-email" type="email" autocomplete="username" required>
+    <label for="ad-email">Tên đăng nhập</label><input id="ad-email" autocomplete="username" autocapitalize="none" spellcheck="false" required>
     <label for="ad-pass">Mật khẩu</label><input id="ad-pass" type="password" autocomplete="current-password" required>
     <button type="submit" class="btn btn-red">Đăng nhập</button><p id="ad-login-msg" class="ad-msg" role="status"></p>
   </form>
