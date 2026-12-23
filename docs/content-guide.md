@@ -7,10 +7,11 @@ Không cần biết lập trình: chỉ sửa các file trong thư mục `data/`
 > Giữ nguyên dấu ngoặc kép `"…"`, dấu phẩy cuối mỗi dòng, và dấu `{ }` `[ ]`. Sau khi sửa trên máy, chạy `npm test` để kiểm tra lỗi.
 
 ## 1. Gắn Google Form đóng góp
-Đã gắn sẵn biểu mẫu "Đóng góp tư liệu hát Soọng Cô Nam Hòa" (11 câu hỏi). Câu trả lời xem ở tab **Câu trả lời** của biểu mẫu
+Đang dùng biểu mẫu do nhóm tạo, "Đóng góp tư liệu hát Soọng Cô Nam Hòa" (11 câu hỏi, câu 8 là tải tệp lên). Câu trả lời xem ở tab **Câu trả lời** của biểu mẫu
 trong Google Forms của người tạo (có thể bấm "Liên kết với Trang tính" để ra bảng tính). Muốn đổi sang biểu mẫu khác:
 1. Vào forms.google.com → tạo biểu mẫu → bấm **Xuất bản** (chọn "Bất kỳ ai có đường liên kết").
-2. Bấm biểu tượng liên kết → sao chép link dạng `https://docs.google.com/forms/d/e/…/viewform` (không dùng link rút gọn forms.gle — không nhúng được).
+2. Bấm biểu tượng liên kết → sao chép link. Form **không** có câu "Tải tệp lên": dùng link `https://docs.google.com/forms/d/e/…/viewform`, form hiện ngay trong trang.
+   Form **có** câu "Tải tệp lên": dùng link rút gọn `https://forms.gle/…`, trang hiện nút mở form. Google bắt đăng nhập với loại này và chặn nhúng, nhúng vào thì khách thấy khung trống.
 3. Mở `data/config.js`, dán vào `googleFormUrl: "…"`. Kiểm thử `npm test` sẽ báo lỗi nếu link sai dạng.
 4. Không bật "Thu thập địa chỉ email" nếu không thật cần — người gửi là học sinh, bà con.
 

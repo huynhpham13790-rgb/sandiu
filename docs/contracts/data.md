@@ -11,7 +11,7 @@ trường `source` là mã trong `SD.sources`.
 |---|---|---|
 | `siteName`, `tagline` | chuỗi | Tên, khẩu hiệu |
 | `siteUrl` | URL https kết thúc `/` | Địa chỉ công khai, dùng cho QR |
-| `googleFormUrl` | chuỗi | Link Google Form (`…/viewform`) hoặc `forms.gle/…`; `""` = chưa cấu hình |
+| `googleFormUrl` | chuỗi | Link Google Form `…/viewform` (nhúng vào trang) hoặc `forms.gle/…` (nút mở thẻ mới); `""` = chưa cấu hình |
 | `firebase` | `{ apiKey, projectId }` | Nơi lưu bài viết (REQ-18, ADR-009); mã công khai, không phải mật khẩu; `""` = chưa kết nối |
 | `author` | chuỗi | Tên nhóm/trường (tùy chọn) |
 | `secondsPerLine` | số | Giây cho câu 7 chữ ở chế độ chạy lời theo nhịp |

@@ -232,7 +232,7 @@
       await open("hoi-dap/", "details");
       await t("REQ-07 trang hỏi đáp có các câu hỏi mở được", function () { ok($$("details").length >= 10, "số câu"); var d = $("details"); d.open = true; ok(d.open); });
       await open("dong-gop/", "h1");
-      await t("REQ-08 góc đóng góp: có biểu mẫu nhúng hoặc hướng dẫn cấu hình", function () { ok($("iframe.form-embed") || $("#form-missing") || $("a[href*='forms']"), "form"); });
+      await t("REQ-08 góc đóng góp: có biểu mẫu nhúng, nút mở biểu mẫu hoặc hướng dẫn cấu hình", function () { ok($("iframe.form-embed") || $("#form-missing") || $("#form-open a[href^='https://forms.gle/']"), "form"); });
       await open("hoc-lieu/", "#qr-target");
       await t("REQ-09 tạo mã QR; đổi trang đích → đường dẫn QR đổi theo; có 4 học liệu in", async function () {
         await until(function () { return $("#qr-box canvas"); }, 3000, "QR");

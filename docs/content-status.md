@@ -13,7 +13,7 @@
 | Bài "Hát khi hái chè" | Có video "Hát về cây chè" nhưng **chưa có lời** trong Kho làn điệu | Nhờ các ông, các bà chép lời – dịch nghĩa bài trong video | ⭐⭐ |
 | Từ điển | 30 mục: 20 có nguồn, **10 "suy luận"** (nghĩa suy từ đối chiếu lời ↔ dịch) | Nghệ nhân xác nhận 10 mục suy luận → đổi `status` thành `da-kiem-dinh` | ⭐⭐ |
 | Tọa độ bản đồ | 3 điểm có nguồn (trung tâm xã theo OSM, Bảo tàng, CLB Tam Thái — Đồng Hỷ); **3 điểm minh họa** (xóm Na Quán, Bờ Suối, Chí Son) | Đã tìm thấy vị trí nhà văn hóa xóm Na Quán và Chí Son trên Google Maps nhưng **chưa dùng** (cần người dùng tự mở Google Maps xác nhận). Bờ Suối: chưa tìm thấy. Vùng chè: có số liệu 183 ha (Báo TN 2023), chưa có tọa độ đồi chè | ⭐⭐ |
-| Google Form đóng góp | **Đã gắn** (11 câu hỏi, không thu thập email, ai có link đều gửi được) — câu trả lời xem ở Google Forms của chủ biểu mẫu | Định kỳ xem câu trả lời, đối chiếu với nghệ nhân rồi cập nhật dữ liệu | ✅ |
+| Google Form đóng góp | **Đã gắn** form mới của nhóm (11 câu hỏi; câu 8 tải tệp lên nên người gửi phải đăng nhập Google) — câu trả lời xem ở Google Forms của chủ biểu mẫu | Định kỳ xem câu trả lời, đối chiếu với nghệ nhân rồi cập nhật dữ liệu | ✅ |
 | Tên nhóm/trường | Trống | Điền `author` trong `data/config.js` (nếu muốn hiện) | ⭐ |
 | Ảnh nghệ nhân/trang phục | Có ảnh tập thể của nhóm; thẻ từng nghệ nhân vẫn dùng chữ viết tắt | Nếu trong ảnh có nghệ nhân trong danh sách, thầy chỉ giúp để gắn đúng người (khi được phép) | ⭐⭐ |
 

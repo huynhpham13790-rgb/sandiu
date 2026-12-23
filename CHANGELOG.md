@@ -1,5 +1,9 @@
 # Nhật ký thay đổi
 
+## [2.6.1] — 2026-12-23
+### Thay đổi
+- **Góc đóng góp** dùng Google Form mới của nhóm (REQ-08). Form có chỗ tải tệp nên Google bắt đăng nhập và chặn nhúng: trang hiện nút mở form ở thẻ mới, kèm lời dặn cần tài khoản Google.
+
 ## [2.6.0] — 2026-12-22
 ### Thêm
 - Trang quản trị có thêm mục **Thư viện video**: dán link YouTube để đăng, xóa video; hiện ở mục "Video mới đăng" đầu Thư viện video (REQ-18).

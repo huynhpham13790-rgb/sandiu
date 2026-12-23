@@ -47,3 +47,7 @@
   Xử lý theo hướng không phụ thuộc: nền vẽ sẵn từ dữ liệu OSM lưu trong web nằm dưới; bên trên thử OSM rồi CARTO. Đã thử bằng cách đổi tên miền nền thành `chan.invalid`.
 - **Ảnh có người bị chữ đè / cắt mặt** ở dải đầu trang quá rộng → từ 1000px ảnh chỉ chiếm nửa phải, mờ dần sang trái; mỗi ảnh có `focus`.
 - Đường dẫn `ghi-am/` giữ nguyên dù tab đổi tên "Thư viện video", để mã QR và liên kết cũ không hỏng.
+
+## 2026-12-23 — Đổi sang Google Form của nhóm (v2.6.1)
+- Form mới có câu "Tải tệp lên" → khách bị chuyển tới trang đăng nhập Google, trang này trả `X-Frame-Options: DENY` nên iframe trống.
+  Máy đã đăng nhập Google thì mở được, dễ tưởng là ổn. Chọn: dùng link `forms.gle` và nút mở thẻ mới. Bỏ câu tải tệp thì nhúng lại được.

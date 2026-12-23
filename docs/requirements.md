@@ -33,7 +33,7 @@
 | Mã | Yêu cầu | Tiêu chí chấp nhận |
 |---|---|---|
 | REQ-07 | **Trợ lý AI mini hỏi – đáp**: khung chat nhỏ nạp sẵn dữ liệu chuẩn về lịch sử, trang phục Sán Dìu, lời hát Nam Hòa | Trả lời từ kho tri thức có nguồn; hiểu câu hỏi không dấu; câu không có dữ liệu thì nói rõ "chưa có dữ liệu", không bịa |
-| REQ-08 | **Góc đóng góp cộng đồng**: nhúng Google Form để gửi bản ghi âm làn điệu mới, góp ý | Khi đã cấu hình link Form → nhúng iframe; khi chưa → hiện trạng thái "chưa cấu hình" rõ ràng + hướng dẫn |
+| REQ-08 | **Góc đóng góp cộng đồng**: Google Form để gửi bản ghi âm làn điệu mới, góp ý | Link `…/viewform` → nhúng iframe; link `forms.gle` (form đòi đăng nhập) → nút mở thẻ mới kèm lời dặn cần tài khoản Google; khi chưa → hiện trạng thái "chưa cấu hình" rõ ràng + hướng dẫn |
 | REQ-09 | **Khu vực QR Code & tải học liệu in ấn** | Sinh QR tới trang web (tải PNG); các phiếu in: lời hát, từ điển, phiếu trắc nghiệm, poster QR — đều sinh từ dữ liệu |
 
 ## 3. Yêu cầu phi chức năng

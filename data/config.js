@@ -8,8 +8,10 @@ SD.config = {
   tagline: "Nền tảng số bảo tồn, trao truyền và lan tỏa dân ca Sán Dìu Nam Hòa",
   /* Địa chỉ web công khai — dùng để tạo mã QR (REQ-09). */
   siteUrl: "https://vanhoasoongco.github.io/",
-  /* REQ-08: dán link Google Form (dạng https://docs.google.com/forms/d/e/.../viewform). Để "" nếu chưa có. */
-  googleFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfIuOJ0cKvA7LbkzIIT4D70gFqDMtAPHAG2o0a_aSZTXYuyCQ/viewform",
+  /* REQ-08: link Google Form. Dạng https://docs.google.com/forms/d/e/.../viewform → nhúng vào trang;
+   * dạng https://forms.gle/... → nút mở thẻ mới (bắt buộc dùng khi form có câu "Tải tệp lên", vì Google đòi đăng nhập
+   * và chặn nhúng). Để "" nếu chưa có. */
+  googleFormUrl: "https://forms.gle/R5dkLZPhjSLn79c79",
   /* REQ-18: nơi lưu bài viết (Firebase). Hai mã này là mã nhận dạng công khai, không phải mật khẩu (ADR-009).
    * Không đổi sang gói trả phí Blaze. Để "" thì mục Bài viết hiện "đang được chuẩn bị". */
   firebase: { apiKey: "AIzaSyDec17YP-WvTd3dDmJ3wR_hbfPjMcqvsOo", projectId: "vanhoasoongco" },

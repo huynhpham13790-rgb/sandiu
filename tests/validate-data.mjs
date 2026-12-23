@@ -17,9 +17,9 @@ const PAGE_OK = (l) => {
 console.log("\nKiểm tra dữ liệu data/*.js");
 
 test("config có siteUrl tuyệt đối kết thúc bằng /", () => ok(/^https:\/\/.+\/$/.test(SD.config.siteUrl)));
-test("REQ-08 googleFormUrl: để trống hoặc là link Google Form dạng /forms/d/e/…/viewform (nhúng được)", () => {
+test("REQ-08 googleFormUrl: để trống, link …/viewform (nhúng) hoặc forms.gle (nút mở thẻ mới)", () => {
   const u = SD.config.googleFormUrl;
-  ok(u === "" || /^https:\/\/docs\.google\.com\/forms\/d\/e\/[A-Za-z0-9_-]+\/viewform$/.test(u), u);
+  ok(u === "" || /^https:\/\/(docs\.google\.com\/forms\/d\/e\/[A-Za-z0-9_-]+\/viewform|forms\.gle\/[A-Za-z0-9]+)$/.test(u), u);
 });
 test("mọi nguồn có title, publisher, url https", () => {
   for (const [id, s] of Object.entries(SD.sources)) ok(s.title && s.publisher && /^https:\/\//.test(s.url), "nguồn " + id);

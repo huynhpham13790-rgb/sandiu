@@ -13,7 +13,10 @@ function contribute(SD) {
     form = `<div class="card"><p style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><b>${icon("file-text")} Biểu mẫu đóng góp</b><a class="btn btn-line btn-sm" href="${esc(link.open)}" target="_blank" rel="noopener">Mở toàn màn hình ${icon("external-link")}</a></p>
       <iframe class="form-embed" src="${esc(link.embed)}" title="Biểu mẫu đóng góp Soọng Cô" loading="lazy">Đang tải…</iframe></div>`;
   } else if (link) {
-    form = `<div class="card" style="text-align:center"><p>Biểu mẫu đóng góp mở ở trang Google Forms.</p><a class="btn btn-red" href="${esc(link.open)}" target="_blank" rel="noopener">Mở biểu mẫu ${icon("external-link")}</a></div>`;
+    form = `<div class="card" id="form-open"><h2 style="font-size:24px">${icon("file-text")} Biểu mẫu đóng góp</h2>
+      <p>Gửi bản ghi âm, video, ảnh, lời hát, từ vựng hoặc góp ý cho trang web. Biểu mẫu mở ở thẻ mới, trên Google Biểu mẫu.</p>
+      <p><a class="btn btn-red" href="${esc(link.open)}" target="_blank" rel="noopener">Mở biểu mẫu ${icon("external-link")}</a></p>
+      <p class="small muted"><b>Cần đăng nhập tài khoản Google (Gmail)</b> vì biểu mẫu có chỗ tải tệp lên. Khi tải tệp, Google ghi lại tên, email và ảnh tài khoản của người gửi. Chưa có tài khoản thì nhờ con cháu hoặc thầy cô gửi giúp.</p></div>`;
   } else {
     form = `<div class="notice warn" id="form-missing">${icon("triangle-alert")}<div><p><b>Biểu mẫu chưa được cấu hình.</b> Ban quản trị cần tạo Google Form và dán đường link vào mục <code>googleFormUrl</code> trong file <code>data/config.js</code> (hướng dẫn trong <code>docs/content-guide.md</code>).</p></div></div>
       <div class="card" style="margin-top:18px"><h2 style="font-size:24px">Gợi ý các câu hỏi cho Google Form</h2><ol>
