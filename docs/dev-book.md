@@ -51,3 +51,7 @@
 ## 2026-12-23 — Đổi sang Google Form của nhóm (v2.6.1)
 - Form mới có câu "Tải tệp lên" → khách bị chuyển tới trang đăng nhập Google, trang này trả `X-Frame-Options: DENY` nên iframe trống.
   Máy đã đăng nhập Google thì mở được, dễ tưởng là ổn. Chọn: dùng link `forms.gle` và nút mở thẻ mới. Bỏ câu tải tệp thì nhúng lại được.
+
+## 2026-12-23 — Ảnh bìa trang chủ đã chỉnh sửa (v2.6.2)
+- Ảnh mới là bản chỉnh sửa của `nuong-che-2` (một người trong ảnh khác bản gốc, có dấu mờ của công cụ tạo ảnh). Đã báo chủ dự án, chủ dự án quyết định dùng.
+  Vì web giới thiệu ảnh là tư liệu thật nên chú thích ghi rõ "ảnh đã chỉnh sửa". Muốn quay lại: đổi `hero.src` về `nuong-che-2.webp` (1600×1200).

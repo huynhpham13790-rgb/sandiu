@@ -11,12 +11,12 @@
 window.SD = window.SD || {};
 SD.photos = {
   "hero": {
-    "src": "assets/img/photos/nuong-che-2.webp",
-    "srcSmall": "assets/img/photos/nuong-che-2-800.webp",
-    "w": 1600,
-    "h": 1200,
+    "src": "assets/img/photos/bia-trang-chu.webp",
+    "srcSmall": "assets/img/photos/bia-trang-chu-800.webp",
+    "w": 1151,
+    "h": 864,
     "alt": "Nghệ nhân và học sinh mặc trang phục Sán Dìu vẫy chào giữa nương chè",
-    "caption": "Nghệ nhân và học sinh trên nương chè",
+    "caption": "Nghệ nhân và học sinh trên nương chè (ảnh đã chỉnh sửa)",
     "author": "Nhóm dự án Soọng Cô Nam Hòa",
     "own": true,
     "focus": 72

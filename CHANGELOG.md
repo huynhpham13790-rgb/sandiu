@@ -1,5 +1,9 @@
 # Nhật ký thay đổi
 
+## [2.6.2] — 2026-12-23
+### Thay đổi
+- Ảnh bìa trang chủ: dùng ảnh chủ dự án gửi 23/12 (`bia-trang-chu.webp`, 1151px). Ảnh đã qua chỉnh sửa nên chú thích ghi "ảnh đã chỉnh sửa" (REQ-16). Ảnh gốc `nuong-che-2.webp` vẫn giữ trong kho.
+
 ## [2.6.1] — 2026-12-23
 ### Thay đổi
 - **Góc đóng góp** dùng Google Form mới của nhóm (REQ-08). Form có chỗ tải tệp nên Google bắt đăng nhập và chặn nhúng: trang hiện nút mở form ở thẻ mới, kèm lời dặn cần tài khoản Google.

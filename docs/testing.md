@@ -44,7 +44,7 @@ nên không còn chèn được file thử. Logic thời gian vẫn được ki�
 | TC-M09 | REQ-15 | Xem trang chủ, bài hát, thư viện video ở 390px, 1440px, 2560px | Không bỏ trống hai bên, không tràn ngang, chữ đọc rõ |
 | TC-M10 | REQ-16 | Bấm phát 3 video của nhóm và 3 video YouTube ở Thư viện video | Video phát được; chú thích ảnh ghi đúng tác giả, giấy phép |
 
-## Kết quả lần chạy gần nhất (2026-12-23, v2.6.1, Chrome trên Linux; các dòng TC-M là từ bản trước)
+## Kết quả lần chạy gần nhất (2026-12-23, v2.6.2, Chrome trên Linux; các dòng TC-M là từ bản trước)
 | Bộ | Kết quả |
 |---|---|
 | `npm test` | dựng 32 trang; 20 + 51 + 10 + 23 ca — đạt hết |
