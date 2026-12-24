@@ -51,7 +51,7 @@ test("mỗi câu hát có phiên âm + dịch nghĩa; mốc t (nếu có) tăng 
   }
 });
 test("media (nếu có) trỏ vào thư mục media/ với loại audio|video", () => {
-  for (const s of SD.songs) if (s.media) ok(["audio", "video"].includes(s.media.type) && /^media\//.test(s.media.src), s.id);
+  for (const s of SD.songs) if (s.media) ok(["audio", "video"].includes(s.media.type) && /^media\//.test(s.media.src) && fs.existsSync(ROOT + "/" + s.media.src) && s.media.credit, s.id);
 });
 test("cặp đối đáp trỏ tới bài có ≥ 2 phần", () => {
   for (const id of SD.dialoguePairs) { const s = SD.songs.find((x) => x.id === id); ok(s && s.parts.length >= 2, id); }
@@ -114,6 +114,7 @@ test("REQ-17 nghệ nhân: id duy nhất, có tên, vai trò, nguồn hợp lệ
   for (const a of SD.artisans) {
     ok(a.name && a.role && a.facts && a.facts.length, a.id);
     ok(a.source.length && a.source.every(srcOk) && STATUS.includes(a.status), "nguồn: " + a.id);
+    if (a.photo) ok(/^assets\/img\/artisans\/[a-z-]+\.webp$/.test(a.photo.src) && fs.existsSync(ROOT + "/" + a.photo.src) && a.photo.credit && (!a.photo.source || srcOk(a.photo.source)), "ảnh: " + a.id);
     for (const sid of a.songs || []) ok(SD.songs.some((s) => s.id === sid), "bài: " + sid);
   }
 });

@@ -1,5 +1,15 @@
 # Nhật ký thay đổi
 
+## [2.7.0] — 2026-12-24
+### Thêm
+- **Giọng hát thật khớp lời** cho "Hát ca ngợi Việt Nam" và "Hát mừng nhà mới" (khách hát, rồi chủ nhà đáp): lời sáng theo từng câu (REQ-03).
+- **Ảnh chân dung 4 nghệ nhân** ở trang chủ và Kho nghệ nhân, có ghi nguồn (REQ-17, ADR-010).
+### Thay đổi
+- Tên nghệ nhân **Vi Thị Tranh** (trước ghi "Chanh" theo Cổng thông tin xã).
+- "Hát mừng nhà mới" chuyển sang nhóm **Nam Hòa** theo bản ghi; ghi chú bài vẫn nêu nguồn phần chữ.
+- Trang Nguồn nói rõ ảnh bìa trang chủ là ảnh đã qua chỉnh sửa.
+- Máy chủ xem thử `scripts/serve.mjs` hỗ trợ tua âm thanh, video.
+
 ## [2.6.2] — 2026-12-23
 ### Thay đổi
 - Ảnh bìa trang chủ: dùng ảnh chủ dự án gửi 23/12 (`bia-trang-chu.webp`, 1151px). Ảnh đã qua chỉnh sửa nên chú thích ghi "ảnh đã chỉnh sửa" (REQ-16). Ảnh gốc `nuong-che-2.webp` vẫn giữ trong kho.

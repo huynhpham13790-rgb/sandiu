@@ -1,7 +1,7 @@
-// REQ-17 — Kho nghệ nhân: tiểu sử từ nguồn công bố (không đăng ảnh chân dung khi chưa được phép — ADR-005).
+// REQ-17 — Kho nghệ nhân: tiểu sử từ nguồn công bố, ảnh chân dung ghi nguồn (ADR-010).
 import { esc, icon, breadcrumbs, sourceLine, badge, photo, credit } from "../lib/site.mjs";
 import { pick } from "./parts.mjs";
-import { initials } from "./home.mjs";
+import { portrait } from "./home.mjs";
 
 export default function artisans(SD) {
   const R = "../";
@@ -18,7 +18,7 @@ export default function artisans(SD) {
   <div class="grid g2">${list.map((a) => {
     const songs = (a.songs || []).map((id) => SD.songs.find((s) => s.id === id)).filter(Boolean);
     return `<article class="card artisan" id="${a.id}">
-      <div class="mono" aria-hidden="true">${esc(initials(a.name))}</div>
+      <div class="pic">${portrait(a, R)}${a.photo ? `<p class="pic-credit">Ảnh: ${a.photo.source ? `<a href="${esc(SD.sources[a.photo.source].url)}" target="_blank" rel="noopener">${esc(a.photo.credit)}</a>` : esc(a.photo.credit)}</p>` : ""}</div>
       <div><h2 style="font-size:26px;margin-bottom:2px">${esc(a.name)}</h2><div class="role">${esc(a.role)}</div>
       <div class="place">${icon("map-pin")} ${esc(a.place)}${a.born ? ` · sinh năm ${a.born}` : ""}</div>
       <ul>${a.facts.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
@@ -26,15 +26,15 @@ export default function artisans(SD) {
       ${songs.length ? `<p>${icon("music")} Bài đã có lời: ${songs.map((s) => `<a href="${R}bai-hat/${s.id}/">${esc(s.title)}</a>`).join(", ")}</p>` : ""}
       ${badge(SD, a.status)}${sourceLine(SD, a.source)}</div></article>`;
   }).join("")}</div>
-  <div class="notice info" style="margin-top:28px">${icon("info")}<div><p>Ảnh chân dung nghệ nhân chỉ được đăng khi có sự đồng ý của nghệ nhân và người chụp. Thầy cô, các em có thể chụp ảnh, ghi âm nghệ nhân (khi được phép) và <a href="${R}dong-gop/">gửi cho dự án</a>. Thông tin chưa thống nhất giữa các nguồn được ghi rõ để cùng xác minh.</p></div></div>
+  <div class="notice info" style="margin-top:28px">${icon("info")}<div><p>Ảnh nghệ nhân có ghi nguồn dưới mỗi ảnh; nghệ nhân, gia đình hoặc người chụp muốn đổi hay gỡ ảnh, mời nhắn cho nhóm. Thầy cô, các em có thể chụp ảnh, ghi âm nghệ nhân (khi được phép) và <a href="${R}dong-gop/">gửi cho dự án</a>. Thông tin chưa thống nhất giữa các nguồn được ghi rõ để cùng xác minh.</p></div></div>
 </div></section>`;
   return [{
     path: "nghe-nhan/", title: "Nghệ nhân hát Soọng Cô ở Nam Hòa",
-    description: "Nghệ nhân Soọng Cô xã Nam Hòa, Thái Nguyên: Trịnh Ngọc Thông, Miêu Thị Nguyệt, Vi Thị Chanh, Hoàng Văn Phúc — tiểu sử, đóng góp và nguồn tư liệu.",
+    description: "Nghệ nhân Soọng Cô xã Nam Hòa, Thái Nguyên: Trịnh Ngọc Thông, Miêu Thị Nguyệt, Vi Thị Tranh, Hoàng Văn Phúc — tiểu sử, đóng góp và nguồn tư liệu.",
     body, crumbs,
     jsonld: list.map((a) => ({
       "@context": "https://schema.org", "@type": "Person", name: a.name, birthDate: a.born ? String(a.born) : undefined,
-      jobTitle: a.role, homeLocation: { "@type": "Place", name: a.place + ", tỉnh Thái Nguyên" },
+      jobTitle: a.role, image: a.photo ? SD.config.siteUrl + a.photo.src : undefined, homeLocation: { "@type": "Place", name: a.place + ", tỉnh Thái Nguyên" },
       knowsAbout: "Hát Soọng Cô (dân ca Sán Dìu)", subjectOf: [].concat(a.source).map((id) => ({ "@type": "CreativeWork", url: SD.sources[id].url, name: SD.sources[id].title }))
     }))
   }];

@@ -105,11 +105,11 @@ export function themeChips(SD, R, current) {
 }
 export function songCard(SD, s, R) {
   const t = SD.themes.find((x) => x.id === s.theme);
-  const hasVideo = (SD.videos || []).some((v) => v.song === s.id);
+  const hasVideo = !!s.media || (SD.videos || []).some((v) => v.song === s.id);
   const img = s.photo && SD.photos[s.photo];
   return `<a class="scard" href="${R}bai-hat/${s.id}/" data-title="${esc(SD.util.fold(s.title + " " + s.parts[0].lines[0].pa))}">
     <div class="thumb${img ? " has-img" : ""}">${img ? photo(SD, s.photo, { rel: R, sizes: "112px" }) : ""}${icon(t ? t.icon : "music")}</div>
     <div class="body"><h3>${esc(s.title)}</h3><p class="first">“${esc(s.parts[0].lines[0].pa)}…”</p>
       <div class="row">${s.isNamHoa ? `<span class="badge red">${icon("map-pin")} Nam Hòa</span>` : `<span class="badge info">${esc(regionOf(s).name)}</span>`}
-      ${hasVideo ? `<span class="badge ok">${icon("video")} Có bản ghi</span>` : ""}<span class="badge info">${SD.util.songLines(s).length} câu</span></div></div></a>`;
+      ${hasVideo ? `<span class="badge ok">${icon(s.media ? "headphones" : "video")} Có bản ghi</span>` : ""}<span class="badge info">${SD.util.songLines(s).length} câu</span></div></div></a>`;
 }

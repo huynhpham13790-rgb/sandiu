@@ -30,13 +30,13 @@ SD.songs = [
     context: "Bài lời mới theo làn điệu Soọng cô do nghệ nhân Trịnh Ngọc Thông (xóm Na Quán) hát, ca ngợi đất nước giàu đẹp, hòa bình thống nhất. Theo ông, hiện nay có những lời ca mới được sáng tác để ca ngợi Đảng, Bác Hồ và cuộc sống lao động.",
     source: "S2",
     status: "nguon-cong-bo",
-    media: null,
+    media: { type: "audio", src: "media/ca-ngoi-viet-nam.mp3", credit: "nhóm dự án sưu tầm" },
     parts: [
       { label: "", lines: [
-        { sd: "唱條[聲]歌賀[越]南", sdStatus: "suy-luan", pa: "Sọng theo sếnh cô hồ Súi Nam", vn: "Hát một bài ca ngợi Việt Nam" },
-        { sd: "[越]南[南雅和唱鄉]", sdStatus: "suy-luan", pa: "Súi Nam nam ngữ hồ sọng hang", vn: "Việt Nam giàu đẹp rộng bao la" },
-        { sd: "打得[完]鬼美賊[走]", sdStatus: "suy-luan", pa: "Tá tách vàn cúi my sạch chói", vn: "Đánh cho Mỹ cút, ngụy chào thua" },
-        { sd: "[完]鬼美賊[和唱鄉]", sdStatus: "suy-luan", pa: "Vàn cúi my sạch, hồ sọng hang", vn: "Hòa bình thống nhất chung nước nhà" }
+        { sd: "唱條[聲]歌賀[越]南", sdStatus: "suy-luan", pa: "Sọng theo sếnh cô hồ Súi Nam", vn: "Hát một bài ca ngợi Việt Nam", t: 0 },
+        { sd: "[越]南[南雅和唱鄉]", sdStatus: "suy-luan", pa: "Súi Nam nam ngữ hồ sọng hang", vn: "Việt Nam giàu đẹp rộng bao la", t: 11.1 },
+        { sd: "打得[完]鬼美賊[走]", sdStatus: "suy-luan", pa: "Tá tách vàn cúi my sạch chói", vn: "Đánh cho Mỹ cút, ngụy chào thua", t: 19.3 },
+        { sd: "[完]鬼美賊[和唱鄉]", sdStatus: "suy-luan", pa: "Vàn cúi my sạch, hồ sọng hang", vn: "Hòa bình thống nhất chung nước nhà", t: 25.95 }
       ] }
     ]
   },
@@ -44,26 +44,26 @@ SD.songs = [
     id: "mung-nha-moi",
     title: "Hát mừng nhà mới (khách hát – chủ đáp)",
     theme: "que-huong",
-    region: "Lục Ngạn, Bắc Giang",
-    isNamHoa: false,
-    performer: "Tư liệu chép tay của nghệ nhân Phan Văn Minh (thôn Đồng Tuấn, xã Thanh Hải)",
+    region: "Xã Nam Hòa, Thái Nguyên",
+    isNamHoa: true,
+    performer: "Bản ghi giọng hát ở Nam Hòa, nhóm dự án sưu tầm",
     context: "Lời khách hát chúc mừng gia chủ khi lên nhà mới và lời chủ nhà đáp lại — ví dụ tiêu biểu cho kết cấu đối đáp của Soọng cô.",
     source: "S5",
     status: "nguon-cong-bo",
-    note: "Giữ nguyên văn nguồn; chữ \"hpp\" ở câu 2 lời chủ nhà có thể là lỗi in ấn — cần nghệ nhân hiệu đính. Đã sửa lỗi gõ ở lời dịch: \"thảra\" → \"thả ra\".",
-    media: null,
+    note: "Giọng hát trong bản ghi là của Nam Hòa. Phần chữ (phiên âm, dịch nghĩa) lấy từ bài nghiên cứu in lời này theo tư liệu chép tay của nghệ nhân Phan Văn Minh, Lục Ngạn. Giữ nguyên văn nguồn; chữ \"hpp\" ở câu 2 lời chủ nhà có thể là lỗi in ấn — cần nghệ nhân hiệu đính. Đã sửa lỗi gõ ở lời dịch: \"thảra\" → \"thả ra\".",
+    media: { type: "audio", src: "media/mung-nha-moi.mp3", credit: "giọng hát Nam Hòa, nhóm dự án sưu tầm" },
     parts: [
       { label: "Khách hát mừng", lines: [
-        { sd: "唱條[情]歌賀主家", sdStatus: "suy-luan", pa: "Sọng théo sềnh cô, hô chúy ca", vn: "Hát khúc tình ca mừng chủ nhà" },
-        { sd: "主家起屋似龍牙", sdStatus: "suy-luan", pa: "Chúy ca hí ốc, xỵ lồng ngà", vn: "Gia chủ dựng xây như rang rông" },
-        { sd: "一年起屋千年[住]", sdStatus: "suy-luan", pa: "Ít nèn hí ốc, sen nèn suy", vn: "Một năm làm nhà ngàn năm ở" },
-        { sd: "千年萬代保平家", sdStatus: "suy-luan", pa: "Sen nèn man dzọi báo phềnh ca", vn: "Ngàn năm vạn đời được bình an" }
+        { sd: "唱條[情]歌賀主家", sdStatus: "suy-luan", pa: "Sọng théo sềnh cô, hô chúy ca", vn: "Hát khúc tình ca mừng chủ nhà", t: 0 },
+        { sd: "主家起屋似龍牙", sdStatus: "suy-luan", pa: "Chúy ca hí ốc, xỵ lồng ngà", vn: "Gia chủ dựng xây như rang rông", t: 7.65 },
+        { sd: "一年起屋千年[住]", sdStatus: "suy-luan", pa: "Ít nèn hí ốc, sen nèn suy", vn: "Một năm làm nhà ngàn năm ở", t: 16.5 },
+        { sd: "千年萬代保平家", sdStatus: "suy-luan", pa: "Sen nèn man dzọi báo phềnh ca", vn: "Ngàn năm vạn đời được bình an", t: 22.25 }
       ] },
       { label: "Chủ nhà đáp", lines: [
-        { sd: "娘今賀喜郎賀喜", sdStatus: "suy-luan", pa: "Nhòng kim hô hí, lòng hô hí", vn: "Nàng vui chúc mừng, chàng chúc mừng" },
-        { sd: "齊家[賀]喜主人婆", sdStatus: "suy-luan", pa: "Xây ca hpp hí, chúy nhìn phồ", vn: "Cùng nhau chúc phúc bà chủ nhà" },
-        { sd: "賀喜主人大富貴", sdStatus: "suy-luan", pa: "Hô hí chúy nhìn, thai hu cụi", vn: "Phúc thọ an khang đại phú quý" },
-        { sd: "鵝鴨放出滿江[河]", sdStatus: "suy-luan", pa: "Ngô ắp vọng sút, mọn cong hồ", vn: "Gia cầm thả ra đầy ao nhà" }
+        { sd: "娘今賀喜郎賀喜", sdStatus: "suy-luan", pa: "Nhòng kim hô hí, lòng hô hí", vn: "Nàng vui chúc mừng, chàng chúc mừng", t: 29.5 },
+        { sd: "齊家[賀]喜主人婆", sdStatus: "suy-luan", pa: "Xây ca hpp hí, chúy nhìn phồ", vn: "Cùng nhau chúc phúc bà chủ nhà", t: 34.7 },
+        { sd: "賀喜主人大富貴", sdStatus: "suy-luan", pa: "Hô hí chúy nhìn, thai hu cụi", vn: "Phúc thọ an khang đại phú quý", t: 39.95 },
+        { sd: "鵝鴨放出滿江[河]", sdStatus: "suy-luan", pa: "Ngô ắp vọng sút, mọn cong hồ", vn: "Gia cầm thả ra đầy ao nhà", t: 46.3 }
       ] }
     ]
   },

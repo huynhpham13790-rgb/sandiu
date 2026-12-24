@@ -49,6 +49,7 @@ GitHub Actions dựng và đăng). JavaScript phía trình duyệt chỉ **gắn
 | Module | Đường dẫn | REQ | Ghi chú |
 |---|---|---|---|
 | Dữ liệu | `data/config.js`, `data/sources.js`, `data/songs.js`, `data/dictionary.js`, `data/quiz.js`, `data/places.js`, `data/knowledge.js`, `data/artisans.js`, `data/media.js` | REQ-11, REQ-16, REQ-17 | Hợp đồng: `docs/contracts/data.md` |
+| Ảnh nghệ nhân | `assets/img/artisans/` | REQ-17 | WebP vuông 360px, ghi nguồn trong `data/artisans.js` (ADR-010) |
 | Ảnh thật | `assets/img/photos/` | REQ-16 | WebP, ghi công trong `data/media.js` (ADR-005) |
 | Thư viện | `assets/vendor/leaflet/`, `assets/vendor/qrcode/`, `assets/vendor/lucide/` | REQ-06, REQ-09, REQ-15 | Leaflet 1.9.4 (BSD-2), qrcode-generator 2.0.4 (MIT), Lucide (ISC) |
 | Kiểm thử | `tests/validate-data.mjs`, `tests/unit.mjs`, `tests/check-site.mjs`, `tests/check-docs.mjs`, `tests/e2e.html` | REQ-13, REQ-14 | Xem `docs/testing.md` |

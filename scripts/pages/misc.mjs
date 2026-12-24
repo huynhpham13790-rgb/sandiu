@@ -78,7 +78,7 @@ function sources(SD) {
     ["Ảnh thật", photos.length, photos.filter((p) => p.own).length + " ảnh / khung hình của nhóm dự án · " + photos.filter((p) => !p.own).length + " ảnh giấy phép tự do"],
     ["Mục tri thức cho trợ lý", SD.knowledge.length, "Đều có nguồn"]
   ];
-  const body = `${hero(crumbs, "Minh bạch", "Nguồn tham khảo &amp; trạng thái nội dung", "Trang web chỉ dùng tư liệu đã công bố hoặc do nghệ nhân cung cấp, ảnh – video của nhóm dự án, ảnh có giấy phép tự do và video công khai. Không tự sáng tác lời tiếng Sán Dìu (chữ Hán ở cột chữ gốc là bản phục dựng có gắn nhãn, chờ nghệ nhân kiểm chứng), không dùng ảnh do AI tạo.", R)}
+  const body = `${hero(crumbs, "Minh bạch", "Nguồn tham khảo &amp; trạng thái nội dung", "Trang web chỉ dùng tư liệu đã công bố hoặc do nghệ nhân cung cấp, ảnh – video của nhóm dự án, ảnh có giấy phép tự do và video công khai. Không tự sáng tác lời tiếng Sán Dìu (chữ Hán ở cột chữ gốc là bản phục dựng có gắn nhãn, chờ nghệ nhân kiểm chứng), không dùng ảnh do AI tạo từ đầu; riêng ảnh bìa trang chủ là ảnh chụp đã qua chỉnh sửa.", R)}
 <section class="band tight"><div class="wrap" style="max-width:1080px">
   <div class="card"><h2 style="font-size:24px">Tình trạng dữ liệu</h2><div style="overflow-x:auto"><table class="table" id="status-table">${rows.map((r) => `<tr><td>${esc(r[0])}</td><td style="font-weight:800;color:var(--red)">${r[1]}</td><td class="small muted">${esc(r[2])}</td></tr>`).join("")}</table></div></div>
   <div class="card" style="margin-top:18px"><h2 style="font-size:24px">Nhãn trạng thái</h2>${Object.keys(SD.statusLabels).map((k) => `<p>${badge(SD, k)} ${esc(SD.statusLabels[k].hint)}</p>`).join("")}</div>

@@ -23,6 +23,13 @@ http.createServer((req, res) => {
   fs.readFile(file, (err, data) => {
     const send = (code, f, d) => { res.writeHead(code, { "Content-Type": TYPES[path.extname(f)] || "application/octet-stream", "Cache-Control": "no-store" }); res.end(d); };
     if (err) return fs.readFile(path.join(ROOT, "404.html"), (e2, d2) => send(404, "x.html", e2 ? "Không tìm thấy" : d2));
+    /* Range: trình duyệt cần để tua âm thanh, video (GitHub Pages có sẵn) */
+    const m = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range || "");
+    if (m && +m[1] < data.length) {
+      const a = +m[1], b = m[2] ? Math.min(+m[2], data.length - 1) : data.length - 1;
+      res.writeHead(206, { "Content-Type": TYPES[path.extname(file)] || "application/octet-stream", "Cache-Control": "no-store", "Accept-Ranges": "bytes", "Content-Range": `bytes ${a}-${b}/${data.length}` });
+      return res.end(data.subarray(a, b + 1));
+    }
     send(200, file, data);
   });
 }).listen(PORT, "127.0.0.1", () => console.log(`Đang chạy: http://localhost:${PORT}${BASE}  (kiểm thử: http://localhost:${PORT}${BASE}tests/e2e.html)`));

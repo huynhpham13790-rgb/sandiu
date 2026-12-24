@@ -55,3 +55,9 @@
 ## 2026-12-23 — Ảnh bìa trang chủ đã chỉnh sửa (v2.6.2)
 - Ảnh mới là bản chỉnh sửa của `nuong-che-2` (một người trong ảnh khác bản gốc, có dấu mờ của công cụ tạo ảnh). Đã báo chủ dự án, chủ dự án quyết định dùng.
   Vì web giới thiệu ảnh là tư liệu thật nên chú thích ghi rõ "ảnh đã chỉnh sửa". Muốn quay lại: đổi `hero.src` về `nuong-che-2.webp` (1600×1200).
+
+## 2026-12-24 — Bản ghi khớp lời, ảnh nghệ nhân (v2.7.0)
+- **Lấy mốc câu không cần nghe:** Whisper large-v3-turbo với `language=yue` (Quảng Đông) nhận ra âm Sán Dìu khá sát phiên âm; đặt `vi` thì chỉ ra câu rác.
+  Mốc cuối cùng = từ nhận được + chỗ bắt đầu tiếng trên dạng sóng, sai số ước chừng nửa giây. Muốn chính xác hơn dùng `tools/dong-bo-loi.html`.
+- Câu 2 "Hát mừng nhà mới" bắt đầu **giữa hơi** (người hát nối cuối câu 1 vào đầu câu 2), nên không thể chỉ dựa vào khoảng lặng.
+- Hai tệp khách/chủ ghép thành một `media/mung-nha-moi.mp3` vì mỗi bài chỉ có một `media`. MP3 mono 96 kbps, tăng 4 dB, đã xóa siêu dữ liệu.

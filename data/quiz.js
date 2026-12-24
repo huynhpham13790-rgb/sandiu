@@ -34,7 +34,7 @@ SD.quizCulture = [
     explain: "Khâu nhục — thịt lợn ba chỉ cả miếng lớn ướp gia vị, mật ong, hấp cách thủy.", source: "S6" },
   { q: "\"Săn su quả đào\" của phụ nữ Sán Dìu dùng để làm gì?", options: ["Đựng kim chỉ", "Đựng trầu têm sẵn", "Đựng tiền", "Treo trong nhà để thờ"], answer: 1,
     explain: "Là đồ trang sức đặc biệt dùng đựng trầu têm sẵn; nhà giàu làm bằng bạc.", source: "S6" },
-  { q: "Hiện nay (2025), ai là Chủ nhiệm Câu lạc bộ Soọng cô xóm Na Quán, xã Nam Hòa?", options: ["Nghệ nhân Trịnh Ngọc Thông", "Bà Miêu Thị Nguyệt", "Bà Vi Thị Chanh", "Ông Hoàng Văn Phúc"], answer: 0,
+  { q: "Hiện nay (2025), ai là Chủ nhiệm Câu lạc bộ Soọng cô xóm Na Quán, xã Nam Hòa?", options: ["Nghệ nhân Trịnh Ngọc Thông", "Bà Miêu Thị Nguyệt", "Bà Vi Thị Tranh", "Ông Hoàng Văn Phúc"], answer: 0,
     explain: "Ông Trịnh Ngọc Thông (sinh 1943). Bà Miêu Thị Nguyệt là Chủ nhiệm CLB Soọng cô xã Nam Hòa giai đoạn 2012–2016.", source: "S2" },
   { q: "Nghệ nhân Trịnh Ngọc Thông đã sưu tầm, dịch lại khoảng bao nhiêu bài Soọng cô viết bằng chữ Hán cổ?", options: ["Khoảng 50 bài", "Khoảng 500 bài", "Hơn 5.000 bài", "Hơn 50.000 bài"], answer: 2,
     explain: "Hơn 5.000 bài được ông sưu tầm, dịch lại, ghi chép tỉ mỉ vào sổ tay.", source: "S2" },

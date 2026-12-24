@@ -62,9 +62,9 @@ function songPage(SD, s, idx) {
         <li>Điệu: <b>${esc(theme.name)}</b></li>
         ${sevens ? "<li>Thể thơ: <b>Thất ngôn (7 chữ)</b></li>" : ""}
         <li>Địa phương: <b>${esc(s.region)}</b></li>
-        <li>${s.isNamHoa ? "Nghệ nhân" : "Tư liệu"}: <b>${esc(s.performer)}</b></li>
+        <li>${/^Nghệ nhân /.test(s.performer) ? "Người hát" : "Tư liệu"}: <b>${esc(s.performer)}</b></li>
       </ul>
-      <p style="display:flex;gap:6px;flex-wrap:wrap">${badge(SD, s.status)}${s.isNamHoa ? `<span class="badge red">${icon("map-pin")} Lời hát Nam Hòa</span>` : `<span class="badge info">Tư liệu vùng ${esc(region.name)}${region.sub ? " – " + esc(region.sub) : ""}</span>`}${vids.length ? `<span class="badge ok">${icon("video")} Có bản ghi thật</span>` : ""}</p>
+      <p style="display:flex;gap:6px;flex-wrap:wrap">${badge(SD, s.status)}${s.isNamHoa ? `<span class="badge red">${icon("map-pin")} Lời hát Nam Hòa</span>` : `<span class="badge info">Tư liệu vùng ${esc(region.name)}${region.sub ? " – " + esc(region.sub) : ""}</span>`}${media || vids.length ? `<span class="badge ok">${icon(media ? "headphones" : "video")} Có bản ghi thật</span>` : ""}</p>
     </header>
 
     <nav class="tabs" role="tablist" aria-label="Nội dung bài hát">
@@ -92,7 +92,7 @@ function songPage(SD, s, idx) {
     </section>
 
     <section class="tabpanel" id="ghi-am" role="tabpanel">
-      ${vids.length ? `<h2 class="sr">Bản ghi của bài này</h2><div class="grid g2">${vids.map((v) => ytFacade(v)).join("")}</div>` : `<div class="notice warn">${icon("triangle-alert")}<div><p><b>Chưa có bản ghi của chính bài này.</b> Nếu bạn có bản ghi âm/video nghệ nhân hát bài “${esc(s.title)}”, hãy <a href="${R}dong-gop/">gửi cho dự án</a>.</p></div></div>`}
+      ${vids.length ? `<h2 class="sr">Bản ghi của bài này</h2><div class="grid g2">${vids.map((v) => ytFacade(v)).join("")}</div>` : media ? `<div class="card"><h2 style="font-size:24px">${icon("headphones")} Bản ghi của bài này</h2><p>Nguồn bản ghi: ${esc(media.credit)}. Bấm Phát ở thanh dưới màn hình, lời sáng lên theo từng câu hát.</p><p><a class="btn btn-red" href="#hoc">Xem lời khi nghe ${icon("arrow-right")}</a></p></div>` : `<div class="notice warn">${icon("triangle-alert")}<div><p><b>Chưa có bản ghi của chính bài này.</b> Nếu bạn có bản ghi âm/video nghệ nhân hát bài “${esc(s.title)}”, hãy <a href="${R}dong-gop/">gửi cho dự án</a>.</p></div></div>`}
       ${related.length ? `<h3 style="margin-top:28px">Nghe giọng Soọng Cô thật cùng vùng</h3><div class="grid g2">${related.map((v) => `<div>${ytFacade(v)}<p class="small muted" style="margin-top:8px">${esc(v.title)} — ${esc(v.channel)}</p></div>`).join("")}</div>` : ""}
       <p style="margin-top:18px"><a class="link-arrow" href="${R}ghi-am/">Vào thư viện video ${icon("arrow-right")}</a></p>
     </section>
@@ -138,7 +138,7 @@ function songPage(SD, s, idx) {
 
   return {
     path: `bai-hat/${s.id}/`, title: `${s.title} — lời Soọng Cô 3 lớp`,
-    description: `Lời bài hát Soọng Cô “${s.title}” (${theme.name}, ${s.region}): phiên âm Sán Dìu, dịch nghĩa tiếng Việt, học từng câu${vids.length ? ", nghe bản ghi thật" : ""}. Mở đầu: “${lines[0].pa}”.`,
+    description: `Lời bài hát Soọng Cô “${s.title}” (${theme.name}, ${s.region}): phiên âm Sán Dìu, dịch nghĩa tiếng Việt, học từng câu${media || vids.length ? ", nghe bản ghi thật" : ""}. Mở đầu: “${lines[0].pa}”.`,
     body, crumbs, bodyClass: "has-pbar", mainClass: "lib", ogType: "article", priority: s.isNamHoa ? "0.9" : "0.6",
     scripts: ["assets/js/player.js"],
     inline: `<script type="application/json" id="song-data">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`,

@@ -133,7 +133,7 @@ ${vids.length ? `<section class="band cream"><div class="wrap">
   <div class="wrap">
     <div class="sec-head"><span class="eyebrow">Những người giữ lửa</span><h2>${ORNAMENT}<span>Nghệ nhân Soọng Cô Nam Hòa</span>${ORNAMENT}</h2></div>
     <div class="grid g4">${(SD.artisans || []).map((a) => `<a class="card" href="nghe-nhan/#${a.id}" style="text-decoration:none;color:inherit;text-align:center">
-      <div class="mono" style="margin:6px auto 16px" aria-hidden="true">${esc(initials(a.name))}</div>
+      ${portrait(a, "", "margin:6px auto 16px")}
       <h3 style="margin-bottom:4px">${esc(a.name)}</h3><p class="small muted" style="margin:0">${a.born ? "Sinh " + a.born + " · " : ""}${esc(a.place)}</p>
       <p class="small" style="color:var(--red);font-weight:600;margin:8px 0 0">${esc(a.role)}</p></a>`).join("")}</div>
   </div>
@@ -166,4 +166,8 @@ ${vids.length ? `<section class="band cream"><div class="wrap">
     }]
   }];
 }
+/* Ảnh chân dung nghệ nhân (ADR-010); chưa có ảnh thì hiện chữ viết tắt */
+export const portrait = (a, rel, style = "") => a.photo
+  ? `<div class="mono"${style ? ` style="${style}"` : ""}><img src="${rel}${a.photo.src}" alt="Chân dung ${esc(a.name)}" width="360" height="360" loading="lazy" decoding="async"></div>`
+  : `<div class="mono"${style ? ` style="${style}"` : ""} aria-hidden="true">${esc(initials(a.name))}</div>`;
 export function initials(name) { const w = name.split(" "); return (w[w.length - 2] || "")[0] + w[w.length - 1][0]; }

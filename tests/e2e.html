@@ -133,6 +133,8 @@
         ok(vis("#pbar"), "thanh phát"); eq(W.getComputedStyle($("#pbar")).position, "fixed", "vị trí thanh phát");
       });
       await t("REQ-03 bấm Phát → câu đang hát được tô sáng và chạy tiếp", async function () {
+        /* tắt tiếng: Chrome chỉ cho kịch bản tự phát khi không có tiếng */
+        eq(W.SD.currentPlayer.getMode(), "media", "bài có bản ghi"); W.SD.currentPlayer.media.muted = true;
         W.SD.currentPlayer.setRate(2); click("#pbar .b-play");
         await until(function () { return W.SD.currentPlayer.isPlaying(); }, 2000, "đang phát");
         await until(function () { return W.SD.currentPlayer.activeIndex >= 1; }, 8000, "sang câu 2");
@@ -177,7 +179,7 @@
       });
       await open("nghe-nhan/", ".artisan");
       await t("REQ-17 kho nghệ nhân: đủ thẻ, mỗi thẻ có liên kết tới bài báo nguồn", function () {
-        ok($$(".artisan").length >= 4, "số nghệ nhân"); ok($$(".artisan").every(function (a) { return a.querySelector("a[href^='https://'], a[href*='nguon/']"); }), "nguồn");
+        ok($$(".artisan").length >= 4, "số nghệ nhân"); eq($$(".artisan .mono img[alt]").length, 4, "ảnh chân dung"); ok($$(".artisan").every(function (a) { return a.querySelector("a[href^='https://'], a[href*='nguon/']"); }), "nguồn");
       });
 
       /* ---------- Từ điển ---------- */

@@ -44,7 +44,7 @@ nên không còn chèn được file thử. Logic thời gian vẫn được ki�
 | TC-M09 | REQ-15 | Xem trang chủ, bài hát, thư viện video ở 390px, 1440px, 2560px | Không bỏ trống hai bên, không tràn ngang, chữ đọc rõ |
 | TC-M10 | REQ-16 | Bấm phát 3 video của nhóm và 3 video YouTube ở Thư viện video | Video phát được; chú thích ảnh ghi đúng tác giả, giấy phép |
 
-## Kết quả lần chạy gần nhất (2026-12-23, v2.6.2, Chrome trên Linux; các dòng TC-M là từ bản trước)
+## Kết quả lần chạy gần nhất (2026-12-24, v2.7.0, Chrome trên Linux; các dòng TC-M là từ bản trước)
 | Bộ | Kết quả |
 |---|---|
 | `npm test` | dựng 32 trang; 20 + 51 + 10 + 23 ca — đạt hết |
@@ -56,5 +56,5 @@ nên không còn chèn được file thử. Logic thời gian vẫn được ki�
 | TC-M04 (giao diện công cụ sau khi đổi CSS) | Giao diện hiển thị đúng; chưa thao tác lại với file ghi âm thật |
 | TC-M07 (trên GitHub Pages, sau khi Actions đăng) | 38/38 đạt; liên kết cũ `#/lan-dieu/ca-ngoi-viet-nam` mở mới → chuyển đúng trang bài; trang 404 hiện đúng |
 | TC-M10 (phát video thật trên bản đăng) | Đạt với 1 video (bấm bằng chuột thật, video phát); các video khác mới kiểm tra nhúng được qua oEmbed |
-| TC-M03 | Không áp dụng — chưa bài nào có bản ghi trong `media/` |
+| TC-M03 (24/12, bấm chuột thật, bài "Hát mừng nhà mới") | Đạt: chuyển câu ở 7,71s, 34,7s, 39,98s đúng mốc; chưa có người nghe đối chiếu mốc với giọng hát |
 | TC-M06 (quét QR bằng điện thoại thật), TC-M08 (xem trước khi chia sẻ Facebook/Zalo, Rich Results Test) | **Chưa làm** |

@@ -373,7 +373,10 @@ button { cursor: pointer; }
 .vcard .row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; }
 
 /* ---------- Nghệ nhân ---------- */
-.artisan { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 20px; }
+.artisan { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 24px; }
+.artisan .pic { padding: 9px 0 0 9px; } .pic-credit { margin: 18px 0 0; font-size: 12px; line-height: 1.35; color: var(--muted); text-align: center; }
+.mono:has(img) { width: 112px; height: 112px; }
+.mono img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 3px solid #fff; }
 .mono { width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; font-family: var(--serif); font-size: 34px; font-weight: 700; color: var(--navy); background: var(--gold-soft); box-shadow: inset 0 0 0 3px #fff, 0 0 0 2px var(--gold); position: relative; }
 .mono::after { content: ""; position: absolute; inset: -9px; border-radius: 50%; border: 1.5px dashed rgba(184, 55, 42, .45); }
 .artisan h3 { margin: 0 0 2px; font-size: 24px; }
@@ -381,7 +384,7 @@ button { cursor: pointer; }
 .artisan .place { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 14.5px; margin: 4px 0 10px; }
 .artisan ul { margin: 0 0 10px; padding-left: 20px; }
 .artisan blockquote { margin: 10px 0; padding: 10px 16px; border-left: 3px solid var(--gold); background: var(--paper); font-style: italic; color: var(--navy); border-radius: 0 8px 8px 0; }
-@media (max-width: 520px) { .artisan { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .artisan { grid-template-columns: 1fr; } .artisan .pic { padding-top: 9px; } .artisan .pic-credit { text-align: left; } }
 
 /* ---------- Trang thường ---------- */
 .page-hero { background: var(--navy) var(--lattice); color: #dfe3f0; padding: clamp(36px, 5vw, 64px) 0 clamp(30px, 4vw, 52px); position: relative; overflow: hidden; }

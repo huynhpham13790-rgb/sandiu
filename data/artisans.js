@@ -1,10 +1,11 @@
-/* REQ-17, REQ-11 — Kho nghệ nhân. Chỉ ghi thông tin đã công bố (có nguồn). Không đăng ảnh nghệ nhân khi chưa được phép (ADR-005).
+/* REQ-17, REQ-11 — Kho nghệ nhân. Chỉ ghi thông tin đã công bố (có nguồn). Ảnh chân dung: chỉ đăng khi đã xin được, luôn ghi nguồn (ADR-010).
  * Cấu trúc: docs/contracts/data.md */
 window.SD = window.SD || {};
 SD.artisans = [
   {
     id: "trinh-ngoc-thong",
     name: "Trịnh Ngọc Thông",
+    photo: { src: "assets/img/artisans/trinh-ngoc-thong.webp", credit: "Báo Quân đội nhân dân", source: "S2" },
     born: 1943,
     place: "Xóm Na Quán, xã Nam Hòa",
     role: "Chủ nhiệm CLB Soọng cô xóm Na Quán",
@@ -21,6 +22,7 @@ SD.artisans = [
   {
     id: "mieu-thi-nguyet",
     name: "Miêu Thị Nguyệt",
+    photo: { src: "assets/img/artisans/mieu-thi-nguyet.webp", credit: "Báo Quân đội nhân dân", source: "S2" },
     born: 1942,
     place: "Xóm Na Quán, xã Nam Hòa",
     role: "Chủ nhiệm CLB Soọng cô xã Nam Hòa (2012–2016)",
@@ -34,8 +36,9 @@ SD.artisans = [
     status: "nguon-cong-bo"
   },
   {
-    id: "vi-thi-chanh",
-    name: "Vi Thị Chanh",
+    id: "vi-thi-tranh",
+    name: "Vi Thị Tranh",
+    photo: { src: "assets/img/artisans/vi-thi-tranh.webp", credit: "Nhóm dự án sưu tầm" },
     place: "Xóm Chí Son, xã Nam Hòa",
     role: "Nghệ nhân truyền dạy",
     facts: [
@@ -50,6 +53,7 @@ SD.artisans = [
   {
     id: "hoang-van-phuc",
     name: "Hoàng Văn Phúc",
+    photo: { src: "assets/img/artisans/hoang-van-phuc.webp", credit: "Nhóm dự án sưu tầm" },
     place: "Xã Nam Hòa",
     role: "Chủ nhiệm CLB hát Soọng cô xã Nam Hòa (theo bài năm 2023)",
     facts: [

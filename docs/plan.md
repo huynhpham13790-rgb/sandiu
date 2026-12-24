@@ -14,7 +14,7 @@ cần đăng nhập, không cần mạng mạnh, nội dung đáng tin cậy và
 | Di sản | "Hát Sọong cô của người Sán Dìu", huyện Đồng Hỷ — QĐ 3465/QĐ-BVHTTDL 13/10/2015 | hethongphapluat.com (văn bản QĐ) |
 | Địa danh | Xã Nam Hòa mới = Cây Thị + Nam Hòa (NQ 1683/NQ-UBTVQH15, hiệu lực 01/7/2025), không còn cấp huyện | tapchicongthuong.vn, guland.vn |
 | Ý nghĩa | "Soọng" = hát, "Cô" = ca; thể thất ngôn tứ tuyệt, ghi bằng chữ Hán/Nôm Sán Dìu; hát đối đáp không nhạc đệm | Cổng TTĐT xã Nam Hòa; QĐND 25/5/2025 |
-| Nghệ nhân Nam Hòa | Trịnh Ngọc Thông (1943, CLB xóm Na Quán), Miêu Thị Nguyệt (1942), Vi Thị Chanh (xóm Chí Son), Hoàng Văn Phúc (CN CLB xã, 2023) | QĐND; Cổng TTĐT xã Nam Hòa |
+| Nghệ nhân Nam Hòa | Trịnh Ngọc Thông (1943, CLB xóm Na Quán), Miêu Thị Nguyệt (1942), Vi Thị Tranh (xóm Chí Son), Hoàng Văn Phúc (CN CLB xã, 2023) | QĐND; Cổng TTĐT xã Nam Hòa |
 | Truyền dạy | Lớp 22–29/8/2023 tại xóm Bờ Suối, 35 học viên | Báo Thái Nguyên |
 | Lời hát có phiên âm + dịch | 1 bài Nam Hòa (nghệ nhân Trịnh Ngọc Thông); 6 bài Lục Ngạn – Bắc Giang (bài nghiên cứu ĐHSP Thái Nguyên); 4 trích đoạn (Lý Hải Ninh) | xem `data/sources.js` |
 | Vùng chè Nam Hòa | **Chưa tìm thấy nguồn công khai** về nương chè cụ thể ở Nam Hòa | — |

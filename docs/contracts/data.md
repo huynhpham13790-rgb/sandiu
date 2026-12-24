@@ -26,7 +26,7 @@ trường `source` là mã trong `SD.sources`.
 ```js
 { id: "kebab-case-duy-nhat", title, theme: "<id chủ đề>", region, isNamHoa: bool, performer, context,
   source: "S2", status: "nguon-cong-bo", note?: "...",
-  media: null | { type: "audio" | "video", src: "media/<tệp>", credit?: "..." },
+  media: null | { type: "audio" | "video", src: "media/<tệp>", credit: "..." },
   parts: [ { label: "Bên nam" | "", lines: [ { sd: "chữ gốc hoặc ''", sdStatus?: "suy-luan"|"nguon-cong-bo"|"da-kiem-dinh", pa: "phiên âm", vn: "dịch nghĩa", t?: giây } ] } ] }
   // sd (ADR-006): chữ Hán, đúng 1 chữ cho mỗi âm tiết của pa; "[字]" = chữ chưa chắc. Có sd thì bắt buộc sdStatus;
   // sdStatus "suy-luan" = phục dựng từ phiên âm + lời dịch, chưa kiểm chứng (hiển thị nhãn "phục dựng").
@@ -51,8 +51,8 @@ Chỉ ghim cấp xóm/địa điểm công cộng (không ghim nhà riêng). `st
 `link` (từ v2.0, ADR-004): `""` (trang chủ), `"<mục>/"`, `"lan-dieu/<chủ đề>/"` hoặc `"bai-hat/<id>/"` — có thể thêm `#neo`.
 
 ## `SD.artisans` (`data/artisans.js`, từ v2.0 — REQ-17)
-`{ id, name, born?, place, role, facts: [chuỗi], quote?, songs: [id bài], source: [mã nguồn], status }`
-Chỉ đưa thông tin nghệ nhân **đã được báo chí / cổng thông tin công bố**. Ảnh chân dung chỉ dùng khi có sự đồng ý.
+`{ id, name, born?, place, role, facts: [chuỗi], quote?, photo?: { src: "assets/img/artisans/<id>.webp", credit, source?: "<mã nguồn>" }, songs: [id bài], source: [mã nguồn], status }`
+Chỉ đưa thông tin nghệ nhân **đã được báo chí / cổng thông tin công bố**. Ảnh chân dung chỉ dùng khi đã xin được, luôn có `credit` (ADR-010).
 
 ## `SD.photos`, `SD.teamVideos`, `SD.videos` (`data/media.js`, từ v2.0 — REQ-16, ADR-005)
 `photos`: `{ "<khóa>": { src, srcSmall?, w, h, alt, caption?, author, license, licenseUrl, page } }`
