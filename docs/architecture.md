@@ -26,6 +26,7 @@ _site/<trang>/index.html ──nạp──▶ assets/css/site.css
 | `hoc-doi-dap/` | Học đối đáp & trò chơi | `pages/quiz.mjs` | `pages/quiz.js` |
 | `ban-do/` | Bản đồ | `pages/map.mjs` | `pages/map.js` + Leaflet |
 | `bai-viet/`, `quan-tri/` | Bài viết; quản trị (noindex) | `pages/posts.mjs` | `cloud.js`, `pages/posts.js`, `pages/admin.js` |
+| `tai-khoan/` | Tài khoản khách, nạp tiền (noindex) | `pages/account.mjs` | `cloud.js`, `pay.js`, `pages/account.js` |
 | `hoi-dap/` | Hỏi đáp | `pages/faq.mjs` | — |
 | `dong-gop/`, `hoc-lieu/`, `nguon/`, `tim-kiem/`, `404.html` | Trang khác | `pages/misc.mjs` | `pages/resources.js` (QR) |
 
@@ -38,6 +39,7 @@ _site/<trang>/index.html ──nạp──▶ assets/css/site.css
   Hàm thuần `SD.playerTiming` được kiểm thử đơn vị.
 - **Video thật (REQ-16)** — `video.js`: khung xem trước dùng ảnh thu nhỏ của YouTube; chỉ khi bấm mới nạp
   `youtube-nocookie.com/embed/<id>` (ADR-005). Không tải video về kho.
+- **Nghe thử, mở khóa (REQ-19)** — `pay.js` gắn vào chính thẻ `<audio>`/`<video>` (sự kiện `timeupdate`, `seeking`) nên mọi cách tua đều bị chặn; quyền đọc từ Firestore. Khóa mềm, xem ADR-011.
 - **Tìm kiếm** — chỉ mục `assets/js/search-index.js` sinh lúc dựng (bài, từ, nghệ nhân, video, hỏi đáp), tải khi người dùng bấm vào ô tìm.
 - **Trợ lý (REQ-07)** — `SD.assistant.answer(q)`; kho tri thức `data/knowledge.js` chỉ tải khi mở trợ lý lần đầu.
   Cùng dữ liệu được dựng thành trang `hoi-dap/` (FAQPage) cho máy tìm kiếm.
@@ -52,7 +54,8 @@ Mỗi trang: `<title>` riêng (≤ 70 ký tự), mô tả ≤ 160 ký tự, `can
 
 ## Lưu trữ phía trình duyệt
 `localStorage` khóa `sd:*`: `layers` (cột lời đang bật), `best` (kỷ lục quiz), `teams` (tên đội). Không thu thập dữ liệu cá nhân.
-`sessionStorage` khóa `sd:phien`: phiên đăng nhập của admin, mất khi đóng thẻ (ADR-009).
+`sessionStorage` khóa `sd:phien`: phiên đăng nhập, mất khi đóng thẻ (ADR-009); khách chọn "Nhớ trên máy này" thì lưu ở `localStorage` (ADR-011). `sd:ve`: trang quay lại sau khi đăng nhập.
+Firestore giữ tên hiển thị, tên đăng nhập, lịch sử nạp của khách.
 
 ## Phụ thuộc bên ngoài lúc chạy
 Font Playfair Display + Be Vietnam Pro (Google Fonts, có font dự phòng), ô bản đồ OpenStreetMap, ảnh thu nhỏ và trình phát YouTube

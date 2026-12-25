@@ -15,7 +15,9 @@ Chạy e2e tại máy: `npm start` rồi mở `http://localhost:8080/tests/e2e.h
 ### Thử luật Firebase (REQ-18) — chạy tay khi sửa `firebase/` hoặc `assets/js/cloud.js`
 Cần Java. Chạy trong `firebase/`: `npx firebase-tools emulators:start --project demo-soongco --only auth,firestore`,
 rồi ở cửa sổ khác: `node tests/firebase-rules.mjs`. Dự án `demo-…` chỉ nằm trên máy, không chạm dữ liệu thật.
-Lần chạy gần nhất (2026-12-22): 29 ca đạt.
+Lần chạy gần nhất (2026-12-25): 71 ca đạt.
+
+Sau khi mở `tests/e2e.html`, **bấm chuột một lần vào trang**: Chrome không cho phát bản ghi khi chưa có người bấm.
 
 ## Ca kiểm thử đầu-cuối (`tests/e2e.html`)
 REQ-01 trang chủ (1 H1, ảnh, số liệu, thẻ chức năng) · REQ-10 không tràn ngang ở 390px, thanh dưới, menu kéo, tìm nhanh không dấu ·
@@ -25,7 +27,8 @@ REQ-12 liên kết QR cũ `#/lan-dieu/<id>`, `#/tu-dien` chuyển sang URL mới
 REQ-03 bảng 3 cột, thanh phát cố định, phát → tô sáng câu chạy tiếp, bấm câu, lặp câu, phát chậm, ẩn cột (giữ ≥ 1), tab ·
 REQ-17 kho nghệ nhân có nguồn · REQ-04 tìm không dấu, lọc nhóm 7 mục, trạng thái trống · REQ-05 4 chế độ, chọn đáp án tô đúng, thi đội ·
 REQ-06 ghim đủ, bấm danh sách mở chú thích, cảnh báo vị trí ước lượng · REQ-08 biểu mẫu/hướng dẫn · REQ-09 QR, đổi đích, 4 học liệu in ·
-REQ-11 bảng tình trạng + nguồn · không có lỗi JavaScript.
+REQ-11 bảng tình trạng + nguồn ·
+REQ-19 nghe thử dừng ở 15 giây (phát, tua, bấm câu), video của nhóm khóa còn YouTube không, từ điển 10 từ, đăng ký, mã chuyển khoản, admin duyệt hai lần bấm · không có lỗi JavaScript.
 
 **Đã bỏ so với bản 1.0:** ca "đồng bộ theo mốc t của file âm thanh thật (WAV tạo tại chỗ)" — trang bài hát v2 đọc bản ghi từ dữ liệu dựng sẵn
 nên không còn chèn được file thử. Logic thời gian vẫn được kiểm thử đơn vị (`SD.playerTiming`); phát bản ghi thật kiểm tra tay (TC-M03) khi có bài có `media`.
@@ -43,13 +46,14 @@ nên không còn chèn được file thử. Logic thời gian vẫn được ki�
 | TC-M08 | REQ-14 | Dán một URL trang bài hát vào Facebook/Zalo; kiểm tra bằng Rich Results Test của Google | Hiện ảnh chia sẻ + tiêu đề; dữ liệu có cấu trúc hợp lệ |
 | TC-M09 | REQ-15 | Xem trang chủ, bài hát, thư viện video ở 390px, 1440px, 2560px | Không bỏ trống hai bên, không tràn ngang, chữ đọc rõ |
 | TC-M10 | REQ-16 | Bấm phát 3 video của nhóm và 3 video YouTube ở Thư viện video | Video phát được; chú thích ảnh ghi đúng tác giả, giấy phép |
+| TC-M11 | REQ-19 | Đăng ký, tạo mã, quét bằng ứng dụng ngân hàng thật (không cần chuyển) | Hiện đúng người nhận, số tiền, nội dung |
 
-## Kết quả lần chạy gần nhất (2026-12-24, v2.7.0, Chrome trên Linux; các dòng TC-M là từ bản trước)
+## Kết quả lần chạy gần nhất (2026-12-25, v2.8.0, Chrome trên Linux; các dòng TC-M là từ bản trước)
 | Bộ | Kết quả |
 |---|---|
-| `npm test` | dựng 32 trang; 20 + 51 + 10 + 23 ca — đạt hết |
+| `npm test` | dựng 33 trang; 20 + 55 + 10 + 24 ca — đạt hết |
 | Chặn máy chủ nền bản đồ (OSM, CARTO) | 0 ô nền tải được, bản đồ vẫn hiện nhờ nền dự phòng |
-| `tests/e2e.html` tại máy | 45/45 đạt (thẻ phải luôn hiển thị; thẻ ra nền thì ca REQ-03 trình phát có thể lỗi vì Chrome dừng khung hình); bản đăng thật v2.5.0: 43/43 |
+| `tests/e2e.html` tại máy | 50/50 đạt (thẻ phải luôn hiển thị; thẻ ra nền thì ca REQ-03 trình phát có thể lỗi vì Chrome dừng khung hình); bản đăng thật v2.5.0: 43/43 |
 | Đăng bài thật có ảnh + video, xem như khách, xóa (Firebase thật) | Đạt; bài và ảnh đều mất sau khi xóa |
 | Đo tràn ngang trang chủ ở 1280 → 2560px (11 độ rộng) | Không tràn |
 | TC-M01, TC-M02, TC-M09 (xem bằng mắt 390px, ~1500px, 2493px) | Đạt |
@@ -58,3 +62,5 @@ nên không còn chèn được file thử. Logic thời gian vẫn được ki�
 | TC-M10 (phát video thật trên bản đăng) | Đạt với 1 video (bấm bằng chuột thật, video phát); các video khác mới kiểm tra nhúng được qua oEmbed |
 | TC-M03 (24/12, bấm chuột thật, bài "Hát mừng nhà mới") | Đạt: chuyển câu ở 7,71s, 34,7s, 39,98s đúng mốc; chưa có người nghe đối chiếu mốc với giọng hát |
 | TC-M06 (quét QR bằng điện thoại thật), TC-M08 (xem trước khi chia sẻ Facebook/Zalo, Rich Results Test) | **Chưa làm** |
+| REQ-19 trọn luồng trên Chrome với bộ giả lập Firebase (đăng ký → tạo mã → duyệt → mở khóa → nghe quá 15 giây), 25/12 | Đạt; mã QR giải ra đúng ngân hàng, số tiền, nội dung |
+| TC-M11 (quét bằng ứng dụng ngân hàng thật), chạy trên Firebase thật | **Chưa làm** |

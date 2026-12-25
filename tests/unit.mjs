@@ -131,4 +131,18 @@ test("REQ-08 formLink: forms.gle → chỉ mở link; rỗng/sai → null", () =
   eq(SD.formLink("https://forms.gle/AbC123").embed, null);
   eq(SD.formLink(""), null); eq(SD.formLink("javascript:alert(1)"), null); eq(SD.formLink("https://evil.com/forms/d/x"), null);
 });
+/* REQ-19 — số tài khoản dưới đây là số bịa để thử */
+const P = SD.pay;
+test("REQ-19 CRC-16 đúng giá trị chuẩn", () => eq(P.crc("123456789"), "29B1"));
+test("REQ-19 VietQR: đủ trường, đúng số tiền, nội dung, mã kiểm", () => {
+  const q = P.vietqr({ bin: "970405", so: "0000000000000" }, 10000, "SC123456");
+  ok(q.startsWith("00020101021238570010A00000072701270006970405011300000000000000208QRIBFTTA5303704540510000" + "5802VN62120808SC1234566304"), q);
+  eq(P.crc(q.slice(0, -4)), q.slice(-4));
+});
+test("REQ-19 chưa đăng nhập: bài và từ điển đều khóa; gói nạp khớp luật Firestore", () => {
+  ok(!P.owns("hat-ca-ngoi-viet-nam")); ok(!P.dictOpen()); eq(JSON.stringify(SD.config.pay.packs), "[[10,2],[20,5]]");
+});
+test("REQ-19 tên đăng nhập: chữ thường không dấu, 3–30 ký tự", () => {
+  eq(SD.cloud.userName(" Lan2010 "), "lan2010"); for (const x of ["", "ab", "lan@x", "lân", "a b c", "x".repeat(31)]) eq(SD.cloud.userName(x), "", x);
+});
 done("unit");

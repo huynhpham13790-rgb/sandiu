@@ -56,6 +56,7 @@
     media.preload = "metadata"; media.setAttribute("playsinline", ""); media.src = D.media.src;
     if (D.media.type === "video") { media.className = "song-video"; media.controls = false; table.parentNode.parentNode.insertBefore(media, table.parentNode); }
     mode = "media";
+    if (SD.pay) SD.pay.guard(media, "hat-" + D.id, D.title);
     media.addEventListener("loadedmetadata", function () { times = T.compute(D.lines, D.spl, media.duration); duration = media.duration; render(true); });
     media.addEventListener("error", function () { media = null; mode = "nhip"; times = T.compute(D.lines, D.spl || 5); duration = times[times.length - 1].end; setModeLabel(); render(true); U.toast("Không tải được bản ghi — chuyển sang chạy lời theo nhịp."); });
     media.addEventListener("ended", function () { render(true); });

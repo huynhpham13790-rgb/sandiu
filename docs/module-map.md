@@ -15,6 +15,7 @@ GitHub Actions dựng và đăng). JavaScript phía trình duyệt chỉ **gắn
 | Thư viện video | `scripts/pages/recordings.mjs` | REQ-16, REQ-17 | URL ghi-am/ — video của nhóm (`SD.teamVideos`) trên cùng, rồi YouTube nhúng theo vùng |
 | Nghệ nhân | `scripts/pages/artisans.mjs` | REQ-17 | URL nghe-nhan/ |
 | Bài viết, quản trị | `scripts/pages/posts.mjs` | REQ-18 | URL bai-viet/ và quan-tri/ (không cho lập chỉ mục) |
+| Tài khoản khách | `scripts/pages/account.mjs` | REQ-19 | URL tai-khoan/ (không cho lập chỉ mục) |
 | Từ điển | `scripts/pages/dictionary.mjs` | REQ-04 | URL tu-dien/ — mọi mục từ dựng sẵn (có `id` để liên kết) |
 | Học đối đáp | `scripts/pages/quiz.mjs` | REQ-05 | URL hoc-doi-dap/ |
 | Bản đồ | `scripts/pages/map.mjs` | REQ-06 | URL ban-do/ |
@@ -41,6 +42,8 @@ GitHub Actions dựng và đăng). JavaScript phía trình duyệt chỉ **gắn
 | Đóng góp | `assets/js/pages/contribute.js` | REQ-08 | `SD.formLink` |
 | QR & học liệu | `assets/js/pages/resources.js`, `print.html` | REQ-09 | `SD.qr` |
 | Bài viết | `assets/js/cloud.js`, `assets/js/pages/posts.js`, `assets/js/pages/admin.js` | REQ-18 | `SD.cloud` (Firebase REST), `SD.posts`, `SD.admin` |
+| Nghe thử, mở khóa | `assets/js/pay.js` | REQ-19 | `SD.pay`: chặn ở mốc nghe thử (`guard`), hộp mở khóa (`prompt`), mã VietQR |
+| Tài khoản, nạp tiền | `assets/js/pages/account.js` | REQ-19 | Đăng ký, mã chuyển khoản, bài đã mở; phần duyệt ở `assets/js/pages/admin.js` |
 | Video admin đăng | `assets/js/pages/library-videos.js` | REQ-18 | Mục "Video mới đăng" ở đầu trang ghi-am/ |
 | Công cụ giáo viên | `tools/dong-bo-loi.html` | REQ-03 | Lấy mốc `t` cho lời hát |
 
@@ -56,4 +59,4 @@ GitHub Actions dựng và đăng). JavaScript phía trình duyệt chỉ **gắn
 | Nền bản đồ dự phòng | `scripts/make-basemap.py`, `assets/img/map/` | REQ-06 | Ảnh vẽ từ dữ liệu OSM, nằm dưới nền trực tuyến |
 | Video của nhóm | `media/video/` | REQ-16 | ADR-007: mp4 720p + ảnh bìa webp |
 | Media tự ghi | `media/` | REQ-02 | Đặt file ghi âm/video có phép của nghệ nhân ở đây |
-| Luật Firebase | `firebase/firestore.rules`, `firebase/firebase.json`, `tests/firebase-rules.mjs` | REQ-18 | Quyền đăng/xóa bài (ADR-009); firebase.json chỉ dùng cho bộ giả lập |
+| Luật Firebase | `firebase/firestore.rules`, `firebase/firebase.json`, `tests/firebase-rules.mjs` | REQ-18, REQ-19 | Quyền đăng/xóa bài (ADR-009), lượt mở khóa (ADR-011); firebase.json chỉ dùng cho bộ giả lập |

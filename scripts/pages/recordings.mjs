@@ -1,6 +1,6 @@
 // REQ-16, REQ-17 — Thư viện video: video của nhóm dự án (ADR-007) ở trên cùng, rồi video công khai chỉ nhúng (ADR-005).
 import { esc, icon, breadcrumbs, photo, credit } from "../lib/site.mjs";
-import { videoCard, videoLd, teamVideoCard, teamVideoLd, pick } from "./parts.mjs";
+import { videoCard, videoLd, teamVideoCard, teamVideoLd, pick, PAY_JS } from "./parts.mjs";
 
 const GROUPS = [
   { id: "nam-hoa", name: "Nam Hòa – Đồng Hỷ", test: (v) => /Nam Hòa|Đồng Hỷ/.test(v.region) },
@@ -23,7 +23,7 @@ export default function recordings(SD) {
   <div id="cloud-videos" hidden style="margin-bottom:48px"><h2>Video mới đăng</h2><div class="grid g3"></div>
     <p style="text-align:center;margin-top:22px"><button type="button" class="btn btn-line" id="cloud-more" hidden>Xem thêm video</button></p></div>
   ${team.length ? `<h2 id="nhom-du-an">Video của nhóm dự án <span class="badge red" style="vertical-align:middle">${team.length} video</span></h2>
-  <div class="grid g3 team-grid" style="margin-bottom:48px">${team.map((v) => teamVideoCard(v, R)).join("")}</div>
+  <div class="grid g3 team-grid" style="margin-bottom:48px">${team.map((v) => teamVideoCard(SD, v, R)).join("")}</div>
   <h2 id="youtube">Video Soọng Cô trên YouTube</h2>` : ""}
   <div class="notice info" style="margin-bottom:22px">${icon("info")}<div><p>Các video dưới đây được nhóm tìm trên YouTube, đã kiểm tra nhúng được và xem khung hình để chắc có người biểu diễn; <b>chưa nghe hết từng video</b>. Mô tả ghi “theo tiêu đề” là lấy từ tiêu đề / mô tả của kênh đăng. Thầy cô, bà con thấy video nào không đúng Soọng Cô hoặc muốn gợi ý đoạn hát hay, xin báo ở <a href="${R}dong-gop/">Góc đóng góp</a>.</p></div></div>
   ${vids.length ? GROUPS.map((g) => {
@@ -40,7 +40,7 @@ export default function recordings(SD) {
   return [{
     path: "ghi-am/", title: "Thư viện video hát Soọng Cô",
     description: `Xem nghệ nhân Sán Dìu hát Soọng Cô: ${team.length} video nhóm dự án quay và ${vids.length} video công khai ở Nam Hòa, Đồng Hỷ, Thái Nguyên.`,
-    scripts: ["data/config.js", "assets/js/cloud.js", "assets/js/pages/library-videos.js"],
+    scripts: [...PAY_JS, "assets/js/pages/library-videos.js"],
     body, crumbs, jsonld: [...team.map((v) => teamVideoLd(SD, v)), ...vids.map(videoLd)]
   }];
 }

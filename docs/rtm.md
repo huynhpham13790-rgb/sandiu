@@ -20,3 +20,4 @@
 | REQ-16 | 2.6 | `data/media.js`, `assets/js/video.js`, `scripts/pages/recordings.mjs`, `media/video/` | `tests/validate-data.mjs`, `tests/check-site.mjs` | TC-M10 | ADR-005, ADR-007 |
 | REQ-17 | 2.4 | `scripts/pages/recordings.mjs`, `scripts/pages/artisans.mjs`, `data/artisans.js` | `tests/validate-data.mjs`, `tests/e2e.html` | — | ADR-005, ADR-010 |
 | REQ-18 | 2.5.0 | `scripts/pages/posts.mjs`, `assets/js/cloud.js`, `assets/js/pages/posts.js`, `assets/js/pages/admin.js`, `assets/js/pages/library-videos.js`, `firebase/firestore.rules` | `tests/unit.mjs`, `tests/firebase-rules.mjs`, `tests/e2e.html` | — | ADR-009 |
+| REQ-19 | 2.8.0 | `assets/js/pay.js`, `assets/js/cloud.js`, `assets/js/pages/account.js`, `assets/js/pages/admin.js`, `scripts/pages/account.mjs`, `firebase/firestore.rules` | `tests/unit.mjs`, `tests/firebase-rules.mjs`, `tests/e2e.html` | TC-M11 | ADR-011 |

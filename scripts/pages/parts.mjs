@@ -53,19 +53,29 @@ export function videoCard(SD, v, R = "") {
 }
 /* Video do nhóm dự án quay — phát thẳng từ media/video/, chỉ tải khi bấm (preload="none"), ADR-007 */
 export const mmss = (s) => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
-export function teamVideoCard(v, R = "") {
+/* REQ-19: các mục cần mở khóa; mã "hat-<id bài>" hoặc "vid-<id video>" lưu trong Firestore nên không đổi id sau khi đã bán */
+export const PAY_JS = ["data/config.js", "assets/js/cloud.js", "assets/js/pay.js"];
+export const lockItems = (SD) => [
+  ...SD.songs.filter((s) => s.media).map((s) => ({ id: "hat-" + s.id, name: s.title, href: `bai-hat/${s.id}/`, src: s.media.src })),
+  ...(SD.teamVideos || []).map((v) => ({ id: "vid-" + v.id, name: v.title, href: `ghi-am/#v-${v.id}`, src: v.src }))];
+export const lockBar = (SD, id, name, src) => SD.config.pay.enabled ? `<div class="lock" data-lock="${esc(id)}" data-name="${esc(name)}" data-src="${esc(src)}"></div>` : "";
+/* Từ điển: chỉ số từ đầu tiên xem miễn phí */
+export const wordLocked = (SD, e) => SD.config.pay.enabled && SD.dictionary.indexOf(e) >= SD.config.pay.freeWords;
+export const wordLockNote = (e) => `<button type="button" class="dict-buy" data-buy="" data-name="${esc(e.word)}">${icon("book-a")} Mở khóa để xem nghĩa</button>`;
+export function teamVideoCard(SD, v, R = "") {
   return `<article class="vcard tvcard" id="v-${esc(v.id)}">
-    <video class="tv" controls playsinline preload="none" width="${v.w}" height="${v.h}" poster="${R}${esc(v.poster)}" src="${R}${esc(v.src)}" aria-label="${esc(v.title)}"></video>
+    <video class="tv" data-item="vid-${esc(v.id)}"${SD.config.pay.enabled ? ' controlslist="nodownload"' : ""} controls playsinline preload="none" width="${v.w}" height="${v.h}" poster="${R}${esc(v.poster)}" src="${R}${esc(v.src)}" aria-label="${esc(v.title)}"></video>
     <div class="body"><h3>${esc(v.title)}</h3>
       ${v.place ? `<p class="meta">${icon("map-pin")} ${esc(v.place)}</p>` : ""}
       <p class="small muted" style="margin:0">${esc(v.content)}</p>
       <div class="row"><span class="badge red">${icon("video")} Nhóm dự án quay</span><span class="badge info">${icon("clock")} ${mmss(v.seconds)}</span></div>
+      ${lockBar(SD, "vid-" + v.id, v.title, R + v.src)}
     </div></article>`;
 }
 export function teamVideoLd(SD, v) {
   const u = SD.config.siteUrl;
   return { "@context": "https://schema.org", "@type": "VideoObject", name: v.title, description: v.content, thumbnailUrl: u + v.poster,
-    uploadDate: v.date, duration: `PT${v.seconds}S`, contentUrl: u + v.src, publisher: { "@type": "Organization", name: v.author } };
+    uploadDate: v.date, duration: `PT${v.seconds}S`, ...(SD.config.pay.enabled ? { isAccessibleForFree: false, url: u + "ghi-am/#v-" + v.id } : { contentUrl: u + v.src }), publisher: { "@type": "Organization", name: v.author } };
 }
 export function videoLd(v) {
   return {

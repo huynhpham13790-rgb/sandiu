@@ -5,3 +5,4 @@ node_modules/
 .claude/
 _site/
 temp/
+firebase/*-debug.log

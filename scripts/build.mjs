@@ -12,6 +12,8 @@ import quiz from "./pages/quiz.mjs";
 import map from "./pages/map.mjs";
 import faq from "./pages/faq.mjs";
 import posts from "./pages/posts.mjs";
+import account from "./pages/account.mjs";
+import { wordLocked } from "./pages/parts.mjs";
 import misc from "./pages/misc.mjs";
 
 const OUT = path.join(ROOT, "_site");
@@ -35,7 +37,7 @@ const CLIENT_ICONS = ["play", "pause", "skip-back", "skip-forward", "repeat", "r
 fs.writeFileSync(path.join(OUT, "assets/js/icons.js"), "/* Sinh tự động bởi scripts/build.mjs — icon Lucide (ISC) */\n" + iconScript(CLIENT_ICONS) + "\n");
 
 /* 2. Trang */
-const pages = [home, library, recordings, artisans, dictionary, quiz, map, faq, posts, misc].flatMap((m) => m(SD));
+const pages = [home, library, recordings, artisans, dictionary, quiz, map, faq, posts, account, misc].flatMap((m) => m(SD));
 const seen = new Set();
 for (const p of pages) {
   if (seen.has(p.path)) throw new Error("Trùng đường dẫn: " + p.path);
@@ -49,7 +51,7 @@ for (const p of pages) {
 const idx = [];
 for (const p of pages) if (!p.noindex && p.path !== "") idx.push({ t: p.title, u: p.path, k: "Trang", d: p.description.slice(0, 110) });
 for (const s of SD.songs) idx.push({ t: s.title, u: `bai-hat/${s.id}/`, k: "Bài hát", d: s.parts[0].lines[0].pa, x: SD.util.songLines(s).map((l) => l.pa + " " + l.vn).join(" ") });
-for (const e of SD.dictionary) idx.push({ t: e.word, u: `tu-dien/#tu-${encodeURIComponent(SD.util.fold(e.word).replace(/ /g, "-"))}`, k: "Từ điển", d: e.mean, x: (e.variants || []).join(" ") });
+for (const e of SD.dictionary) idx.push({ t: e.word, u: `tu-dien/#tu-${encodeURIComponent(SD.util.fold(e.word).replace(/ /g, "-"))}`, k: "Từ điển", d: wordLocked(SD, e) ? "Mở khóa để xem nghĩa" : e.mean, x: (e.variants || []).join(" ") });
 for (const a of SD.artisans || []) idx.push({ t: a.name, u: `nghe-nhan/#${a.id}`, k: "Nghệ nhân", d: a.role });
 for (const v of SD.teamVideos || []) idx.push({ t: v.title, u: `ghi-am/#v-${v.id}`, k: "Video", d: v.content });
 for (const v of SD.videos || []) idx.push({ t: v.title, u: `ghi-am/#v-${v.id}`, k: "Video", d: v.region });

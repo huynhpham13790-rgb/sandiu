@@ -61,3 +61,9 @@
   Mốc cuối cùng = từ nhận được + chỗ bắt đầu tiếng trên dạng sóng, sai số ước chừng nửa giây. Muốn chính xác hơn dùng `tools/dong-bo-loi.html`.
 - Câu 2 "Hát mừng nhà mới" bắt đầu **giữa hơi** (người hát nối cuối câu 1 vào đầu câu 2), nên không thể chỉ dựa vào khoảng lặng.
 - Hai tệp khách/chủ ghép thành một `media/mung-nha-moi.mp3` vì mỗi bài chỉ có một `media`. MP3 mono 96 kbps, tăng 4 dB, đã xóa siêu dữ liệu.
+
+## 2026-12-25 — Nghe thử, nạp tiền (v2.8.0)
+- Chặn nghe thử đặt ở thẻ media, không đặt ở từng nút: trình phát có nhiều đường tua (câu, thanh kéo, phím, lặp câu) và `<video>` có nút riêng của trình duyệt.
+- Firestore không có hàm phía máy chủ ở gói Spark nên mọi ràng buộc tiền nằm trong luật: `getAfter`, `existsAfter` buộc "trừ lượt" và "ghi bài đã mở" phải đi cùng nhau.
+- Duyệt kèm điều kiện `updateTime`: khách hủy rồi tạo yêu cầu gói khác khi admin đang mở trang thì lần bấm duyệt cũ bị từ chối.
+- Mã VietQR tự sinh trùng từng ký tự với mã do ngân hàng cấp (so trên máy, không lưu vào repo).

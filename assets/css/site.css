@@ -660,3 +660,22 @@ button { cursor: pointer; }
 .ad-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 18px; } .ad-tabs .btn { flex: 1 1 200px; }
 #cloud-videos[hidden], #cloud-more[hidden] { display: none !important; }
 #cloud-videos h3, #cloud-videos p { overflow-wrap: anywhere; }
+
+/* ---------- Tài khoản, nạp tiền, mở khóa (REQ-19) ---------- */
+[id^="ac-"][hidden], #dict-buy[hidden] { display: none !important; }
+.lock { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 14px 0 0; } .lesson .lock { margin: 0 0 16px; }
+.lock .btn { min-height: 44px; }
+.dict-locked .mean, .dict-locked .note, .dict-locked .var, .dict-locked .entry-ex { display: none; }
+.dict-buy { display: none; } .dict-locked .dict-buy { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; padding: 0 12px; border: 1px dashed var(--line); border-radius: 8px; background: var(--paper); color: var(--navy); font: inherit; font-weight: 600; cursor: pointer; }
+.linklike { border: 0; background: none; padding: 0; font: inherit; font-weight: 700; color: var(--red); text-decoration: underline; cursor: pointer; }
+.pay-dlg { width: min(440px, calc(100vw - 32px)); border: 0; border-radius: var(--r); padding: 24px; color: var(--ink); box-shadow: var(--shadow-lg); }
+.pay-dlg::backdrop { background: rgba(28, 38, 71, .6); } .pay-dlg h2 { font-size: 24px; margin: 0 0 10px; }
+.pay-act { display: flex; flex-wrap: wrap; gap: 10px; }
+.ad-form .ck { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-weight: 500; } .ad-form .ck input:not([type="file"]) { width: 20px; height: 20px; padding: 0; }
+.ad-form select { width: 100%; min-height: 48px; font: inherit; font-size: 16px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.ac-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0; } .ac-stats b { display: block; font: 800 34px/1.2 var(--serif); color: var(--red); } .ac-stats b.t { font-size: 22px; line-height: 41px; }
+.ac-pack { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; min-height: 56px; padding: 10px 14px; margin: 0 0 10px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+.ac-pack input { width: 20px; height: 20px; } .ac-pack b { font-size: 19px; } .ac-pack:has(:checked) { border-color: var(--red); background: var(--paper); }
+.ac-wait { display: grid; gap: 20px; } #ac-qr canvas { display: block; width: min(300px, 100%); height: auto; margin: 0 auto; } .ac-wait dd { overflow-wrap: anywhere; font-weight: 700; }
+@media (min-width: 760px) { .ac-wait { grid-template-columns: 300px minmax(0, 1fr); } }
+.ad-list.nap li { grid-template-columns: minmax(0, 1fr); } .ad-list.nap small, .ad-list.nap button { grid-row: auto; grid-column: auto; } .ad-list span { overflow-wrap: anywhere; } .ad-list .arm { background: var(--red); color: #fff; border-color: var(--red); }

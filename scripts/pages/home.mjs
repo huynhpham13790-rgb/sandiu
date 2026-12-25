@@ -1,6 +1,6 @@
 // REQ-01, REQ-15 — Trang chủ kiểu cổng di sản: ảnh nền toàn chiều rộng, số liệu, thẻ khám phá có ảnh, giới thiệu, học thử, nghệ nhân.
 import { esc, icon, ORNAMENT, photo, credit, creditText, sourceLine } from "../lib/site.mjs";
-import { lyricTable, videoCard, teamVideoCard, pick, ytFacade } from "./parts.mjs";
+import { lyricTable, videoCard, teamVideoCard, pick, ytFacade, PAY_JS } from "./parts.mjs";
 
 export default function home(SD) {
   const R = "";
@@ -104,7 +104,7 @@ export default function home(SD) {
 
 ${team.length ? `<section class="band cream"><div class="wrap">
   <div class="sec-head"><span class="eyebrow">Hình ảnh &amp; giọng hát thật</span><h2>${ORNAMENT}<span>Trên nương chè cùng nghệ nhân</span>${ORNAMENT}</h2><p>Video nhóm dự án quay cùng các ông, các bà người Sán Dìu — bấm để xem ngay.</p></div>
-  <div class="grid g3">${team.map((v) => teamVideoCard(v, R)).join("")}</div>
+  <div class="grid g3">${team.map((v) => teamVideoCard(SD, v, R)).join("")}</div>
   <p style="text-align:center;margin-top:26px"><a class="btn btn-navy" href="ghi-am/">${icon("video")} Vào thư viện video</a></p>
 </div></section>` : ""}
 
@@ -151,7 +151,7 @@ ${vids.length ? `<section class="band cream"><div class="wrap">
   return [{
     path: "", title: "Dân ca Sán Dìu Nam Hòa, Thái Nguyên",
     description: "Hát Soọng Cô (Sọng cô) của người Sán Dìu ở xã Nam Hòa, Thái Nguyên — di sản văn hóa phi vật thể quốc gia. Lời hát 3 lớp, giọng hát thật, từ điển Sán Dìu – Việt, bản đồ và trò chơi học tập.",
-    scripts: ["data/config.js", "assets/js/cloud.js", "assets/js/pages/posts.js"],
+    scripts: [...PAY_JS, "assets/js/pages/posts.js"],
     body, bodyClass: "home", priority: "1.0",
     ogImage: heroKey ? P[heroKey].src : null,
     preload: heroKey ? `<link rel="preload" as="image" href="${P[heroKey].src}">` : "",

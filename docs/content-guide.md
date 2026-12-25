@@ -108,3 +108,16 @@ Dùng máy chung thì nhớ bấm **Đăng xuất**.
 **Đổi mật khẩu:** đăng nhập `quan-tri/`, kéo xuống mục "Đổi mật khẩu".
 
 **Quên mật khẩu:** Firebase Console → Authentication → Users → xóa tài khoản cũ, tạo lại như bước 2, rồi thêm UID mới vào `quan_tri` (bước 4) và xóa UID cũ. Địa chỉ `admin@…` không nhận được thư đặt lại mật khẩu. Không ghi mật khẩu vào repo.
+
+## 12. Nạp tiền và mở khóa — ADR-011
+**Lần đầu:** `quan-tri/` → **Nạp tiền** → nhập số tài khoản, tên chủ tài khoản (hiện chỉ có Agribank) → **Lưu**. Chưa nhập thì khách chưa nạp được.
+Số tài khoản hiện cho mọi người đã đăng ký, nên chủ tài khoản phải đồng ý. Lưu xong, tự đăng ký một tài khoản khách và quét thử mã.
+
+**Duyệt:** mở ứng dụng ngân hàng, tìm đúng nội dung `SC…` và đúng số tiền → bấm **Duyệt** hai lần. Lượt được cộng ngay. Không thấy tiền thì **Từ chối**.
+Đừng tin ảnh chụp màn hình chuyển khoản, chỉ tin tiền đã về tài khoản.
+
+**Khách quên mật khẩu:** bảo họ đăng ký tài khoản mới, tạo yêu cầu cùng gói; tra "Đã duyệt gần đây" thấy đúng thì duyệt.
+
+**Đổi giây nghe thử, số từ xem thử, tắt thu tiền:** sửa `pay` trong `data/config.js` (`enabled: false` = miễn phí hết). Đổi giá gói phải sửa cả `firebase/firestore.rules`.
+
+**Mỗi lần sửa luật:** Firebase Console → Firestore → Rules → dán `firebase/firestore.rules` → **Publish**, rồi mới đẩy web lên.

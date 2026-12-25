@@ -55,8 +55,10 @@
 | REQ-16 | **Hình ảnh, giọng hát, vị trí thật** | Ảnh thật có giấy phép tự do (ghi tác giả + giấy phép); giọng hát thật bằng **nhúng video công khai** (không tải lại, không lưu trữ lại); tọa độ bản đồ có nguồn kiểm chứng; **không dùng ảnh AI làm ảnh thật** |
 | REQ-17 | **Thư viện video & Kho nghệ nhân** (theo trang mẫu) | Video của nhóm dự án ở trên cùng, rồi bản ghi thật theo vùng; trang nghệ nhân có tiểu sử từ nguồn công bố |
 | REQ-18 | **Bài viết do quản trị viên đăng** | Một tài khoản admin đăng nhập ở `quan-tri/`, đăng bài (chữ, ảnh tự thu nhỏ, link YouTube) và xóa bài; thêm, xóa video YouTube ở Thư viện video; khách chỉ xem được; người không có quyền không ghi được dữ liệu |
+| REQ-19 | **Nghe thử, nạp tiền, mở khóa** | Bản ghi âm và video của nhóm chỉ phát 15 giây đầu dù bấm phát, tua hay bấm câu; từ điển xem thử 10 từ; khách đăng ký, tạo mã VietQR đúng số tiền và nội dung; admin duyệt thì cộng lượt đúng gói, không duyệt trùng; mở rồi thì nghe hết và tải về; khách không tự cộng lượt được; YouTube không khóa |
 
 ## 4. Ngoài phạm vi (hiện tại)
-- Đăng nhập, quản trị nội dung trực tuyến (nội dung sửa trong `data/*.js`, xem `docs/content-guide.md`).
+- Cổng thanh toán tự động (đang duyệt tay, ADR-011); chống sao chép tệp tuyệt đối.
+- Sửa lời hát, từ điển trực tuyến (sửa trong `data/*.js`, xem `docs/content-guide.md`).
 - Gọi mô hình AI trực tuyến (xem ADR-002).
 - Bản tiếng Anh (trang mẫu có nút VN | EN): để sau khi nội dung tiếng Việt ổn định.

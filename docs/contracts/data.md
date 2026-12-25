@@ -13,6 +13,7 @@ trường `source` là mã trong `SD.sources`.
 | `siteUrl` | URL https kết thúc `/` | Địa chỉ công khai, dùng cho QR |
 | `googleFormUrl` | chuỗi | Link Google Form `…/viewform` (nhúng vào trang) hoặc `forms.gle/…` (nút mở thẻ mới); `""` = chưa cấu hình |
 | `firebase` | `{ apiKey, projectId }` | Nơi lưu bài viết (REQ-18, ADR-009); mã công khai, không phải mật khẩu; `""` = chưa kết nối |
+| `pay` | `{ enabled, trialSeconds, freeWords, packs: [[nghìn đồng, số bài]] }` | Nghe thử và gói nạp (REQ-19, ADR-011); đổi `packs` phải sửa cả `firebase/firestore.rules` |
 | `author` | chuỗi | Tên nhóm/trường (tùy chọn) |
 | `secondsPerLine` | số | Giây cho câu 7 chữ ở chế độ chạy lời theo nhịp |
 
@@ -72,3 +73,10 @@ Luật kiểm tra nằm ở `firebase/firestore.rules`; đổi trường nào ph
 - `anh/{id}-{0..5}`: `du` (ảnh data URL, ≤900000 ký tự).
 - `video/{mã YouTube}`: `tieuDe` (≤150), `moTa` (≤500), `youtube` (trùng mã tài liệu), `tao`.
 - `quan_tri/{uid}`: tài liệu rỗng; có mặt = được đăng, xóa bài. Chỉ sửa trong Firebase Console.
+
+Từ v2.8 (REQ-19, ADR-011). Mã mục: `hat-<id bài>` hoặc `vid-<id video của nhóm>`; đã bán thì không đổi `id`.
+- `vi/{uid}`: `ten` (≤60), `tk` (tên đăng nhập), `luot` (lượt còn), `daNap` (tổng nghìn đồng đã duyệt; > 0 thì mở từ điển), `cuoi` (mục mở gần nhất, để luật kiểm tra).
+- `mua/{uid}_{mã mục}`: `uid`, `bai`, `tao`. Không sửa, không xóa.
+- `nap/{uid}`: yêu cầu đang chờ: `ten`, `tk`, `goi` (10 hoặc 20), `ma` (`SC` + 6 số), `tao`. Mỗi khách một yêu cầu.
+- `so_nap/{uid}-{ma}`: sổ đã duyệt, chỉ admin đọc: `uid`, `ten`, `tk`, `goi`, `ma`, `tao`.
+- `cai_dat/ngan_hang`: `bin` (mã ngân hàng 6 số), `so`, `chu`. Chỉ admin sửa.

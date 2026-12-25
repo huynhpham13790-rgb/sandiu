@@ -66,6 +66,7 @@ export const NAV = [
 ];
 export const NAV_MORE = [
   { path: "bai-viet/", label: "Bài viết", icon: "file-text" },
+  { path: "tai-khoan/", label: "Tài khoản & nạp tiền", icon: "user-round" },
   { path: "hoi-dap/", label: "Hỏi đáp về Soọng Cô", icon: "message-circle-question" },
   { path: "dong-gop/", label: "Góc đóng góp", icon: "hand-heart" },
   { path: "hoc-lieu/", label: "Mã QR & học liệu in", icon: "qr-code" },

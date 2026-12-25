@@ -41,9 +41,11 @@
   <script src="data/quiz.js"></script>
   <script src="assets/vendor/qrcode/qrcode.js"></script>
   <script src="assets/js/core.js"></script>
+  <script src="assets/js/cloud.js"></script>
+  <script src="assets/js/pay.js"></script>
   <script src="assets/js/pages/resources.js"></script>
   <script>
-  (function () {
+  function dung() {
     "use strict";
     var SD = window.SD, U = SD.util, esc = U.esc;
     var p = new URLSearchParams(location.search), doc = p.get("doc") || "loi-hat", out = [];
@@ -70,8 +72,10 @@
       });
     } else if (doc === "tu-dien") {
       head(titles[doc]);
+      var open = SD.pay.dictOpen(), free = SD.dictionary.slice(0, c.pay.freeWords); /* REQ-19 */
+      if (!open) out.push("<p><b>Bản xem thử " + free.length + "/" + SD.dictionary.length + " từ.</b> <a href=\"tai-khoan/\">Đăng nhập và nạp một gói</a> để in đủ.</p>");
       SD.dictGroups.forEach(function (g) {
-        var list = SD.dictionary.filter(function (e) { return e.group === g.id; });
+        var list = SD.dictionary.filter(function (e) { return e.group === g.id && (open || free.indexOf(e) >= 0); });
         if (!list.length) return;
         out.push("<h2>" + esc(g.name) + "</h2><table><tr><th style=\"width:26%\">Từ</th><th>Nghĩa</th><th style=\"width:18%\">Trạng thái</th></tr>" + list.map(function (e) {
           return "<tr><td class=\"pa\">" + esc(e.word) + (e.variants ? " <span class=\"src\">(" + esc(e.variants.join(", ")) + ")</span>" : "") + "</td><td>" + esc(e.mean) + "</td><td class=\"src\">" + esc(SD.statusLabels[e.status].label) + " · [" + esc(e.source) + "]</td></tr>";
@@ -96,7 +100,9 @@
     document.getElementById("doc-title").textContent = titles[doc] || "";
     document.title = (titles[doc] || "Học liệu") + " — " + c.siteName;
     if (doc === "poster-qr") document.getElementById("qr").appendChild(SD.qr.canvas(SD.qr.baseUrl(), 10, 2));
-  })();
+  }
+  /* Từ điển phải biết đã nạp tiền chưa; tài liệu khác dựng ngay */
+  if (/[?&]doc=tu-dien/.test(location.search)) SD.pay.load().then(dung, dung); else dung();
   </script>
 </body>
 </html>

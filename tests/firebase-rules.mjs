@@ -1,9 +1,9 @@
-// REQ-18, ADR-009 — Thử luật bảo vệ và phần đăng/xóa bài với bộ giả lập Firebase trên máy (KHÔNG chạm dữ liệu thật).
+// REQ-18, REQ-19, ADR-009, ADR-011 — Thử luật bảo vệ và phần đăng/xóa bài với bộ giả lập Firebase trên máy (KHÔNG chạm dữ liệu thật).
 // Cách chạy: xem docs/testing.md. Cần Java; bộ giả lập phải đang chạy ở 127.0.0.1 (cổng trong firebase/firebase.json).
 import fs from "node:fs"; import vm from "node:vm"; import crypto from "node:crypto";
 const P="demo-soongco", A="http://127.0.0.1:9198/identitytoolkit.googleapis.com/v1", F="http://127.0.0.1:8188/v1", ROOT=`projects/${P}/databases/(default)/documents`;
 const cfg={apiKey:"x",projectId:P,base:{auth:A,token:"http://127.0.0.1:9198/securetoken.googleapis.com/v1",db:F}};
-const mk=()=>{const c={fetch,crypto:crypto.webcrypto,Date,JSON,Math,encodeURIComponent,setTimeout,sessionStorage:{getItem(){return null},setItem(){},removeItem(){}},SD:{config:{firebase:cfg}}};c.window=c;vm.createContext(c);vm.runInContext(fs.readFileSync(new URL("../assets/js/cloud.js", import.meta.url),"utf8"),c);return c.SD.cloud};
+const mk=()=>{const c={fetch,crypto:crypto.webcrypto,Date,JSON,Math,encodeURIComponent,setTimeout,sessionStorage:{getItem(){return null},setItem(){},removeItem(){}},localStorage:{getItem(){return null},setItem(){},removeItem(){}},SD:{config:{firebase:cfg}}};c.window=c;vm.createContext(c);vm.runInContext(fs.readFileSync(new URL("../assets/js/cloud.js", import.meta.url),"utf8"),c);return c.SD.cloud};
 const J=(u,m,b,t)=>fetch(u,{method:m,headers:{"Content-Type":"application/json",...(t?{Authorization:"Bearer "+t}:{})},body:b&&JSON.stringify(b)}).then(async r=>({s:r.status,j:await r.json()}));
 let bad=0;const T=(n,v)=>{if(!v)bad++;console.log(v?"ok  ":"FAIL",n)};
 const pw="thu-"+crypto.randomBytes(6).toString("hex");
@@ -45,4 +45,43 @@ await C.removeVideo({id:vid}); T("admin xóa video",!(await G.list(5,null,"video
 await C.changePassword("sai",pw+"-moi").then(()=>T("đổi mật khẩu khi sai mật khẩu cũ",0),()=>T("sai mật khẩu cũ thì không đổi được",1));
 await C.changePassword(pw,pw+"-moi"); const N=mk();
 T("mật khẩu cũ hết dùng được",await N.login(ADM,pw).then(()=>0,()=>1)); await N.login(ADM,pw+"-moi"); T("đăng nhập bằng mật khẩu mới",!!N.user());
+// ---------- REQ-19, ADR-011: khách, lượt, nạp tiền ----------
+const K1=`khach-a${run}`.slice(0,30), K2=`khach-b${run}`.slice(0,30), M=mk(), O=mk(), Q=mk(); await Q.login(ADM,pw+"-moi");
+const no=(n,p)=>p.then(()=>T(n,0),e=>T(n,e.status===403)), adminTk=Q.user().id;
+await M.signUp("Khách <b>A</b>",K1,pw); await O.signUp("Khách B",K2,pw);
+const u1=M.user().uid,u2=O.user().uid,t1=M.user().id; let v=await M.wallet();
+T("đăng ký: ví 0 lượt",v.luot===0&&v.daNap===0&&v.tk===K1); T("trùng tên đăng nhập thì báo",await mk().signUp("x",K1,pw).then(()=>0,e=>/đã có người/.test(C.message(e))));
+const cm=(writes,t)=>J(`${F}/${ROOT}:commit`,"POST",{writes},t).then(r=>r.s), TM=[{fieldPath:"tao",setToServerValue:"REQUEST_TIME"}];
+const viUp=(uid,f)=>({update:{name:`${ROOT}/vi/${uid}`,fields:C.encode(f)},updateMask:{fieldPaths:Object.keys(f)}});
+const muaW=(uid,bai,x={})=>({update:{name:`${ROOT}/mua/${uid}_${bai}`,fields:C.encode({uid,bai,...x})},updateTransforms:TM});
+const napW=(uid,f)=>({update:{name:`${ROOT}/nap/${uid}`,fields:C.encode(f)},updateTransforms:TM});
+T("khách không tự cộng lượt",await cm([viUp(u1,{luot:5})],t1)===403); T("khách không tự ghi đã nạp",await cm([viUp(u1,{daNap:10})],t1)===403);
+T("khách không đổi tên ví sang tên khác",await cm([viUp(u1,{tk:"admin"})],t1)===403);
+await no("0 lượt thì không mở được",M.unlock("hat-mot")); T("không ghi thẳng mục đã mua",await cm([muaW(u1,"hat-mot")],t1)===403);
+const N0={ten:v.ten,tk:v.tk,goi:10,ma:"SC123456"};
+T("gói lạ bị chặn",await cm([napW(u1,{...N0,goi:1000})],t1)===403); T("mã lạ bị chặn",await cm([napW(u1,{...N0,ma:"<b>"})],t1)===403);
+T("không giả tên người khác khi nạp",await cm([napW(u1,{...N0,tk:K2})],t1)===403); T("không nạp hộ vào ví người khác",await cm([napW(u2,N0)],t1)===403);
+await M.askTopup(v,10,"SC123456"); T("yêu cầu nạp chờ duyệt",(await M.topup()).ma==="SC123456");
+T("mỗi người một yêu cầu",await M.askTopup(v,20,"SC999999").then(()=>0,e=>e.message==="DANG_CHO")); T("không sửa được yêu cầu đã gửi",await cm([napW(u1,{...N0,goi:20})],t1)===403);
+const get=(n,t)=>J(`${F}/${ROOT}/${n}`,"GET",null,t).then(r=>r.s);
+T("không xem được ví, yêu cầu của người khác",await get("vi/"+u1,O.user().id)===403&&await get("nap/"+u1,O.user().id)===403&&await get("vi/"+u1)===403);
+await no("khách không xem được danh sách chờ",O.topups("nap")); await no("khách không xem được sổ nạp",O.topups("so_nap"));
+const AP=n=>[{delete:`${ROOT}/nap/${n.id}`},{transform:{document:`${ROOT}/vi/${n.id}`,fieldTransforms:[{fieldPath:"luot",increment:{integerValue:"2"}},{fieldPath:"daNap",increment:{integerValue:"10"}}]}}];
+let n1=(await Q.topups("nap")).find(x=>x.id===u1); T("khách không tự duyệt",await cm(AP(n1),t1)===403);
+T("admin cộng sai số lượt bị chặn",await Q.approve(n1,50).then(()=>0,async()=>(await M.wallet()).luot===0)); T("admin cộng lượt khi không có yêu cầu bị chặn",await cm([{transform:{document:`${ROOT}/vi/${u2}`,fieldTransforms:[{fieldPath:"luot",increment:{integerValue:"2"}}]}}],adminTk)===403);
+await M.cancelTopup(); await M.askTopup(v,10,"SC222222"); T("yêu cầu bị thay sau khi admin mở danh sách → không duyệt nhầm",await Q.approve(n1,2).then(()=>0,e=>e.message==="DA_DOI"||(console.log(e.message),0)));
+n1=(await Q.topups("nap")).find(x=>x.id===u1); await Q.approve(n1,2); v=await M.wallet(); T("duyệt gói 10k: +2 lượt",v.luot===2&&v.daNap===10&&!(await M.topup()));
+T("duyệt lần hai không cộng thêm",await Q.approve(n1,2).then(()=>0,e=>e.message==="DA_DOI"||(console.log(e.message),0))&&(await M.wallet()).luot===2); T("sổ nạp có ghi",(await Q.topups("so_nap"))[0].ma==="SC222222");
+T("1 lượt không mở được 2 bài",await cm([viUp(u1,{luot:1,cuoi:"hat-mot"}),muaW(u1,"hat-mot"),muaW(u1,"hat-hai")],t1)===403);
+T("trừ lượt mà không ghi mục bị chặn",await cm([viUp(u1,{luot:1,cuoi:"hat-mot"})],t1)===403); T("không mua cho ví người khác",await cm([viUp(u1,{luot:1,cuoi:"hat-mot"}),muaW(u2,"hat-mot")],t1)===403);
+await M.unlock("hat-mot"); T("mở 1 bài: còn 1 lượt",(await M.wallet()).luot===1&&(await M.owned()).join()==="hat-mot");
+await M.unlock("hat-mot").then(()=>T("mở lại bài đã mở",0),()=>T("mở lại bài đã mở không mất thêm lượt",1)); T("vẫn còn 1 lượt",(await M.wallet()).luot===1);
+await M.unlock("vid-hai"); await no("hết lượt thì không mở được nữa",M.unlock("hat-ba")); T("có đúng 2 mục",(await M.owned()).length===2); T("người khác không thấy mục đã mở",(await O.owned()).length===0);
+T("không xóa, sửa được mục đã mở",await cm([{delete:`${ROOT}/mua/${u1}_hat-mot`}],t1)===403);
+await O.askTopup(await O.wallet(),20,"SC333333"); await Q.approve((await Q.topups("nap")).find(x=>x.id===u2),5); T("gói 20k: +5 lượt",(await O.wallet()).luot===5);
+await O.askTopup(await O.wallet(),20,"SC444444"); await Q.reject((await Q.topups("nap")).find(x=>x.id===u2)); T("từ chối: không cộng lượt",(await O.wallet()).luot===5&&!(await O.topup()));
+const B={bin:"970405",so:"0000000000000",chu:"TAI KHOAN THU"}; await Q.saveBank(B); T("khách đã đăng nhập thấy tài khoản nhận tiền",(await M.bank()).so===B.so);
+T("chưa đăng nhập không thấy tài khoản nhận tiền",await get("cai_dat/ngan_hang")===403); await no("khách không sửa được tài khoản nhận tiền",M.saveBank({...B,so:"1111111"}));
+await no("số tài khoản sai dạng bị chặn",Q.saveBank({...B,so:"12 34"}));
+await M.changePassword(pw,pw+"-2"); T("khách đổi mật khẩu, vẫn là khách",M.user().vai==="khach"); T("khách không vào được trang quản trị",await mk().login(K1,pw+"-2").then(()=>0,e=>e.message==="KHONG_QUYEN"));
 console.log(bad?"CÓ LỖI "+bad:"TẤT CẢ ĐẠT");process.exit(bad?1:0);

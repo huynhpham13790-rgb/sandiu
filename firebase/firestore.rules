@@ -1,4 +1,4 @@
-// REQ-18, ADR-009 — Luật bảo vệ dữ liệu bài viết và video. Dán vào Firebase Console → Firestore → Rules → Publish.
+// REQ-18, REQ-19, ADR-009, ADR-011 — Luật bảo vệ bài viết, video, tài khoản khách và lượt mở khóa. Dán vào Firebase Console → Firestore → Rules → Publish.
 // Ai cũng xem được bài; chỉ tài khoản có trong bộ sưu tập "quan_tri" (tên tài liệu = UID) mới đăng, xóa được.
 rules_version = '2';
 service cloud.firestore {
@@ -38,6 +38,64 @@ service cloud.firestore {
       allow read: if true;
       allow create: if laAdmin() && videoHopLe(request.resource.data, id);
       allow delete: if laAdmin();
+    }
+    // ---------- REQ-19, ADR-011: khách đăng ký, nạp tiền, mở khóa ----------
+    // Khách không tự cộng lượt được: lượt chỉ tăng khi admin duyệt đúng một yêu cầu nạp đang chờ.
+    function laToi(uid) { return request.auth != null && request.auth.uid == uid; }
+    function vi(uid) { return /databases/$(database)/documents/vi/$(uid); }
+    function nap(uid) { return /databases/$(database)/documents/nap/$(uid); }
+    function mua(uid, bai) { return /databases/$(database)/documents/mua/$(uid + '_' + bai); }
+    match /vi/{uid} {
+      allow get: if laToi(uid) || laAdmin();
+      allow create: if laToi(uid)
+        && request.resource.data.keys().hasOnly(['ten', 'tk', 'luot', 'daNap', 'cuoi'])
+        && request.resource.data.ten is string && request.resource.data.ten.size() > 0 && request.resource.data.ten.size() <= 60
+        && request.resource.data.tk is string && request.resource.data.tk.matches('^[a-z0-9._-]{3,30}$')
+        && request.auth.token.email == request.resource.data.tk + '@vanhoasoongco.github.io'
+        && request.resource.data.luot == 0 && request.resource.data.daNap == 0 && request.resource.data.cuoi == '';
+      // Dùng 1 lượt = trừ đúng 1 và ghi đúng 1 mục mới vào "mua" trong cùng một lần ghi
+      allow update: if laToi(uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['luot', 'cuoi'])
+        && request.resource.data.luot == resource.data.luot - 1 && request.resource.data.luot >= 0
+        && request.resource.data.cuoi is string && request.resource.data.cuoi.matches('^(hat|vid)-[a-z0-9-]{1,60}$')
+        && !exists(mua(uid, request.resource.data.cuoi)) && existsAfter(mua(uid, request.resource.data.cuoi));
+      // Duyệt = cộng đúng số lượt của gói và xóa yêu cầu trong cùng một lần ghi, nên không duyệt trùng được
+      allow update: if laAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['luot', 'daNap'])
+        && exists(nap(uid)) && !existsAfter(nap(uid))
+        && request.resource.data.daNap == resource.data.daNap + get(nap(uid)).data.goi
+        && request.resource.data.luot == resource.data.luot + (get(nap(uid)).data.goi == 10 ? 2 : 5);
+    }
+    match /mua/{id} {
+      allow read: if request.auth != null && resource.data.uid == request.auth.uid;
+      allow create: if request.auth != null && request.resource.data.keys().hasOnly(['uid', 'bai', 'tao'])
+        && request.resource.data.uid == request.auth.uid && id == request.auth.uid + '_' + request.resource.data.bai
+        && request.resource.data.tao == request.time
+        && getAfter(vi(request.auth.uid)).data.cuoi == request.resource.data.bai
+        && getAfter(vi(request.auth.uid)).data.luot == get(vi(request.auth.uid)).data.luot - 1;
+    }
+    // Mỗi khách chỉ có một yêu cầu nạp đang chờ (mã tài liệu = UID)
+    match /nap/{uid} {
+      allow get: if laToi(uid) || laAdmin();
+      allow list: if laAdmin();
+      allow create: if laToi(uid) && request.resource.data.keys().hasOnly(['ten', 'tk', 'goi', 'ma', 'tao'])
+        && request.resource.data.goi in [10, 20] && request.resource.data.ma is string && request.resource.data.ma.matches('^SC[0-9]{6}$')
+        && request.resource.data.ten == get(vi(uid)).data.ten && request.resource.data.tk == get(vi(uid)).data.tk
+        && request.resource.data.tao == request.time;
+      allow delete: if laToi(uid) || laAdmin();
+    }
+    // Sổ các lần đã duyệt: chỉ admin xem và ghi, không sửa, không xóa
+    match /so_nap/{id} {
+      allow read: if laAdmin();
+      allow create: if laAdmin() && request.resource.data.keys().hasOnly(['uid', 'ten', 'tk', 'goi', 'ma', 'tao']) && request.resource.data.tao == request.time;
+    }
+    // Tài khoản nhận tiền: chỉ người đã đăng nhập thấy, chỉ admin sửa
+    match /cai_dat/ngan_hang {
+      allow get: if request.auth != null;
+      allow create, update: if laAdmin() && request.resource.data.keys().hasOnly(['bin', 'so', 'chu'])
+        && request.resource.data.bin is string && request.resource.data.bin.matches('^[0-9]{6}$')
+        && request.resource.data.so is string && request.resource.data.so.matches('^[0-9A-Za-z]{4,19}$')
+        && request.resource.data.chu is string && request.resource.data.chu.size() > 0 && request.resource.data.chu.size() <= 60;
     }
     // Danh sách admin chỉ sửa được trong Firebase Console; mỗi người chỉ tự kiểm tra được chính mình
     match /quan_tri/{uid} { allow get: if request.auth != null && request.auth.uid == uid; }

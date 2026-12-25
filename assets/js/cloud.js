@@ -30,6 +30,7 @@
   C.decode = function (doc) {
     var o = { id: String(doc.name || "").split("/").pop() }, f = doc.fields || {};
     Object.keys(f).forEach(function (k) { var v = f[k]; o[k] = "integerValue" in v ? Number(v.integerValue) : "timestampValue" in v ? v.timestampValue : v.stringValue; });
+    o._sua = doc.updateTime; /* để duyệt nạp tiền đúng bản đang xem */
     return o;
   };
 
@@ -53,6 +54,10 @@
     if (/WEAK_PASSWORD|PASSWORD_DOES_NOT_MEET/.test(m)) return "Mật khẩu mới quá yếu. Hãy đặt dài hơn.";
     if (/TOO_MANY_ATTEMPTS/.test(m)) return "Nhập sai quá nhiều lần. Chờ ít phút rồi thử lại.";
     if (/USER_DISABLED/.test(m)) return "Tài khoản này đã bị khóa.";
+    if (/EMAIL_EXISTS/.test(m)) return "Tên đăng nhập này đã có người dùng. Hãy chọn tên khác.";
+    if (/OPERATION_NOT_ALLOWED|ADMIN_ONLY_OPERATION/.test(m)) return "Web chưa mở đăng ký tài khoản.";
+    if (m === "DANG_CHO") return "Bạn đang có một yêu cầu nạp chờ duyệt.";
+    if (m === "DA_DOI") return "Yêu cầu này đã được xử lý hoặc vừa thay đổi. Danh sách đã tải lại.";
     if (m === "KHONG_QUYEN") return "Tài khoản này chưa được cấp quyền đăng bài.";
     if (m === "TRUNG") return "Video này đã có trong mục Video mới đăng.";
     if (m === "HET_PHIEN" || e && e.status === 401 || /TOKEN_EXPIRED|INVALID_REFRESH_TOKEN/.test(m)) return "Phiên đăng nhập đã hết. Hãy đăng nhập lại.";
@@ -76,9 +81,13 @@
   };
 
   /* ---------- Đăng nhập: chỉ nhớ trong thẻ đang mở (máy dùng chung ở trường) ---------- */
-  var S = null;
-  function save(s) { S = s; try { if (s) sessionStorage.setItem("sd:phien", JSON.stringify(s)); else sessionStorage.removeItem("sd:phien"); } catch (e) { /* chế độ riêng tư */ } }
-  try { S = JSON.parse(sessionStorage.getItem("sd:phien") || "null"); } catch (e) { S = null; }
+  /* Khách có thể chọn "Nhớ trên máy này" (nho = true) → lưu ở localStorage; admin thì không */
+  var S = null, KEY = "sd:phien";
+  function save(s) {
+    S = s;
+    try { sessionStorage.removeItem(KEY); localStorage.removeItem(KEY); if (s) (s.nho ? localStorage : sessionStorage).setItem(KEY, JSON.stringify(s)); } catch (e) { /* chế độ riêng tư */ }
+  }
+  try { S = JSON.parse(sessionStorage.getItem(KEY) || localStorage.getItem(KEY) || "null"); } catch (e) { S = null; }
   C.user = function () { return S; };
   C.logout = function () { save(null); };
   async function token() {
@@ -87,23 +96,24 @@
     var j;
     try { j = await post(key(base("token") + "/token"), { grant_type: "refresh_token", refresh_token: S.refresh }); }
     catch (e) { if (e.message !== "MANG") { save(null); throw new Error("HET_PHIEN"); } throw e; }
-    save({ id: j.id_token, refresh: j.refresh_token, uid: j.user_id, email: S.email, exp: Date.now() + Number(j.expires_in) * 1000 });
+    save({ id: j.id_token, refresh: j.refresh_token, uid: j.user_id, email: S.email, vai: S.vai, nho: S.nho, exp: Date.now() + Number(j.expires_in) * 1000 });
     return S.id;
   }
   C.login = async function (email, pass) {
     var j = await post(key(base("auth") + "/accounts:signInWithPassword"), { email: C.loginEmail(email), password: pass, returnSecureToken: true });
     try { await call(key(base("db") + "/" + root() + "/quan_tri/" + j.localId), { headers: { Authorization: "Bearer " + j.idToken } }); }
     catch (e) { throw e.status === 404 || e.status === 403 ? new Error("KHONG_QUYEN") : e; }
-    save({ id: j.idToken, refresh: j.refreshToken, uid: j.localId, email: j.email, exp: Date.now() + Number(j.expiresIn) * 1000 });
+    begin(j, "admin", false);
   };
+  function begin(j, vai, nho) { save({ id: j.idToken, refresh: j.refreshToken, uid: j.localId, email: j.email, vai: vai, nho: !!nho, exp: Date.now() + Number(j.expiresIn) * 1000 }); }
 
   /* Đổi mật khẩu: phải nhập đúng mật khẩu cũ; đổi xong các phiên ở máy khác hết hiệu lực khi tới hạn gia hạn */
   C.changePassword = async function (oldPass, newPass) {
     if (!S) throw new Error("HET_PHIEN");
-    var email = S.email;
-    await C.login(email, oldPass);
+    var email = S.email, nho = S.nho, login = S.vai === "khach" ? function (e, p) { return C.memberLogin(e, p, nho); } : C.login;
+    await login(email, oldPass);
     await post(key(base("auth") + "/accounts:update"), { idToken: S.id, password: newPass, returnSecureToken: true });
-    await C.login(email, newPass);
+    await login(email, newPass);
   };
 
   /* ---------- Đăng / xóa (bài và ảnh đi cùng một lần ghi: hoặc xong hết, hoặc không gì cả) ---------- */
@@ -130,4 +140,66 @@
     for (var i = 0; i < (p.soAnh || 0); i++) w.push({ delete: root() + "/anh/" + p.id + "-" + i });
     await post(key(base("db") + "/" + root() + ":commit"), { writes: w }, await token());
   };
+
+  /* ---------- Khách: đăng ký, lượt mở khóa, nạp tiền (REQ-19, ADR-011) ---------- */
+  function commit(writes) { return token().then(function (t) { return post(key(base("db") + "/" + root() + ":commit"), { writes: writes }, t); }); }
+  async function getDoc(path) { /* không có → null */
+    var t = await token();
+    try { return C.decode(await call(key(base("db") + "/" + root() + "/" + path), { headers: { Authorization: "Bearer " + t } })); }
+    catch (e) { if (e.status === 404) return null; throw e; }
+  }
+  async function query(q) {
+    var rows = await post(key(base("db") + "/" + root() + ":runQuery"), { structuredQuery: q }, await token());
+    return rows.filter(function (r) { return r.document; }).map(function (r) { return C.decode(r.document); });
+  }
+  var TIME = [{ fieldPath: "tao", setToServerValue: "REQUEST_TIME" }];
+  function inc(f, n) { return { fieldPath: f, increment: { integerValue: String(n) } }; }
+  C.userName = function (s) { s = String(s || "").trim().toLowerCase(); return /^[a-z0-9._-]{3,30}$/.test(s) ? s : ""; };
+  C.shortName = function (email) { return String(email || "").replace(/@vanhoasoongco\.github\.io$/, ""); };
+  C.memberLogin = async function (name, pass, nho) {
+    begin(await post(key(base("auth") + "/accounts:signInWithPassword"), { email: C.loginEmail(name), password: pass, returnSecureToken: true }), "khach", nho);
+  };
+  C.signUp = async function (ten, name, pass, nho) {
+    begin(await post(key(base("auth") + "/accounts:signUp"), { email: C.loginEmail(name), password: pass, returnSecureToken: true }), "khach", nho);
+    await C.wallet(ten);
+  };
+  /* Ví của mình; chưa có (vd. mất mạng giữa lúc đăng ký) thì tạo ví 0 lượt */
+  C.wallet = async function (ten) {
+    var v = await getDoc("vi/" + S.uid); if (v) return v;
+    var tk = C.shortName(S.email), o = { ten: ten || tk, tk: tk, luot: 0, daNap: 0, cuoi: "" };
+    await commit([{ update: { name: root() + "/vi/" + S.uid, fields: C.encode(o) }, currentDocument: { exists: false } }]);
+    return o;
+  };
+  C.owned = async function () {
+    return (await query({ from: [{ collectionId: "mua" }], where: { fieldFilter: { field: { fieldPath: "uid" }, op: "EQUAL", value: { stringValue: S.uid } } } })).map(function (d) { return d.bai; });
+  };
+  C.unlock = async function (bai) {
+    await token(); var u = S.uid;
+    await commit([
+      { update: { name: root() + "/vi/" + u, fields: C.encode({ cuoi: bai }) }, updateMask: { fieldPaths: ["cuoi"] }, updateTransforms: [inc("luot", -1)], currentDocument: { exists: true } },
+      { update: { name: root() + "/mua/" + u + "_" + bai, fields: C.encode({ uid: u, bai: bai }) }, updateTransforms: TIME, currentDocument: { exists: false } }]);
+  };
+  C.bank = function () { return getDoc("cai_dat/ngan_hang"); };
+  C.saveBank = function (b) { return commit([{ update: { name: root() + "/cai_dat/ngan_hang", fields: C.encode({ bin: b.bin, so: b.so, chu: b.chu }) } }]); };
+  C.topup = function () { return getDoc("nap/" + S.uid); };
+  C.askTopup = async function (v, goi, ma) {
+    if (await C.topup()) throw new Error("DANG_CHO");
+    await commit([{ update: { name: root() + "/nap/" + S.uid, fields: C.encode({ ten: v.ten, tk: v.tk, goi: goi, ma: ma }) }, updateTransforms: TIME, currentDocument: { exists: false } }]);
+  };
+  C.cancelTopup = function () { return commit([{ delete: root() + "/nap/" + S.uid }]); };
+  C.topups = function (col, limit) { /* col: "nap" (đang chờ, cũ trước) hoặc "so_nap" (đã duyệt, mới trước) */
+    return query({ from: [{ collectionId: col }], orderBy: [{ field: { fieldPath: "tao" }, direction: col === "nap" ? "ASCENDING" : "DESCENDING" }], limit: limit || 100 });
+  };
+  /* Yêu cầu đã bị rút / thay / người khác duyệt → máy chủ từ chối cả lần ghi */
+  function stale(e) { if (/NOT_FOUND|FAILED_PRECONDITION|base version|No document|does not match/i.test(e.message) || e.status === 409) throw new Error("DA_DOI"); throw e; }
+  C.approve = function (n, luot) {
+    return commit([
+      { delete: root() + "/nap/" + n.id, currentDocument: { updateTime: n._sua } },
+      { transform: { document: root() + "/vi/" + n.id, fieldTransforms: [inc("luot", luot), inc("daNap", n.goi)] } },
+      { update: { name: root() + "/so_nap/" + n.id + "-" + n.ma, fields: C.encode({ uid: n.id, ten: n.ten, tk: n.tk, goi: n.goi, ma: n.ma }) }, updateTransforms: TIME, currentDocument: { exists: false } }]).catch(async function (e) {
+      if (e.status !== 403) stale(e); /* 403: yêu cầu đã xử lý / đổi, hoặc luật chưa cập nhật — xem lại để báo đúng */
+      var c = await getDoc("nap/" + n.id); throw c && c._sua === n._sua ? e : new Error("DA_DOI");
+    });
+  };
+  C.reject = function (n) { return commit([{ delete: root() + "/nap/" + n.id, currentDocument: { updateTime: n._sua } }]).catch(stale); };
 })();

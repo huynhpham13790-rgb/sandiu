@@ -1,5 +1,6 @@
 // REQ-18 — Khung trang Bài viết (bai-viet/) và trang quản trị (quan-tri/); nội dung bài nạp từ Firebase khi mở trang (ADR-009).
 import { icon, breadcrumbs, photo, credit } from "../lib/site.mjs";
+import { PAY_JS } from "./parts.mjs";
 
 export default function posts(SD) {
   const R = "../";
@@ -15,7 +16,7 @@ export default function posts(SD) {
 <noscript><p class="empty">Trang này cần bật JavaScript để xem bài.</p></noscript>`
   }, {
     path: "quan-tri/", title: "Quản trị nội dung", noindex: true, description: "Trang đăng nhập dành cho quản trị viên để đăng và xóa bài viết, video.",
-    crumbs: [crumbs[0], { label: "Quản trị", path: "quan-tri/" }], scripts: [...base, "assets/js/pages/admin.js"],
+    crumbs: [crumbs[0], { label: "Quản trị", path: "quan-tri/" }], scripts: [...PAY_JS, "assets/js/pages/admin.js"],
     body: `<section class="band tight"><div class="wrap ad-wrap"><h1>Quản trị nội dung</h1>
   <div id="ad-off" class="notice warn" hidden>${icon("triangle-alert")}<div><p>Chưa kết nối Firebase. Xem hướng dẫn trong docs/content-guide.md, mục 11.</p></div></div>
   <form id="ad-login" class="card ad-form ad-narrow" hidden>
@@ -27,7 +28,8 @@ export default function posts(SD) {
     <p class="ad-bar"><span>Đang đăng nhập: <b id="ad-who"></b></span><button type="button" class="btn btn-line" id="ad-logout">Đăng xuất</button></p>
     <div class="ad-tabs" role="group" aria-label="Chọn mục quản trị">
       <button type="button" class="btn btn-navy" data-ad="bai" aria-pressed="true">${icon("file-text")} Bài viết</button>
-      <button type="button" class="btn btn-line" data-ad="video" aria-pressed="false">${icon("video")} Thư viện video</button></div>
+      <button type="button" class="btn btn-line" data-ad="video" aria-pressed="false">${icon("video")} Thư viện video</button>
+      <button type="button" class="btn btn-line" data-ad="nap" aria-pressed="false">${icon("user-round")} Nạp tiền <span id="ad-napn"></span></button></div>
     <div id="ad-sec-bai">
     <form id="ad-post" class="card ad-form"><h2>Đăng bài mới</h2>
       <label for="ad-title">Tiêu đề</label><input id="ad-title" maxlength="150" required>
@@ -50,6 +52,18 @@ export default function posts(SD) {
     </form>
     <div class="card" style="margin-top:22px"><h2>Video đã đăng</h2><p id="ad-vlist-msg" class="ad-msg" role="status"></p><ul id="ad-vlist" class="ad-list"></ul>
       <button type="button" class="btn btn-line" id="ad-vmore" hidden>Xem thêm</button></div>
+    </div>
+    <div id="ad-sec-nap" hidden>
+    <div class="card"><h2>Chờ duyệt</h2><p>Mở ứng dụng ngân hàng, tìm đúng <b>nội dung</b> và <b>số tiền</b> rồi mới bấm Duyệt.</p>
+      <p id="ad-nap-msg" class="ad-msg" role="status"></p><ul id="ad-nap" class="ad-list nap"></ul>
+      <button type="button" class="btn btn-line" id="ad-nap-re">Tải lại</button></div>
+    <div class="card" style="margin-top:22px"><h2>Đã duyệt gần đây</h2><ul id="ad-so" class="ad-list"></ul></div>
+    <form id="ad-bank" class="card ad-form ad-narrow" style="margin-top:22px"><h2>Tài khoản nhận tiền</h2>
+      <p class="small muted">Ai đăng ký tài khoản trên web cũng thấy được thông tin này. Chỉ nhập khi chủ tài khoản đồng ý.</p>
+      <label for="ad-bin">Ngân hàng</label><select id="ad-bin"></select>
+      <label for="ad-so-tk">Số tài khoản</label><input id="ad-so-tk" maxlength="19" autocomplete="off" required>
+      <label for="ad-chu">Tên chủ tài khoản</label><input id="ad-chu" maxlength="60" autocomplete="off" required>
+      <button type="submit" class="btn btn-red">Lưu tài khoản nhận tiền</button><p id="ad-bank-msg" class="ad-msg" role="status"></p></form>
     </div>
     <form id="ad-pw" class="card ad-form ad-narrow" style="margin-top:22px"><h2>Đổi mật khẩu</h2>
       <label for="ad-pw-old">Mật khẩu hiện tại</label><input id="ad-pw-old" type="password" autocomplete="current-password" required>

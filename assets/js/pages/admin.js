@@ -1,14 +1,14 @@
-/* REQ-18 — Trang quản trị: đăng nhập, đăng và xóa bài viết, video của Thư viện (ADR-009). Quyền thật nằm ở firebase/firestore.rules, trang này chỉ là giao diện. */
+/* REQ-18, REQ-19 — Trang quản trị: đăng nhập, đăng và xóa bài viết, video của Thư viện (ADR-009), duyệt nạp tiền (ADR-011). Quyền thật nằm ở firebase/firestore.rules, trang này chỉ là giao diện. */
 (function () {
   "use strict";
   var SD = window.SD, U = SD.util, C = SD.cloud, $ = U.$, MAX = 6;
-  var login = $("#ad-login"), panel = $("#ad-panel"), form = $("#ad-post"), posts, videos;
+  var login = $("#ad-login"), panel = $("#ad-panel"), form = $("#ad-post"), posts, videos, pay;
   var pics = []; /* [{full, thumb}] */
   function say(el, msg, bad) { el.textContent = msg; el.className = "ad-msg" + (bad ? " bad" : ""); }
   function show() {
-    var u = C.user(), on = C.ready();
+    var u = C.user(), on = C.ready(); if (u && u.vai === "khach") u = null; /* tài khoản khách không phải admin */
     $("#ad-off").hidden = on; login.hidden = !on || !!u; panel.hidden = !on || !u;
-    if (on && u) { $("#ad-who").textContent = String(u.email).replace(/@vanhoasoongco\.github\.io$/, ""); posts.load(); videos.load(); }
+    if (on && u) { $("#ad-who").textContent = String(u.email).replace(/@vanhoasoongco\.github\.io$/, ""); posts.load(); videos.load(); pay.load(); }
   }
   function failed(e, el) { say(el, C.message(e), true); if (!C.user()) { show(); say($("#ad-login-msg"), C.message(e), true); } }
 
@@ -18,7 +18,7 @@
     catch (x) { say(m, C.message(x), true); }
     b.disabled = false;
   });
-  $("#ad-logout").addEventListener("click", function () { C.logout(); posts.clear(); videos.clear(); show(); });
+  $("#ad-logout").addEventListener("click", function () { C.logout(); posts.clear(); videos.clear(); pay.clear(); show(); });
 
   $("#ad-pw").addEventListener("submit", async function (e) {
     e.preventDefault(); var m = $("#ad-pw-msg"), b = $("#ad-pw button"), n = $("#ad-pw-new").value;
@@ -110,6 +110,43 @@
     catch (x) { failed(x, m); }
     b.disabled = false;
   });
+  /* ---------- Nạp tiền (REQ-19): duyệt là cộng lượt ngay nên cũng phải bấm hai lần ---------- */
+  pay = (function () {
+    var P = SD.pay, rows = [], armed = null, ul = $("#ad-nap"), m = $("#ad-nap-msg");
+    function who(n) { return "<b>" + U.esc(n.ten) + "</b> (" + U.esc(n.tk) + ")<br>Nội dung <b>" + U.esc(n.ma) + "</b>, số tiền <b>" + n.goi + ".000đ</b>"; }
+    function time(n) { return "<small>" + U.esc(new Date(n.tao).toLocaleString("vi-VN")) + "</small>"; }
+    function disarm() { if (armed) { armed.textContent = armed.getAttribute("data-t"); armed.classList.remove("arm"); armed = null; } }
+    $("#ad-bin").innerHTML = Object.keys(P.banks).map(function (k) { return '<option value="' + k + '">' + P.banks[k] + "</option>"; }).join("");
+    async function load(keep) {
+      try {
+        var r = await Promise.all([C.topups("nap"), C.topups("so_nap", 20), C.bank()]); rows = r[0]; armed = null;
+        $("#ad-napn").textContent = rows.length ? "(" + rows.length + ")" : "";
+        if (!keep) say(m, rows.length ? "" : "Không có yêu cầu nào đang chờ.");
+        ul.innerHTML = rows.map(function (n, i) { return "<li><span>" + who(n) + "</span>" + time(n) + '<span class="pay-act"><button type="button" class="btn btn-navy" data-t="Duyệt" data-ok="' + i + '">Duyệt</button><button type="button" class="btn btn-line" data-t="Từ chối" data-no="' + i + '">Từ chối</button></span></li>'; }).join("");
+        $("#ad-so").innerHTML = r[1].map(function (n) { return "<li><span>" + who(n) + "</span>" + time(n) + "</li>"; }).join("") || '<li class="muted">Chưa duyệt lần nào.</li>';
+        if (r[2]) { $("#ad-bin").value = r[2].bin; $("#ad-so-tk").value = r[2].so; $("#ad-chu").value = r[2].chu; }
+      } catch (e) { say(m, C.message(e), true); }
+    }
+    ul.addEventListener("click", async function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      var ok = b.hasAttribute("data-ok"), n = rows[Number(b.getAttribute(ok ? "data-ok" : "data-no"))];
+      if (armed !== b) { disarm(); armed = b; b.textContent = ok ? "Tiền đã về, duyệt" : "Bấm lần nữa để từ chối"; b.classList.add("arm"); setTimeout(function () { if (armed === b) disarm(); }, 6000); return; }
+      armed = null; U.$$("button", ul).forEach(function (x) { x.disabled = true; });
+      try {
+        if (ok) await C.approve(n, P.packs.filter(function (p) { return p[0] === n.goi; })[0][1]); else await C.reject(n);
+        say(m, (ok ? "Đã duyệt cho " : "Đã từ chối ") + n.ten + ".");
+      } catch (x) { failed(x, m); }
+      await load(true);
+    });
+    $("#ad-nap-re").addEventListener("click", function () { load(); });
+    $("#ad-bank").addEventListener("submit", async function (e) {
+      e.preventDefault(); var mm = $("#ad-bank-msg"), so = $("#ad-so-tk").value.replace(/[\s.-]/g, ""), chu = $("#ad-chu").value.trim();
+      if (!/^[0-9A-Za-z]{4,19}$/.test(so)) return say(mm, "Số tài khoản chỉ gồm 4–19 chữ số hoặc chữ cái.", true);
+      if (!chu) return say(mm, "Chưa nhập tên chủ tài khoản.", true);
+      try { await C.saveBank({ bin: $("#ad-bin").value, so: so, chu: chu }); say(mm, "Đã lưu. Hãy tự quét thử mã ở trang Tài khoản trước khi mời mọi người nạp."); } catch (x) { failed(x, mm); }
+    });
+    return { load: load, clear: function () { rows = []; ul.innerHTML = $("#ad-so").innerHTML = ""; $("#ad-bank").reset(); $("#ad-napn").textContent = ""; } };
+  })();
   U.$$("[data-ad]").forEach(function (b) {
     b.addEventListener("click", function () {
       U.$$("[data-ad]").forEach(function (x) { var on = x === b; x.setAttribute("aria-pressed", on); x.classList.toggle("btn-navy", on); x.classList.toggle("btn-line", !on); $("#ad-sec-" + x.getAttribute("data-ad")).hidden = !on; });

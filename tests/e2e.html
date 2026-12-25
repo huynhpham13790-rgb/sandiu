@@ -16,7 +16,7 @@
 </head>
 <body>
   <div id="wrapframe"><iframe id="app" allow="autoplay" title="Trang đang kiểm thử"></iframe></div>
-  <div><h1>Kiểm thử đầu-cuối (REQ-01 … REQ-18)</h1><div id="summary">Đang chạy…</div><div id="log"></div></div>
+  <div><h1>Kiểm thử đầu-cuối (REQ-01 … REQ-19)</h1><div id="summary">Đang chạy…</div><div id="log"></div></div>
   <script>
   /* Bộ kiểm thử chạy trong trình duyệt trên bản đã dựng (_site/): lần lượt mở từng trang trong khung 390px (điện thoại),
    * thao tác như người dùng và kiểm tra kết quả; cuối cùng thử khung 1440px và 2560px.
@@ -132,6 +132,14 @@
         ok(rows.every(function (r) { return r.querySelector(".pa").textContent.trim() && r.querySelector(".vn").textContent.trim(); }), "thiếu cột");
         ok(vis("#pbar"), "thanh phát"); eq(W.getComputedStyle($("#pbar")).position, "fixed", "vị trí thanh phát");
       });
+      await t("REQ-19 nghe thử: tua quá 15 giây thì dừng và hiện hộp mở khóa; mở khóa rồi thì nghe hết", async function () {
+        var P = W.SD.pay, pl = W.SD.currentPlayer, m = pl.media; m.muted = true; await until(function () { return m.duration > 0; });
+        ok(vis('[data-lock="hat-mung-nha-moi"] [data-buy]'), "nút Mở cả bài"); pl.seek(14); pl.play();
+        await until(function () { return vis(".pay-dlg"); }, 5000, "hộp mở khóa khi hát tới 15 giây"); ok(!pl.isPlaying() && m.currentTime <= 15.01, "chưa dừng"); noOverflow("hộp mở khóa"); click(".pay-dlg [data-x]");
+        click($$("#lyrics tr.lrow")[5]); await until(function () { return vis(".pay-dlg"); }, 3000, "hộp mở khóa khi bấm câu 6"); await sleep(300); ok(!pl.isPlaying() && m.currentTime <= 15.01, "bấm câu 6 lọt khóa"); click(".pay-dlg [data-x]");
+        P.state.owned = ["hat-mung-nha-moi"]; P.render(); ok($('[data-lock] a[download][href$="mung-nha-moi.mp3"]'), "nút tải về");
+        pl.seek(20); await sleep(300); ok(m.currentTime > 19 && !vis(".pay-dlg"), "đã mở mà vẫn chặn"); pl.seek(0);
+      });
       await t("REQ-03 bấm Phát → câu đang hát được tô sáng và chạy tiếp", async function () {
         /* tắt tiếng: Chrome chỉ cho kịch bản tự phát khi không có tiếng */
         eq(W.SD.currentPlayer.getMode(), "media", "bài có bản ghi"); W.SD.currentPlayer.media.muted = true;
@@ -169,6 +177,10 @@
         ok($(".vcard").classList.contains("tvcard"), "video đầu tiên phải là của nhóm"); ok($$("video.tv").length >= 7, "số video");
         var v = $$("video.tv")[4]; v.muted = true; await v.play(); await until(function () { return v.currentTime > 0.2; }, 8000, "phát"); v.pause(); eq(v.videoWidth, 1280, "khổ hình");
       });
+      await t("REQ-19 video của nhóm chỉ xem thử 15 giây, không có nút tải; video YouTube không khóa", async function () {
+        eq($$("[data-lock]").length, 7, "số video khóa"); ok(!$(".yt [data-lock]")); var v = $$("video.tv")[4]; eq(v.getAttribute("controlslist"), "nodownload");
+        v.currentTime = 30; await until(function () { return vis(".pay-dlg"); }, 5000, "hộp mở khóa"); await sleep(200); ok(v.currentTime <= 15.01 && v.paused, "tua lọt khóa"); click(".pay-dlg [data-x]");
+      });
       await t("REQ-16 thư viện video: có video theo vùng, chưa nạp YouTube trước khi bấm", function () {
         ok($$(".vcard").length >= 10, "số video"); ok(!$("iframe"), "đã nạp iframe sẵn"); noOverflow("thư viện video");
       });
@@ -195,7 +207,12 @@
         click('[data-g="tat-ca"]');
       });
       await t("REQ-04 từ không có → hiện thông báo trống", async function () {
-        type("#dict-q", "xyzxyz"); await until(function () { return vis("#dict-empty"); }, 2000, "trống"); type("#dict-q", "");
+        type("#dict-q", "xyzxyz"); /* trống */ await until(function () { return vis("#dict-empty"); }, 2000, "trống"); type("#dict-q", "");
+      });
+      await t("REQ-19 từ điển: 10 từ xem thử, còn lại ẩn nghĩa; đã nạp thì hiện hết", async function () {
+        await until(function () { return $$(".entry").filter(vis).length === 30; }); var hien = function () { return $$(".entry .mean").filter(vis).length; };
+        eq(hien(), 10, "số nghĩa đang hiện"); click(".dict-locked .dict-buy"); ok(vis(".pay-dlg")); click(".pay-dlg [data-x]");
+        W.SD.pay.state.wallet = { luot: 0, daNap: 10 }; W.SD.pay.render(); eq(hien(), 30, "đã nạp"); ok(!vis("#dict-buy"));
       });
 
       /* ---------- Trò chơi ---------- */
@@ -289,6 +306,26 @@
         type("#ad-vyt", "https://example.com/x"); type("#ad-vtitle", "Tên"); click("#ad-vsend"); await sleep(60); ok(!sent, "link sai vẫn đăng");
         type("#ad-vyt", "https://youtube.com/shorts/U30dji4nHjM"); click("#ad-vsend"); await until(function () { return sent; }); eq(sent.youtube, "U30dji4nHjM");
         await sleep(100); click("#ad-vlist .ad-del"); await sleep(50); ok(!removed); click("#ad-vlist .ad-del"); await until(function () { return removed === "U30dji4nHjM"; });
+      });
+
+      await t("REQ-19 tài khoản: đăng ký, chọn gói, hiện mã QR đúng tiền và nội dung, tên lạ không thành HTML", async function () {
+        await open("tai-khoan/", "#ac-reg"); var C = W.SD.cloud, P = W.SD.pay, user = null, vi = { ten: "<b>Lan</b>", tk: "lan2010", luot: 0, daNap: 0 }, nap = null, up = 0;
+        C.ready = function () { return true; }; C.user = function () { return user; }; C.wallet = async function () { return vi; }; C.owned = async function () { return ["hat-mung-nha-moi"]; };
+        C.signUp = async function () { up++; user = { uid: "u", email: "lan2010@vanhoasoongco.github.io", vai: "khach" }; };
+        C.topup = async function () { return nap; }; C.bank = async function () { return { bin: "970405", so: "0000000000000", chu: "TAI KHOAN THU" }; };
+        C.askTopup = async function (v, goi, ma) { nap = { goi: goi, ma: ma }; }; await P.load(); ok(vis("#ac-reg") && !vis("#ac-panel"));
+        type("#ac-r-ten", "Lan"); type("#ac-r-tk", "Lân!"); type("#ac-r-mk", "thu-thu"); type("#ac-r-mk2", "thu-thu"); click("#ac-reg button[type=submit]"); await sleep(60); eq(up, 0, "tên sai vẫn đăng ký");
+        type("#ac-r-tk", "lan2010"); type("#ac-r-mk2", "khac"); click("#ac-reg button[type=submit]"); await sleep(60); eq(up, 0, "mật khẩu khác nhau vẫn đăng ký");
+        type("#ac-r-mk2", "thu-thu"); click("#ac-reg button[type=submit]"); await until(function () { return vis("#ac-panel") && vis("#ac-packs"); }); eq($("#ac-name").textContent, "<b>Lan</b>"); eq($$("#ac-owned li a[download]").length, 1);
+        click('#ac-packs input[value="1"]'); click("#ac-ask"); await until(function () { return vis("#ac-qr canvas"); }); eq(nap.goi, 20); eq($("#ac-ma").textContent, nap.ma); eq($("#ac-tien").textContent, "20.000đ"); noOverflow("tai-khoan");
+      });
+      await t("REQ-19 quản trị nạp tiền: tài khoản khách không vào được; duyệt phải bấm hai lần, đúng số lượt", async function () {
+        await open("quan-tri/", "#ad-panel"); var C = W.SD.cloud, user = { email: "k@k", vai: "khach" }, done = null, rows = [{ id: "u", ten: "<i>Lan</i>", tk: "lan2010", goi: 20, ma: "SC123456", tao: "2026-12-25T03:00:00Z" }];
+        C.ready = function () { return true; }; C.user = function () { return user; }; C.list = async function () { return []; }; C.bank = async function () { return null; };
+        C.topups = async function (c) { return c === "nap" ? rows : []; }; C.approve = async function (n, l) { done = [n.ma, l]; rows = []; };
+        W.SD.admin.show(); ok(!vis("#ad-panel") && vis("#ad-login"), "khách vào được trang quản trị"); user = { email: "thu@thu.test", vai: "admin" }; W.SD.admin.show(); click('[data-ad="nap"]');
+        await until(function () { return vis("#ad-nap [data-ok]"); }); ok(!$("#ad-nap i"), "HTML lạ"); noOverflow("quan-tri nạp"); click("#ad-nap [data-ok]"); await sleep(60); ok(!done, "duyệt ngay lần bấm đầu");
+        click("#ad-nap [data-ok]"); await until(function () { return done; }); eq(done.join(), "SC123456,5"); await until(function () { return !$("#ad-nap li"); });
       });
 
       sec("Màn hình máy tính & màn hình rất rộng (REQ-15)");

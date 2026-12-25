@@ -15,6 +15,10 @@ SD.config = {
   /* REQ-18: nơi lưu bài viết (Firebase). Hai mã này là mã nhận dạng công khai, không phải mật khẩu (ADR-009).
    * Không đổi sang gói trả phí Blaze. Để "" thì mục Bài viết hiện "đang được chuẩn bị". */
   firebase: { apiKey: "AIzaSyDec17YP-WvTd3dDmJ3wR_hbfPjMcqvsOo", projectId: "vanhoasoongco" },
+  /* REQ-19, ADR-011: nghe thử rồi nạp tiền để mở khóa. enabled: false → mọi thứ lại xem miễn phí.
+   * trialSeconds: số giây nghe/xem thử; freeWords: số từ điển xem miễn phí; packs: gói nạp [nghìn đồng, số bài] —
+   * đổi gói phải sửa cả firebase/firestore.rules. SỐ TÀI KHOẢN KHÔNG GHI Ở ĐÂY: admin nhập ở trang quan-tri/, mục Nạp tiền. */
+  pay: { enabled: true, trialSeconds: 15, freeWords: 10, packs: [[10, 2], [20, 5]] },
   /* Tên nhóm/trường thực hiện (hiện ở chân trang và học liệu in). Để "" nếu chưa muốn hiện. */
   author: "",
   /* Thời lượng mặc định mỗi câu (giây) khi CHƯA có bản ghi — chế độ chạy lời theo nhịp (REQ-03). */
