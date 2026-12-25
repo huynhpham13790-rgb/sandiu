@@ -137,7 +137,7 @@
         ok(vis('[data-lock="hat-mung-nha-moi"] [data-buy]'), "nút Mở cả bài"); pl.seek(14); pl.play();
         await until(function () { return vis(".pay-dlg"); }, 5000, "hộp mở khóa khi hát tới 15 giây"); ok(!pl.isPlaying() && m.currentTime <= 15.01, "chưa dừng"); noOverflow("hộp mở khóa"); click(".pay-dlg [data-x]");
         click($$("#lyrics tr.lrow")[5]); await until(function () { return vis(".pay-dlg"); }, 3000, "hộp mở khóa khi bấm câu 6"); await sleep(300); ok(!pl.isPlaying() && m.currentTime <= 15.01, "bấm câu 6 lọt khóa"); click(".pay-dlg [data-x]");
-        P.state.owned = ["hat-mung-nha-moi"]; P.render(); ok($('[data-lock] a[download][href$="mung-nha-moi.mp3"]'), "nút tải về");
+        eq($$("#lyrics tr.locked").length, 6, "số câu bị khóa"); P.state.owned = ["hat-mung-nha-moi"]; P.render(); eq($$("#lyrics tr.locked").length, 0, "mở rồi vẫn khóa câu"); ok($('[data-lock] a[download][href$="mung-nha-moi.mp3"]'), "nút tải về");
         pl.seek(20); await sleep(300); ok(m.currentTime > 19 && !vis(".pay-dlg"), "đã mở mà vẫn chặn"); pl.seek(0);
       });
       await t("REQ-03 bấm Phát → câu đang hát được tô sáng và chạy tiếp", async function () {
@@ -326,6 +326,15 @@
         W.SD.admin.show(); ok(!vis("#ad-panel") && vis("#ad-login"), "khách vào được trang quản trị"); user = { email: "thu@thu.test", vai: "admin" }; W.SD.admin.show(); click('[data-ad="nap"]');
         await until(function () { return vis("#ad-nap [data-ok]"); }); ok(!$("#ad-nap i"), "HTML lạ"); noOverflow("quan-tri nạp"); click("#ad-nap [data-ok]"); await sleep(60); ok(!done, "duyệt ngay lần bấm đầu");
         click("#ad-nap [data-ok]"); await until(function () { return done; }); eq(done.join(), "SC123456,5"); await until(function () { return !$("#ad-nap li"); });
+      });
+
+      await t("REQ-19 bài chưa có bản ghi: chạy nhịp tới câu 3 thì dừng, tua hay câu sau đều không lọt; chưa nhập số tài khoản thì dùng ảnh QR", async function () {
+        await open("bai-hat/mua-xuan/", "#lyrics tr.lrow"); var pl = W.SD.currentPlayer; eq(pl.getMode(), "nhip"); eq($$("#lyrics tr.locked").length, 2);
+        pl.setRate(8); pl.play(); await until(function () { return vis(".pay-dlg"); }, 6000, "dừng ở câu 3"); ok(!pl.isPlaying() && pl.activeIndex === 1, "câu " + pl.activeIndex); click(".pay-dlg [data-x]");
+        click("#pbar .b-next"); ok(vis(".pay-dlg"), "nút câu sau"); eq(pl.activeIndex, 1); click(".pay-dlg [data-x]"); pl.seek(18); ok(vis(".pay-dlg") && pl.activeIndex === 1, "tua lọt");
+        await open("tai-khoan/", "#ac-reg"); var C = W.SD.cloud; C.ready = function () { return true; }; C.user = function () { return { uid: "u", email: "lan@x", vai: "khach" }; };
+        C.wallet = async function () { return { ten: "Lan", tk: "lan", luot: 0, daNap: 0 }; }; C.owned = async function () { return ["hat-mua-xuan"]; }; C.bank = async function () { return null; }; C.topup = async function () { return { goi: 10, ma: "SC123456" }; };
+        await W.SD.pay.load(); await until(function () { return $("#ac-qr img") && $("#ac-qr img").naturalWidth > 0; }); ok(vis("#ac-tay") && !vis("#ac-so")); eq($("#ac-ma").textContent, "SC123456"); ok(!$("#ac-owned a[download]")); noOverflow("tai-khoan ảnh QR");
       });
 
       sec("Màn hình máy tính & màn hình rất rộng (REQ-15)");

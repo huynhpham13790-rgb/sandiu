@@ -679,3 +679,5 @@ button { cursor: pointer; }
 .ac-wait { display: grid; gap: 20px; } #ac-qr canvas { display: block; width: min(300px, 100%); height: auto; margin: 0 auto; } .ac-wait dd { overflow-wrap: anywhere; font-weight: 700; }
 @media (min-width: 760px) { .ac-wait { grid-template-columns: 300px minmax(0, 1fr); } }
 .ad-list.nap li { grid-template-columns: minmax(0, 1fr); } .ad-list.nap small, .ad-list.nap button { grid-row: auto; grid-column: auto; } .ad-list span { overflow-wrap: anywhere; } .ad-list .arm { background: var(--red); color: #fff; border-color: var(--red); }
+.ltable tr.locked td { filter: blur(6px); user-select: none; cursor: pointer; } .ltable tr.locked .say { visibility: hidden; }
+#ac-qr img { display: block; width: min(300px, 100%); height: auto; margin: 0 auto; border-radius: 8px; } .ac-tk[hidden], #ac-tay[hidden] { display: none; }

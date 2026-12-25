@@ -61,11 +61,14 @@
       head(only && songs[0] ? "Lời bài: " + songs[0].title : titles[doc], "Ba lớp lời: Tiếng Sán Dìu (chữ gốc) – Phiên âm tiếng Việt – Dịch nghĩa");
       songs.forEach(function (s, i) {
         out.push("<div class=\"song\"><h2>" + (only ? "" : (i + 1) + ". ") + esc(s.title) + "</h2><div class=\"src\">Nơi sưu tầm: " + esc(s.region) + " · " + esc(s.performer) + "</div>");
+        var con = SD.pay.owns("hat-" + s.id) ? Infinity : c.pay.freeLines, thieu = false; /* REQ-19: chưa mở thì chỉ in mấy câu đầu */
         s.parts.forEach(function (pt) {
+          var ls = pt.lines.slice(0, con); con -= ls.length; if (ls.length < pt.lines.length) thieu = true; if (!ls.length) return;
           if (pt.label) out.push("<h3>" + esc(pt.label) + "</h3>");
           out.push("<table><tr><th style=\"width:24%\">Tiếng Sán Dìu (chữ gốc)</th><th>Phiên âm tiếng Việt</th><th>Dịch nghĩa</th></tr>" +
-            pt.lines.map(function (l) { return "<tr><td class=\"sd" + (l.sd ? " has" : "") + "\">" + (l.sd ? esc(l.sd).replace(/\[([^\]]+)\]/g, "<u class=\"unsure\">$1</u>") + (l.sdStatus === "suy-luan" ? "<sup>*</sup>" : "") : "(chờ số hóa)") + "</td><td class=\"pa\">" + esc(l.pa) + "</td><td>" + esc(l.vn) + "</td></tr>"; }).join("") + "</table>");
+            ls.map(function (l) { return "<tr><td class=\"sd" + (l.sd ? " has" : "") + "\">" + (l.sd ? esc(l.sd).replace(/\[([^\]]+)\]/g, "<u class=\"unsure\">$1</u>") + (l.sdStatus === "suy-luan" ? "<sup>*</sup>" : "") : "(chờ số hóa)") + "</td><td class=\"pa\">" + esc(l.pa) + "</td><td>" + esc(l.vn) + "</td></tr>"; }).join("") + "</table>");
         });
+        if (thieu) out.push("<p><b>Bản xem thử.</b> <a href=\"bai-hat/" + s.id + "/\">Mở khóa bài này</a> để in đủ lời.</p>");
         if (s.parts.some(function (pt) { return pt.lines.some(function (l) { return l.sd && l.sdStatus === "suy-luan"; }); })) out.push("<div class=\"src\">* Chữ gốc là bản phục dựng từ phiên âm và lời dịch, chưa được nghệ nhân kiểm chứng; chữ gạch chân chấm là chữ chưa chắc.</div>");
         if (s.note) out.push("<div class=\"src\">Ghi chú: " + esc(s.note) + "</div>");
         out.push(src(s.source) + "</div>");
@@ -101,8 +104,8 @@
     document.title = (titles[doc] || "Học liệu") + " — " + c.siteName;
     if (doc === "poster-qr") document.getElementById("qr").appendChild(SD.qr.canvas(SD.qr.baseUrl(), 10, 2));
   }
-  /* Từ điển phải biết đã nạp tiền chưa; tài liệu khác dựng ngay */
-  if (/[?&]doc=tu-dien/.test(location.search)) SD.pay.load().then(dung, dung); else dung();
+  /* Từ điển, lời hát phải biết đã mở khóa chưa; tài liệu khác dựng ngay */
+  if (!/[?&]doc=(phieu|poster)/.test(location.search)) SD.pay.load().then(dung, dung); else dung();
   </script>
 </body>
 </html>

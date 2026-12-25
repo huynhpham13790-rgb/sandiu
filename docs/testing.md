@@ -28,7 +28,7 @@ REQ-03 bảng 3 cột, thanh phát cố định, phát → tô sáng câu chạy
 REQ-17 kho nghệ nhân có nguồn · REQ-04 tìm không dấu, lọc nhóm 7 mục, trạng thái trống · REQ-05 4 chế độ, chọn đáp án tô đúng, thi đội ·
 REQ-06 ghim đủ, bấm danh sách mở chú thích, cảnh báo vị trí ước lượng · REQ-08 biểu mẫu/hướng dẫn · REQ-09 QR, đổi đích, 4 học liệu in ·
 REQ-11 bảng tình trạng + nguồn ·
-REQ-19 nghe thử dừng ở 15 giây (phát, tua, bấm câu), video của nhóm khóa còn YouTube không, từ điển 10 từ, đăng ký, mã chuyển khoản, admin duyệt hai lần bấm · không có lỗi JavaScript.
+REQ-19 nghe thử dừng ở 15 giây (phát, tua, bấm câu), video của nhóm khóa còn YouTube không, lời 2 câu đầu, từ điển 10 từ, đăng ký, mã chuyển khoản, admin duyệt hai lần bấm · không có lỗi JavaScript.
 
 **Đã bỏ so với bản 1.0:** ca "đồng bộ theo mốc t của file âm thanh thật (WAV tạo tại chỗ)" — trang bài hát v2 đọc bản ghi từ dữ liệu dựng sẵn
 nên không còn chèn được file thử. Logic thời gian vẫn được kiểm thử đơn vị (`SD.playerTiming`); phát bản ghi thật kiểm tra tay (TC-M03) khi có bài có `media`.
@@ -53,7 +53,7 @@ nên không còn chèn được file thử. Logic thời gian vẫn được ki�
 |---|---|
 | `npm test` | dựng 33 trang; 20 + 55 + 10 + 24 ca — đạt hết |
 | Chặn máy chủ nền bản đồ (OSM, CARTO) | 0 ô nền tải được, bản đồ vẫn hiện nhờ nền dự phòng |
-| `tests/e2e.html` tại máy | 50/50 đạt (thẻ phải luôn hiển thị; thẻ ra nền thì ca REQ-03 trình phát có thể lỗi vì Chrome dừng khung hình); bản đăng thật v2.5.0: 43/43 |
+| `tests/e2e.html` tại máy | 51/51 đạt (thẻ phải luôn hiển thị; thẻ ra nền thì ca REQ-03 trình phát có thể lỗi vì Chrome dừng khung hình); bản đăng thật v2.5.0: 43/43 |
 | Đăng bài thật có ảnh + video, xem như khách, xóa (Firebase thật) | Đạt; bài và ảnh đều mất sau khi xóa |
 | Đo tràn ngang trang chủ ở 1280 → 2560px (11 độ rộng) | Không tràn |
 | TC-M01, TC-M02, TC-M09 (xem bằng mắt 390px, ~1500px, 2493px) | Đạt |

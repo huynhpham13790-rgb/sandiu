@@ -1,6 +1,6 @@
 // REQ-02, REQ-03, REQ-14, REQ-15 — Kho làn điệu (tất cả / theo chủ đề / theo vùng) và trang từng bài hát.
 import { esc, icon, breadcrumbs, sourceLine, badge, photo, credit } from "../lib/site.mjs";
-import { lyricTable, songSidebar, themeChips, songCard, REGIONS, regionOf, ytFacade, videoLd, PAY_JS, lockBar, wordLocked, wordLockNote } from "./parts.mjs";
+import { lyricTable, songSidebar, themeChips, songCard, REGIONS, regionOf, ytFacade, videoLd, PAY_JS, lockBar, wordLocked, wordLockNote, freeLines } from "./parts.mjs";
 
 const LIB_CRUMB = { label: "Kho làn điệu", path: "lan-dieu/" };
 const HOME = { label: "Trang chủ", path: "" };
@@ -77,7 +77,7 @@ function songPage(SD, s, idx) {
     <section class="tabpanel lesson card frame" id="hoc" role="tabpanel">
       <h2>Bản dịch &amp; học lời ca${sevens ? " (7 chữ)" : ""}</h2>
       ${media || sync ? "" : `<div class="notice info mode-note">${icon("info")}<div><p>Bài này <b>chưa có bản ghi khớp lời</b>. Trình phát đang <b>chạy lời theo nhịp</b> (${cfg.secondsPerLine} giây/câu 7 chữ) để bạn đọc theo<span class="say-hint">; nút ${icon("volume-2")} đọc thử bằng giọng máy — chỉ để tham khảo cách đọc chữ quốc ngữ.</span><span class="say-none">.</span>${vids.length || related.length ? " Nghe giọng hát thật ở tab <a href=\"#ghi-am\">Nghe bản ghi thật</a>." : ""}</p></div></div>`}
-      ${media ? lockBar(SD, "hat-" + s.id, s.title, R + media.src) : ""}
+      ${lockBar(SD, "hat-" + s.id, s.title, media ? R + media.src : "")}
       <div class="layer-row" role="group" aria-label="Chọn cột hiển thị"><span>Hiện cột:</span>
         <button type="button" class="chip" data-layer="sd" aria-pressed="true">Chữ gốc</button>
         <button type="button" class="chip" data-layer="pa" aria-pressed="true">Phiên âm</button>
@@ -147,7 +147,7 @@ function songPage(SD, s, idx) {
       "@context": "https://schema.org", "@type": "MusicComposition", name: s.title, inLanguage: "vi",
       genre: "Dân ca Sán Dìu — hát Soọng Cô", url: cfg.siteUrl + `bai-hat/${s.id}/`,
       locationCreated: { "@type": "Place", name: s.region },
-      lyrics: { "@type": "CreativeWork", text: lines.map((l) => `${l.pa} — ${l.vn}`).join("\n") },
+      lyrics: { "@type": "CreativeWork", text: lines.slice(0, freeLines(SD, s)).map((l) => `${l.pa} — ${l.vn}`).join("\n") },
       citation: [].concat(s.source).map((id) => SD.sources[id].url)
     }, ...vids.map(videoLd)]
   };

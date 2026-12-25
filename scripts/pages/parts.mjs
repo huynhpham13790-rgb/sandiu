@@ -11,18 +11,21 @@ export const REGIONS = [
 ];
 export const regionOf = (s) => REGIONS.find((r) => r.test(s));
 
+export const freeLines = (SD, s) => SD.config.pay.enabled ? SD.config.pay.freeLines : Infinity;
 /* Bảng lời 3 cột: Chữ gốc – Phiên âm – Dịch nghĩa (REQ-03) */
 /* Chữ gốc: "[字]" = chữ chưa chắc (hai lượt phục dựng không trùng nhau) — xem docs/contracts/data.md, ADR-006 */
 export const sdHtml = (sd) => esc(sd).replace(/\[([^\]]+)\]/g, '<span class="unsure" title="Chữ chưa chắc">$1</span>');
 const RECON_TITLE = "Chữ Hán phục dựng từ phiên âm và lời dịch (không có bản chép tay gốc) — chưa được nghệ nhân kiểm chứng. Chữ mờ gạch chấm là chữ chưa chắc.";
 export function lyricTable(SD, song, { interactive = true } = {}) {
-  const lines = SD.util.songLines(song);
+  let lines = SD.util.songLines(song);
+  const free = freeLines(SD, song); /* REQ-19: các câu sau bị làm mờ; bảng không tương tác (trang chủ) chỉ in phần miễn phí */
+  if (!interactive) lines = lines.slice(0, free);
   const recon = lines.some((l) => l.sd && l.sdStatus === "suy-luan");
   let i = 0;
   const rows = [];
   for (const l of lines) {
     if (l.first && l.partLabel) rows.push(`<tr class="part"><td colspan="3">${esc(l.partLabel)}</td></tr>`);
-    rows.push(`<tr class="lrow" data-i="${i}"${interactive ? ' tabindex="0"' : ""}>
+    rows.push(`<tr class="lrow${i >= free ? " locked" : ""}" data-i="${i}"${interactive ? ' tabindex="0"' : ""}>
       <td class="sd${l.sd ? " has" : ""}${l.sdStatus === "suy-luan" ? " recon" : ""}"${l.sdStatus === "suy-luan" ? ` title="${RECON_TITLE}"` : ""} lang="${l.sd ? "zh-Hant" : "vi"}">${l.sd ? sdHtml(l.sd) : "Chữ gốc chờ nghệ nhân số hóa"}</td>
       <td class="pa">${esc(l.pa)}${interactive ? `<button type="button" class="say" data-say="${i}" aria-label="Đọc câu này bằng giọng máy" title="Giọng máy đọc theo chữ quốc ngữ — chỉ tham khảo">${icon("volume-2")}</button>` : ""}</td>
       <td class="vn">${esc(l.vn)}</td></tr>`);
@@ -56,7 +59,7 @@ export const mmss = (s) => Math.floor(s / 60) + ":" + String(s % 60).padStart(2,
 /* REQ-19: các mục cần mở khóa; mã "hat-<id bài>" hoặc "vid-<id video>" lưu trong Firestore nên không đổi id sau khi đã bán */
 export const PAY_JS = ["data/config.js", "assets/js/cloud.js", "assets/js/pay.js"];
 export const lockItems = (SD) => [
-  ...SD.songs.filter((s) => s.media).map((s) => ({ id: "hat-" + s.id, name: s.title, href: `bai-hat/${s.id}/`, src: s.media.src })),
+  ...SD.songs.map((s) => ({ id: "hat-" + s.id, name: s.title, href: `bai-hat/${s.id}/`, src: s.media ? s.media.src : "" })),
   ...(SD.teamVideos || []).map((v) => ({ id: "vid-" + v.id, name: v.title, href: `ghi-am/#v-${v.id}`, src: v.src }))];
 export const lockBar = (SD, id, name, src) => SD.config.pay.enabled ? `<div class="lock" data-lock="${esc(id)}" data-name="${esc(name)}" data-src="${esc(src)}"></div>` : "";
 /* Từ điển: chỉ số từ đầu tiên xem miễn phí */

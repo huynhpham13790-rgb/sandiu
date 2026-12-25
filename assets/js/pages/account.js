@@ -15,7 +15,7 @@
     $("#ac-luot").textContent = w ? w.luot : "–";
     $("#ac-dict").textContent = P.dictOpen() ? "Đã mở hết" : "Đang xem thử";
     var own = ITEMS.filter(function (i) { return P.owns(i.id); });
-    $("#ac-owned").innerHTML = own.length ? own.map(function (i) { return '<li><a href="../' + U.esc(i.href) + '">' + U.esc(i.name) + '</a><small>' + (i.id.indexOf("hat-") ? "Video" : "Ghi âm") + '</small><a class="btn btn-line" href="../' + U.esc(i.src) + '" download>Tải về</a></li>'; }).join("") : '<li class="muted">Chưa mở bài nào. Vào bài muốn nghe rồi bấm “Mở cả bài”.</li>';
+    $("#ac-owned").innerHTML = own.length ? own.map(function (i) { return '<li><a href="../' + U.esc(i.href) + '">' + U.esc(i.name) + '</a><small>' + (i.id.indexOf("hat-") ? "Video" : i.src ? "Lời và bản ghi" : "Lời bài hát") + "</small>" + (i.src ? '<a class="btn btn-line" href="../' + U.esc(i.src) + '" download>Tải về</a>' : "") + "</li>"; }).join("") : '<li class="muted">Chưa mở bài nào. Vào bài muốn nghe rồi bấm “Mở cả bài”.</li>';
     topup();
   };
   async function topup() {
@@ -25,11 +25,16 @@
   }
   function draw() {
     clearTimeout(timer);
-    $("#ac-nobank").hidden = !!bank; $("#ac-packs").hidden = !bank || !!ask; $("#ac-wait").hidden = !bank || !ask;
-    if (!bank || !ask) return;
-    var box = $("#ac-qr"), c = SD.qr.canvas(P.vietqr(bank, ask.goi * 1000, ask.ma), 6, 4);
-    c.setAttribute("role", "img"); c.setAttribute("aria-label", "Mã QR chuyển khoản " + money(ask.goi)); box.innerHTML = ""; box.appendChild(c);
-    $("#ac-bank").textContent = P.banks[bank.bin] || "Mã ngân hàng " + bank.bin; $("#ac-so").textContent = bank.so; $("#ac-chu").textContent = bank.chu;
+    var img = SD.config.pay.qrImage, on = !!(bank || img);
+    $("#ac-nobank").hidden = on; $("#ac-packs").hidden = !on || !!ask; $("#ac-wait").hidden = !on || !ask;
+    if (!on || !ask) return;
+    var box = $("#ac-qr"), c;
+    U.$$(".ac-tk").forEach(function (n) { n.hidden = !bank; }); $("#ac-tay").hidden = !!bank;
+    if (bank) {
+      c = SD.qr.canvas(P.vietqr(bank, ask.goi * 1000, ask.ma), 6, 4); c.setAttribute("role", "img"); c.setAttribute("aria-label", "Mã QR chuyển khoản " + money(ask.goi));
+      $("#ac-bank").textContent = P.banks[bank.bin] || "Mã ngân hàng " + bank.bin; $("#ac-so").textContent = bank.so; $("#ac-chu").textContent = bank.chu;
+    } else { c = new Image(); c.src = "../" + img; c.alt = "Mã QR nhận chuyển khoản"; } /* ảnh cố định: khách tự nhập số tiền, nội dung */
+    box.innerHTML = ""; box.appendChild(c);
     $("#ac-tien").textContent = money(ask.goi); $("#ac-ma").textContent = ask.ma;
     timer = setTimeout(poll, 20000);
   }
@@ -88,6 +93,7 @@
     var b = this; if (!b.classList.contains("arm")) { b.classList.add("arm"); b.textContent = "Bấm lần nữa để hủy (chỉ khi chưa chuyển tiền)"; setTimeout(function () { b.classList.remove("arm"); b.textContent = "Hủy yêu cầu"; }, 5000); return; }
     b.disabled = true; try { await C.cancelTopup(); await topup(); } catch (e) { say($("#ac-pay-msg"), C.message(e), true); } b.disabled = false;
   });
+  $("#ac-copy").addEventListener("click", function () { var t = ask.ma; if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { U.toast("Đã sao chép " + t); }, function () { U.toast(t); }); else U.toast(t); });
   $("#ac-check").addEventListener("click", async function () { this.disabled = true; clearTimeout(timer); await P.load(); this.disabled = false; if (ask) U.toast("Chưa duyệt. Quản trị viên đang kiểm tra tiền về."); });
   back(); P.onchange();
 })();

@@ -12,7 +12,7 @@ export default function account(SD) {
     scripts: [...PAY_JS, "assets/vendor/qrcode/qrcode.js", "assets/js/pages/resources.js", "assets/js/pages/account.js"],
     inline: `<script type="application/json" id="ac-items">${JSON.stringify(lockItems(SD)).replace(/</g, "\\u003c")}</script>`,
     body: `<section class="band tight"><div class="wrap ad-wrap">${breadcrumbs(crumbs, "../")}<h1>Tài khoản và nạp tiền</h1>
-  <p>Ai cũng nghe thử được ${pay.trialSeconds} giây. Nạp tiền để nghe, xem cả bài, tải về máy và xem hết từ điển.</p>
+  <p>Ai cũng nghe thử được ${pay.trialSeconds} giây và xem ${pay.freeLines} câu đầu mỗi bài. Nạp tiền để nghe, xem cả bài, tải bản ghi về máy và xem hết từ điển.</p>
   <p id="ac-msg" class="ad-msg" role="status"></p>
   <div id="ac-off" class="notice warn" hidden>${icon("triangle-alert")}<div><p>Phần tài khoản đang được chuẩn bị.</p></div></div>
   <div id="ac-guest" hidden>
@@ -43,7 +43,8 @@ export default function account(SD) {
       <div id="ac-wait" class="ac-wait" hidden><div id="ac-qr"></div><div>
         <p><span class="badge warn">${icon("clock")} Chờ chuyển khoản và duyệt</span></p>
         <p>Mở ứng dụng ngân hàng, quét mã. Trước khi chuyển, kiểm tra đúng tên người nhận, số tiền và nội dung.</p>
-        <dl class="kv"><div><dt>Ngân hàng</dt><dd id="ac-bank"></dd></div><div><dt>Số tài khoản</dt><dd id="ac-so"></dd></div><div><dt>Người nhận</dt><dd id="ac-chu"></dd></div><div><dt>Số tiền</dt><dd id="ac-tien"></dd></div><div><dt>Nội dung (bắt buộc)</dt><dd id="ac-ma"></dd></div></dl>
+        <p id="ac-tay" class="notice"><span>Mã này <b>chưa có sẵn số tiền và nội dung</b>. Bạn tự nhập đúng hai dòng dưới đây, thiếu nội dung thì không duyệt được.</span></p>
+        <dl class="kv"><div class="ac-tk"><dt>Ngân hàng</dt><dd id="ac-bank"></dd></div><div class="ac-tk"><dt>Số tài khoản</dt><dd id="ac-so"></dd></div><div class="ac-tk"><dt>Người nhận</dt><dd id="ac-chu"></dd></div><div><dt>Số tiền</dt><dd id="ac-tien"></dd></div><div><dt>Nội dung (bắt buộc)</dt><dd><span id="ac-ma"></span> <button type="button" class="linklike" id="ac-copy">Sao chép</button></dd></div></dl>
         <p class="small muted">Chuyển xong thì chờ quản trị viên kiểm tra và duyệt. Bạn có thể đóng trang rồi quay lại sau.</p>
         <div class="pay-act"><button type="button" class="btn btn-navy" id="ac-check">Kiểm tra đã duyệt chưa</button><button type="button" class="btn btn-line" id="ac-cancel">Hủy yêu cầu</button></div></div></div>
       <p id="ac-pay-msg" class="ad-msg" role="status"></p></div>

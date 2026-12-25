@@ -15,11 +15,13 @@ Thầy muốn bản ghi âm, video của nhóm và từ điển chỉ xem ở m�
 - **Khóa mềm:** tệp mp3, mp4 vẫn công khai trên GitHub. Người biết kỹ thuật vẫn lấy được. Đây là lựa chọn của chủ dự án.
 - **Lượt thì chắc:** `firebase/firestore.rules` chỉ cho lượt tăng khi admin duyệt đúng một yêu cầu đang chờ (cộng lượt và xóa yêu cầu trong cùng một lần ghi);
   khách chỉ trừ được đúng 1 lượt cho đúng 1 bài mới. Gói (10 → 2, 20 → 5) ghi trong cả luật và `data/config.js`.
-- 1 lượt = 1 bản ghi âm hoặc 1 video; mở rồi thì nghe, tải không giới hạn. Nạp gói bất kỳ thì xem hết từ điển.
-- Miễn phí: video YouTube (của người khác), lời bài hát, trò chơi, bản đồ, bài viết.
-- **Số tài khoản không nằm trong repo** (quy tắc 4 của `CLAUDE.md`): admin nhập ở `quan-tri/`, lưu ở `cai_dat/ngan_hang`, chỉ người đã đăng nhập đọc được.
+- 1 lượt = 1 bài hát (cả lời và bản ghi nếu có) hoặc 1 video; mở rồi thì nghe, xem, tải không giới hạn. Nạp gói bất kỳ thì xem hết từ điển.
+- Miễn phí: video YouTube (của người khác), **2 câu đầu** mỗi bài hát, trò chơi, bản đồ, bài viết. Các câu sau được làm mờ (chủ dự án chốt 25/12).
+- **Mã QR nhận tiền** là ảnh `assets/img/nap-tien/qr.webp` do chủ dự án gửi và yêu cầu dùng trên web (25/12): ngoại lệ có chủ ý của quy tắc 4 trong `CLAUDE.md`,
+  vì ảnh có tên và số tài khoản, ai cũng xem được. Gỡ: xóa ảnh, đặt `pay.qrImage: ""`; bản cũ vẫn còn trong lịch sử git.
+- Muốn mã có sẵn số tiền và nội dung: admin nhập số tài khoản ở `quan-tri/`, lưu ở `cai_dat/ngan_hang`, chỉ người đã đăng nhập đọc được.
   Vì ai cũng đăng ký được nên vẫn phải coi là công khai; chỉ nhập khi chủ tài khoản đồng ý.
-- Mã VietQR tạo ngay trên máy khách (`SD.pay.vietqr`), có sẵn số tiền và nội dung `SC` + 6 số để admin đối chiếu. Không gửi gì cho dịch vụ ngoài.
+- Khi đó mã VietQR tạo ngay trên máy khách (`SD.pay.vietqr`), có sẵn số tiền và nội dung `SC` + 6 số để admin đối chiếu. Không gửi gì cho dịch vụ ngoài.
 - Khách đăng ký bằng tên đăng nhập + mật khẩu, không thu email hay số điện thoại. Đổi lại: quên mật khẩu thì không lấy lại được.
 - Phiên của khách chỉ nhớ trong thẻ, trừ khi tự chọn "Nhớ trên máy này".
 

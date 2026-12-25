@@ -57,7 +57,7 @@
   }
   async function unlock(b) {
     var item = b.getAttribute("data-unlock"), m = U.$(".ad-msg", dlg); b.disabled = true; m.textContent = "Đang mở khóa…"; m.className = "ad-msg";
-    try { await C.unlock(item); await P.load(); dlg.close(); U.toast("Đã mở khóa. Bạn nghe và tải về thoải mái."); }
+    try { await C.unlock(item); await P.load(); dlg.close(); U.toast("Đã mở khóa. Bạn nghe, xem cả bài thoải mái."); }
     catch (e) { await P.load(); if (P.owns(item)) return dlg.close(); m.textContent = C.message(e); m.className = "ad-msg bad"; b.disabled = false; }
   }
   P.priceText = function () { return P.packs.map(function (p) { return p[0] + ".000đ được " + p[1] + " bài"; }).join(", "); };
@@ -65,9 +65,9 @@
   P.prompt = function (item, name) {
     var d = box(), w = st.wallet, body, act;
     if (d.open) return;
-    if (!st.user) { body = item ? "Đăng ký hoặc đăng nhập, nạp tiền rồi mở khóa để nghe, xem cả bài và tải về máy." : "Đăng ký hoặc đăng nhập rồi nạp một gói bất kỳ để xem hết từ điển."; act = '<button type="button" class="btn btn-red" data-go>Đăng ký / Đăng nhập</button>'; }
+    if (!st.user) { body = item ? "Đăng ký hoặc đăng nhập, nạp tiền rồi mở khóa để nghe, xem cả bài và tải bản ghi về máy." : "Đăng ký hoặc đăng nhập rồi nạp một gói bất kỳ để xem hết từ điển."; act = '<button type="button" class="btn btn-red" data-go>Đăng ký / Đăng nhập</button>'; }
     else if (!w) { body = st.error || "Đang tải tài khoản, thử lại sau vài giây."; act = '<button type="button" class="btn btn-red" data-go>Vào tài khoản</button>'; }
-    else if (item && w.luot > 0) { body = "Bạn còn " + w.luot + " lượt. Dùng 1 lượt để mở bài này; mở rồi thì nghe và tải về không giới hạn."; act = '<button type="button" class="btn btn-red" data-unlock="' + U.esc(item) + '">Dùng 1 lượt để mở</button>'; }
+    else if (item && w.luot > 0) { body = "Bạn còn " + w.luot + " lượt. Dùng 1 lượt để mở bài này; mở rồi thì nghe, xem không giới hạn."; act = '<button type="button" class="btn btn-red" data-unlock="' + U.esc(item) + '">Dùng 1 lượt để mở</button>'; }
     else { body = item ? "Bạn đã hết lượt mở khóa." : "Nạp một gói bất kỳ để xem hết từ điển."; act = '<button type="button" class="btn btn-red" data-go>Nạp tiền</button>'; }
     d.innerHTML = '<h2 id="pay-h">' + (item ? "Mở khóa cả bài" : "Mở khóa từ điển") + "</h2>" + (name ? "<p><b>" + U.esc(name) + "</b></p>" : "") + "<p>" + U.esc(body) + '</p><p class="small muted">Giá: ' + U.esc(P.priceText()) + '.</p><div class="pay-act">' + act + '<button type="button" class="btn btn-line" data-x>Để sau</button></div><p class="ad-msg" role="status"></p>';
     if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
@@ -95,9 +95,11 @@
       var item = n.getAttribute("data-lock"), name = n.getAttribute("data-name"), src = n.getAttribute("data-src"), v = n.closest(".vcard"), on = P.owns(item);
       if (v && (v = U.$("video", v))) { if (on) v.removeAttribute("controlslist"); else v.setAttribute("controlslist", "nodownload"); }
       n.innerHTML = on
-        ? '<span class="badge ok">' + I("circle-check") + ' Đã mở khóa</span><a class="btn btn-line" href="' + U.esc(src) + '" download>' + I("download") + " Tải về máy</a>"
-        : '<span class="badge warn">' + I("clock") + " Nghe thử " + P.trial + ' giây</span><button type="button" class="btn btn-red" data-buy="' + U.esc(item) + '" data-name="' + U.esc(name) + '">Mở cả bài</button>';
+        ? '<span class="badge ok">' + I("circle-check") + ' Đã mở khóa</span>' + (src ? '<a class="btn btn-line" href="' + U.esc(src) + '" download>' + I("download") + " Tải về máy</a>" : "")
+        : '<span class="badge warn">' + I("clock") + (src ? " Nghe thử " + P.trial + " giây" : " Xem thử " + cfg.freeLines + " câu đầu") + '</span><button type="button" class="btn btn-red" data-buy="' + U.esc(item) + '" data-name="' + U.esc(name) + '">Mở cả bài</button>';
     });
+    var tb = U.$("#lyrics"), sd = U.$("#hoc [data-lock]");
+    if (tb && sd && P.owns(sd.getAttribute("data-lock"))) U.$$("tr.locked", tb).forEach(function (n) { n.classList.remove("locked"); });
     if (P.dictOpen()) U.$$(".dict-locked").forEach(function (n) { n.classList.remove("dict-locked"); });
     var u = U.$("#dict-buy"); if (u) u.hidden = P.dictOpen();
     if (P.onchange) P.onchange();

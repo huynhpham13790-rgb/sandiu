@@ -2,9 +2,9 @@
 
 ## [2.8.0] — 2026-12-25
 ### Thêm
-- **Nghe thử, nạp tiền, mở khóa** (REQ-19, ADR-011): bản ghi âm và video của nhóm phát thử 15 giây, từ điển xem thử 10 từ. Khách đăng ký ở `tai-khoan/`, nạp 10.000đ (2 bài) hoặc 20.000đ (5 bài) bằng mã VietQR; admin duyệt ở `quan-tri/`, mục Nạp tiền. Mở rồi thì nghe hết và tải về.
+- **Nghe thử, nạp tiền, mở khóa** (REQ-19, ADR-011): bản ghi âm và video của nhóm phát thử 15 giây, lời bài hát xem 2 câu đầu, từ điển xem thử 10 từ. Khách đăng ký ở `tai-khoan/`, nạp 10.000đ (2 bài) hoặc 20.000đ (5 bài) bằng mã QR của nhóm; admin duyệt ở `quan-tri/`, mục Nạp tiền. Mở rồi thì nghe hết và tải về.
 ### Thay đổi
-- Bản in từ điển và ô tìm kiếm cũng chỉ hiện nghĩa các từ xem thử khi chưa nạp. Video YouTube, lời bài hát, trò chơi vẫn miễn phí.
+- Bản in lời hát, từ điển và ô tìm kiếm cũng chỉ hiện nghĩa các từ xem thử khi chưa nạp. Video YouTube, trò chơi vẫn miễn phí.
 
 ## [2.7.0] — 2026-12-24
 ### Thêm

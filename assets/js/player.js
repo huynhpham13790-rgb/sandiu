@@ -65,6 +65,9 @@
   function setModeLabel() { el.mode.textContent = mode === "media" ? "Bản ghi: " + (D.media.credit || "nghệ nhân") : "Chạy lời theo nhịp (chưa có bản ghi khớp lời)"; }
   setModeLabel();
 
+  /* REQ-19: bài chưa mở khóa thì chỉ học được mấy câu đầu */
+  function locked(i) { return i >= 0 && !!rows[i] && rows[i].classList.contains("locked"); }
+  function ask() { pause(); SD.pay.prompt("hat-" + D.id, D.title); }
   function now() {
     if (mode === "media" && media) return media.currentTime || 0;
     return clock.playing ? clock.base + (performance.now() - clock.startedAt) / 1000 * clock.rate : clock.base;
@@ -82,12 +85,13 @@
     render(true);
   }
   function seek(t) {
+    if (mode === "nhip" && locked(T.activeIndex(times, t))) return ask();
     t = Math.max(0, Math.min(duration, t));
     if (mode === "media" && media) { try { media.currentTime = t; } catch (e) { /* chưa sẵn sàng */ } }
     else { clock.base = t; clock.startedAt = performance.now(); }
     render(true);
   }
-  function goLine(i) { i = Math.max(0, Math.min(times.length - 1, i)); seek(times[i].start + 0.001); }
+  function goLine(i) { i = Math.max(0, Math.min(times.length - 1, i)); if (locked(i)) return ask(); seek(times[i].start + 0.001); }
   function setRate(r) {
     clock.base = now(); clock.startedAt = performance.now(); clock.rate = r;
     if (media) media.playbackRate = r;
@@ -96,7 +100,8 @@
   }
   function loop() {
     cancelAnimationFrame(raf);
-    var t = now();
+    var t = now(), li = T.activeIndex(times, t);
+    if (mode === "nhip" && locked(li)) { seek(times[li].start - 0.01); return ask(); }
     if (loopIdx >= 0 && times[loopIdx] && t >= times[loopIdx].end - 0.02) { seek(times[loopIdx].start + 0.001); t = now(); }
     if (mode === "nhip" && clock.playing && t >= duration) { clock.base = duration; clock.playing = false; }
     render(false);
@@ -143,6 +148,7 @@
     if (e.key === "ArrowRight") { seek(now() + 2); e.preventDefault(); } else if (e.key === "ArrowLeft") { seek(now() - 2); e.preventDefault(); }
   });
   table.addEventListener("click", function (e) {
+    if (e.target.closest("tr.locked")) return ask();
     var say = e.target.closest("[data-say]");
     if (say) { e.stopPropagation(); U.speak(D.lines[+say.getAttribute("data-say")].pa, 0.8); return; }
     var row = e.target.closest("tr.lrow"); if (!row) return;
@@ -150,7 +156,7 @@
   });
   table.addEventListener("keydown", function (e) {
     var row = e.target.closest("tr.lrow"); if (!row || (e.key !== "Enter" && e.key !== " ")) return;
-    e.preventDefault(); goLine(+row.getAttribute("data-i")); if (!isPlaying()) play();
+    e.preventDefault(); if (row.classList.contains("locked")) return ask(); goLine(+row.getAttribute("data-i")); if (!isPlaying()) play();
   });
   U.$$("[data-act]").forEach(function (b) {
     b.addEventListener("click", function () {

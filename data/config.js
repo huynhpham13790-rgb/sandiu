@@ -16,9 +16,10 @@ SD.config = {
    * Không đổi sang gói trả phí Blaze. Để "" thì mục Bài viết hiện "đang được chuẩn bị". */
   firebase: { apiKey: "AIzaSyDec17YP-WvTd3dDmJ3wR_hbfPjMcqvsOo", projectId: "vanhoasoongco" },
   /* REQ-19, ADR-011: nghe thử rồi nạp tiền để mở khóa. enabled: false → mọi thứ lại xem miễn phí.
-   * trialSeconds: số giây nghe/xem thử; freeWords: số từ điển xem miễn phí; packs: gói nạp [nghìn đồng, số bài] —
-   * đổi gói phải sửa cả firebase/firestore.rules. SỐ TÀI KHOẢN KHÔNG GHI Ở ĐÂY: admin nhập ở trang quan-tri/, mục Nạp tiền. */
-  pay: { enabled: true, trialSeconds: 15, freeWords: 10, packs: [[10, 2], [20, 5]] },
+   * trialSeconds: số giây nghe/xem thử; freeWords: số từ điển xem miễn phí; freeLines: số câu đầu mỗi bài hát xem miễn phí;
+   * qrImage: ảnh mã QR nhận tiền (chủ dự án yêu cầu dùng ảnh này); "" → chỉ dùng số tài khoản admin nhập; packs: gói nạp [nghìn đồng, số bài] —
+   * đổi gói phải sửa cả firebase/firestore.rules. Admin nhập số tài khoản ở quan-tri/ thì mã có sẵn số tiền, nội dung sẽ thay cho ảnh. */
+  pay: { enabled: true, trialSeconds: 15, freeWords: 10, freeLines: 2, qrImage: "assets/img/nap-tien/qr.webp", packs: [[10, 2], [20, 5]] },
   /* Tên nhóm/trường thực hiện (hiện ở chân trang và học liệu in). Để "" nếu chưa muốn hiện. */
   author: "",
   /* Thời lượng mặc định mỗi câu (giây) khi CHƯA có bản ghi — chế độ chạy lời theo nhịp (REQ-03). */
