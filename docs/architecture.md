@@ -36,7 +36,7 @@ _site/<trang>/index.html ──nạp──▶ assets/css/site.css
 - **Trình phát lời (REQ-03)** — `player.js` gắn vào bảng lời `#lyrics` và thanh phát `#pbar` đã dựng sẵn; dữ liệu bài nằm trong
   `<script type="application/json" id="song-data">`. Chế độ `media` đồng bộ theo `currentTime` của file trong `media/`;
   chế độ `nhip` dùng đồng hồ nội bộ. Có học từng câu (bấm câu), lặp câu, phát chậm 0,75×, bật/tắt cột (lưu `localStorage`).
-  Hàm thuần `SD.playerTiming` được kiểm thử đơn vị.
+  Bản ghi chỉ có phần đầu bài thì các câu sau không sáng (ADR-012). Hàm thuần `SD.playerTiming` được kiểm thử đơn vị.
 - **Video thật (REQ-16)** — `video.js`: khung xem trước dùng ảnh thu nhỏ của YouTube; chỉ khi bấm mới nạp
   `youtube-nocookie.com/embed/<id>` (ADR-005). Không tải video về kho.
 - **Nghe thử, mở khóa (REQ-19)** — `pay.js` gắn vào chính thẻ `<audio>`/`<video>` (sự kiện `timeupdate`, `seeking`) nên mọi cách tua đều bị chặn; quyền đọc từ Firestore. Khóa mềm, xem ADR-011.

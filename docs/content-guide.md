@@ -20,6 +20,7 @@ trong Google Forms của người tạo (có thể bấm "Liên kết với Tran
 2. Mở `<web>/tools/dong-bo-loi.html` → chọn bài → chọn file → bấm ▶ → mỗi khi nghệ nhân bắt đầu một câu, bấm **Đánh dấu câu** (hoặc phím Space).
 3. Bấm **Sao chép**, mở `data/songs.js`, thay phần `media: null,` và `parts: [...]` của bài đó bằng đoạn vừa chép.
 4. Điền `credit` (ví dụ `"Ghi âm: nhóm …, 01/2027"`).
+5. Bản ghi mới có phần đầu (ví dụ chỉ bên nữ hát)? Để các câu chưa có giọng **không có** `t`; trang bài tự ghi chú (ADR-012).
 
 ## 3. Thêm bài hát mới
 Sao chép một khối `{ id: …, … }` trong `data/songs.js` rồi sửa:

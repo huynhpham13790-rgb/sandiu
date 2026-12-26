@@ -10,12 +10,19 @@
 
   var T = SD.playerTiming = {
     syllables: function (s) { return String(s || "").split(/[\s,.;:!?–-]+/).filter(Boolean).length; },
-    /* Trả về mảng {start, end}. lines[i].t (nếu đủ cho mọi câu) được ưu tiên. */
+    /* Trả về mảng {start, end}. lines[i].t (nếu đủ cho mọi câu) được ưu tiên.
+     * Có bản ghi mà chỉ mấy câu đầu có t: bản ghi mới có phần đầu, các câu sau nhận start = Infinity (ADR-012). */
     compute: function (lines, secondsPerLine, mediaDuration) {
       var n = lines.length, out = [], i;
       if (!n) return out;
-      var allT = lines.every(function (l) { return typeof l.t === "number" && l.t >= 0; });
-      if (allT) {
+      var k = 0;
+      while (k < n && typeof lines[k].t === "number" && lines[k].t >= 0) k++;
+      if (k && k < n && mediaDuration) {
+        out = T.compute(lines.slice(0, k), secondsPerLine, mediaDuration);
+        while (out.length < n) out.push({ start: Infinity, end: Infinity });
+        return out;
+      }
+      if (k === n) {
         for (i = 0; i < n; i++) {
           var end = i + 1 < n ? lines[i + 1].t : (mediaDuration || lines[i].t + (secondsPerLine || 5));
           out.push({ start: lines[i].t, end: Math.max(end, lines[i].t + 0.2) });
@@ -67,6 +74,8 @@
 
   /* REQ-19: bài chưa mở khóa thì chỉ học được mấy câu đầu */
   function locked(i) { return i >= 0 && !!rows[i] && rows[i].classList.contains("locked"); }
+  /* ADR-012: câu chưa có giọng hát trong bản ghi */
+  function silent(i) { return !!times[i] && times[i].start === Infinity; }
   function ask() { pause(); SD.pay.prompt("hat-" + D.id, D.title); }
   function now() {
     if (mode === "media" && media) return media.currentTime || 0;
@@ -91,7 +100,10 @@
     else { clock.base = t; clock.startedAt = performance.now(); }
     render(true);
   }
-  function goLine(i) { i = Math.max(0, Math.min(times.length - 1, i)); if (locked(i)) return ask(); seek(times[i].start + 0.001); }
+  function goLine(i) { i = Math.max(0, Math.min(times.length - 1, i)); if (locked(i)) { ask(); return false; }
+    if (silent(i)) { U.toast("Câu này chưa có trong bản ghi."); return false; }
+    seek(times[i].start + 0.001); return true;
+  }
   function setRate(r) {
     clock.base = now(); clock.startedAt = performance.now(); clock.rate = r;
     if (media) media.playbackRate = r;
@@ -152,11 +164,11 @@
     var say = e.target.closest("[data-say]");
     if (say) { e.stopPropagation(); U.speak(D.lines[+say.getAttribute("data-say")].pa, 0.8); return; }
     var row = e.target.closest("tr.lrow"); if (!row) return;
-    goLine(+row.getAttribute("data-i")); if (!isPlaying()) play();
+    if (goLine(+row.getAttribute("data-i")) && !isPlaying()) play();
   });
   table.addEventListener("keydown", function (e) {
     var row = e.target.closest("tr.lrow"); if (!row || (e.key !== "Enter" && e.key !== " ")) return;
-    e.preventDefault(); if (row.classList.contains("locked")) return ask(); goLine(+row.getAttribute("data-i")); if (!isPlaying()) play();
+    e.preventDefault(); if (row.classList.contains("locked")) return ask(); if (goLine(+row.getAttribute("data-i")) && !isPlaying()) play();
   });
   U.$$("[data-act]").forEach(function (b) {
     b.addEventListener("click", function () {

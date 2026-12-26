@@ -1,5 +1,10 @@
 # Nhật ký thay đổi
 
+## [2.9.0] — 2026-12-26
+### Thêm
+- **Giọng hát thật khớp lời cho 8 bài còn lại** (REQ-03): cả 10 bài trong Kho làn điệu đều có bản ghi.
+- Trình phát hiểu bản ghi chỉ có phần đầu bài (ADR-012). "Hát chào đón hai họ" mới có phần Họ nhà gái; trang bài ghi rõ phần đáp chưa có giọng hát.
+
 ## [2.8.0] — 2026-12-25
 ### Thêm
 - **Nghe thử, nạp tiền, mở khóa** (REQ-19, ADR-011): bản ghi âm và video của nhóm phát thử 15 giây, lời bài hát xem 2 câu đầu, từ điển xem thử 10 từ. Khách đăng ký ở `tai-khoan/`, nạp 10.000đ (2 bài) hoặc 20.000đ (5 bài) bằng mã QR của nhóm; admin duyệt ở `quan-tri/`, mục Nạp tiền. Mở rồi thì nghe hết và tải về.

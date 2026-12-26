@@ -32,7 +32,7 @@ trường `source` là mã trong `SD.sources`.
   // sd (ADR-006): chữ Hán, đúng 1 chữ cho mỗi âm tiết của pa; "[字]" = chữ chưa chắc. Có sd thì bắt buộc sdStatus;
   // sdStatus "suy-luan" = phục dựng từ phiên âm + lời dịch, chưa kiểm chứng (hiển thị nhãn "phục dựng").
 ```
-Quy tắc: `pa`, `vn` bắt buộc; `t` có cho **tất cả** câu hoặc không câu nào, tăng dần.
+Quy tắc: `pa`, `vn` bắt buộc; `t` tăng dần, có cho **tất cả** câu hoặc không câu nào; riêng bản ghi chỉ có phần đầu bài thì các câu cuối bỏ `t`, chỗ dừng phải trùng cuối một phần (ADR-012).
 `SD.dialoguePairs = [id…]` — bài có ≥ 2 phần (phần 0 = lời xướng, phần 1 = lời đáp).
 
 ## `SD.dictGroups` / `SD.dictionary`

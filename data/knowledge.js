@@ -118,7 +118,7 @@ SD.knowledge = [
   { id: "loi-hat-nam-hoa",
     q: ["Có bài soọng cô nào của Nam Hòa không?", "Lời hát soọng cô Nam Hòa?"],
     kw: ["lời hát", "bài hát", "nam hòa", "ca ngợi việt nam", "súi nam", "bài nào", "nghe"],
-    a: "Bài \"Hát ca ngợi Việt Nam\" do nghệ nhân Trịnh Ngọc Thông (xóm Na Quán) hát, mở đầu \"Sọng theo sếnh cô hồ Súi Nam\" — \"Hát một bài ca ngợi Việt Nam\". Bài \"Hát mừng nhà mới\" cũng có bản ghi giọng hát ở Nam Hòa. Các bài còn lại trong Kho làn điệu hiện là tư liệu đã công bố ở vùng Lục Ngạn (Bắc Giang); web đang chờ nghệ nhân Nam Hòa bổ sung thêm bài và bản ghi.",
+    a: "Bài \"Hát ca ngợi Việt Nam\" do nghệ nhân Trịnh Ngọc Thông (xóm Na Quán) hát, mở đầu \"Sọng theo sếnh cô hồ Súi Nam\" — \"Hát một bài ca ngợi Việt Nam\". Bài \"Hát mừng nhà mới\" cũng có bản ghi giọng hát ở Nam Hòa. Lời các bài còn lại trong Kho làn điệu là tư liệu đã công bố, phần lớn ở vùng Lục Ngạn (Bắc Giang), và đều đã có bản ghi giọng hát do nhóm sưu tầm; web đang chờ nghệ nhân Nam Hòa bổ sung thêm bài.",
     src: ["S2"], link: "bai-hat/ca-ngoi-viet-nam/" },
   { id: "che-nam-hoa",
     q: ["Vùng chè Nam Hòa ở đâu?", "Có bài hát hái chè không?"],

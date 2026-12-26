@@ -24,6 +24,11 @@ test("REQ-03 có media nhưng thiếu t: chia theo thời lượng bản ghi", (
   const t = T.compute([{ pa: "a b c d e f g" }, { pa: "a b c d e f g" }], 5, 40);
   ok(Math.abs(t[1].end - 40) < 1e-9 && Math.abs(t[0].end - 20) < 1e-9);
 });
+test("REQ-03 bản ghi chỉ có phần đầu (ADR-012): câu thiếu t không bao giờ sáng; không có bản ghi thì chạy nhịp đủ câu", () => {
+  const ls = [{ pa: "a", t: 0 }, { pa: "b", t: 4 }, { pa: "c" }, { pa: "d" }], t = T.compute(ls, 5, 9);
+  eq(t.length, 4); eq(t[1].end, 9); eq(t[2].start, Infinity); eq(T.activeIndex(t, 9), 1);
+  ok(T.compute(ls, 5).every((x) => isFinite(x.end)));
+});
 test("REQ-03 activeIndex chọn đúng câu theo thời điểm", () => {
   const t = [{ start: 0, end: 2 }, { start: 2, end: 5 }, { start: 5, end: 9 }];
   eq(T.activeIndex(t, 0), 0); eq(T.activeIndex(t, 2.5), 1); eq(T.activeIndex(t, 8.9), 2); eq(T.activeIndex(t, -1), -1);

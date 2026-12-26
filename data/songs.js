@@ -3,6 +3,7 @@
  * Mỗi câu (line): sd = chữ gốc (Hán Nôm Sán Dìu, để "" nếu chưa có; "[字]" = chữ chưa chắc), sdStatus = "suy-luan" (phục dựng, ADR-006)
  *                 | "da-kiem-dinh" | "nguon-cong-bo", pa = phiên âm chữ Việt, vn = dịch nghĩa,
  *                 t  = giây bắt đầu câu trong bản ghi (tùy chọn — dùng công cụ tools/dong-bo-loi.html để lấy).
+ *                 Bản ghi chỉ có phần đầu bài: các câu cuối chưa có giọng hát thì không ghi t (ADR-012).
  * media: null | { type: "audio" | "video", src: "media/ten-file.mp3", credit: "..." }
  * Cấu trúc đầy đủ: docs/contracts/data.md */
 window.SD = window.SD || {};
@@ -77,13 +78,13 @@ SD.songs = [
     context: "Hình ảnh người dâu hiền đun nước pha trà mời khách — nếp nhà hiếu khách, chân thật của người Sán Dìu.",
     source: "S5",
     status: "nguon-cong-bo",
-    media: null,
+    media: { type: "audio", src: "media/tiep-khach.mp3", credit: "nhóm dự án sưu tầm" },
     parts: [
       { label: "", lines: [
-        { sd: "好婦待人客", sdStatus: "suy-luan", pa: "Háo hụ thoi nhìn hác", vn: "Dâu tốt tiếp khách đến" },
-        { sd: "煎茶勸六親", sdStatus: "suy-luan", pa: "Chen sà hoẹn lốc xin", vn: "Đun nước pha trà mời người thân" },
-        { sd: "客到廳前坐", sdStatus: "suy-luan", pa: "Hác tạo thềnh sèn sộ", vn: "Khách tới ngồi giữa nhà" },
-        { sd: "行[輕]不動塵", sdStatus: "suy-luan", pa: "Hàng hông bút thộng sìn", vn: "Đi nhẹ không tung bụi" }
+        { sd: "好婦待人客", sdStatus: "suy-luan", pa: "Háo hụ thoi nhìn hác", vn: "Dâu tốt tiếp khách đến", t: 0 },
+        { sd: "煎茶勸六親", sdStatus: "suy-luan", pa: "Chen sà hoẹn lốc xin", vn: "Đun nước pha trà mời người thân", t: 7.1 },
+        { sd: "客到廳前坐", sdStatus: "suy-luan", pa: "Hác tạo thềnh sèn sộ", vn: "Khách tới ngồi giữa nhà", t: 13.7 },
+        { sd: "行[輕]不動塵", sdStatus: "suy-luan", pa: "Hàng hông bút thộng sìn", vn: "Đi nhẹ không tung bụi", t: 21.3 }
       ] }
     ]
   },
@@ -98,13 +99,13 @@ SD.songs = [
     source: "S5",
     status: "nguon-cong-bo",
     note: "Lời dịch giữ nguyên văn nguồn (bản dịch sát chữ, một số câu khó hiểu) — cần nghệ nhân hiệu đính.",
-    media: null,
+    media: { type: "audio", src: "media/mua-xuan.mp3", credit: "nhóm dự án sưu tầm" },
     parts: [
       { label: "", lines: [
-        { sd: "春來花早[揚]", sdStatus: "suy-luan", pa: "Xun lòi vã cháo dzọng", vn: "Đến xuân hoa nở sớm" },
-        { sd: "頭角退天飛", sdStatus: "suy-luan", pa: "Thòi cóc thoại then vi", vn: "Đầu sừng lùi trời bay" },
-        { sd: "前田今人作", sdStatus: "suy-luan", pa: "Sèn thèn kim nhìn chóc", vn: "Ruộng trước người nay làm" },
-        { sd: "[有]人[世後]頭", sdStatus: "suy-luan", pa: "Dziu nhìn sọi hoi thòi", vn: "Người thuở sau đầu" }
+        { sd: "春來花早[揚]", sdStatus: "suy-luan", pa: "Xun lòi vã cháo dzọng", vn: "Đến xuân hoa nở sớm", t: 0 },
+        { sd: "頭角退天飛", sdStatus: "suy-luan", pa: "Thòi cóc thoại then vi", vn: "Đầu sừng lùi trời bay", t: 7.9 },
+        { sd: "前田今人作", sdStatus: "suy-luan", pa: "Sèn thèn kim nhìn chóc", vn: "Ruộng trước người nay làm", t: 14.3 },
+        { sd: "[有]人[世後]頭", sdStatus: "suy-luan", pa: "Dziu nhìn sọi hoi thòi", vn: "Người thuở sau đầu", t: 21.6 }
       ] }
     ]
   },
@@ -118,13 +119,13 @@ SD.songs = [
     context: "Trai gái Sán Dìu hát với nhau cả khi cùng lao động sản xuất; lời ca xua đi mệt nhọc và nói về sự phân công việc nhà, hiếu thảo với ông bà cha mẹ.",
     source: "S5",
     status: "nguon-cong-bo",
-    media: null,
+    media: { type: "audio", src: "media/moi-nguoi-mot-viec.mp3", credit: "nhóm dự án sưu tầm" },
     parts: [
       { label: "", lines: [
-        { sd: "春言同樣坐", sdStatus: "suy-luan", pa: "Xun dzen thòng dzọng sộ", vn: "Xuân nói cùng chung ngồi" },
-        { sd: "男女不同[然]", sdStatus: "suy-luan", pa: "Nàm nhúy bút thồng dèn", vn: "Trai gái mỗi người một việc" },
-        { sd: "好仔[頤]父母", sdStatus: "suy-luan", pa: "Háo chấy dzy hu mụ", vn: "Trai tốt chăm bố mẹ" },
-        { sd: "好女[頤]公姑", sdStatus: "suy-luan", pa: "Háo nhúy dzy công cu", vn: "Gái tốt chăm ông bà" }
+        { sd: "春言同樣坐", sdStatus: "suy-luan", pa: "Xun dzen thòng dzọng sộ", vn: "Xuân nói cùng chung ngồi", t: 0 },
+        { sd: "男女不同[然]", sdStatus: "suy-luan", pa: "Nàm nhúy bút thồng dèn", vn: "Trai gái mỗi người một việc", t: 7.3 },
+        { sd: "好仔[頤]父母", sdStatus: "suy-luan", pa: "Háo chấy dzy hu mụ", vn: "Trai tốt chăm bố mẹ", t: 12.9 },
+        { sd: "好女[頤]公姑", sdStatus: "suy-luan", pa: "Háo nhúy dzy công cu", vn: "Gái tốt chăm ông bà", t: 19 }
       ] }
     ]
   },
@@ -138,19 +139,19 @@ SD.songs = [
     context: "Sau lời xin phép gia chủ, chàng trai hát làm quen, hỏi chuyện gửi trầu; cô gái đáp lời tinh nghịch — tiêu biểu cho sự nhanh trí, tài ứng khẩu trong hát đối đáp.",
     source: "S5",
     status: "nguon-cong-bo",
-    media: null,
+    media: { type: "audio", src: "media/kia-em-ao-tim.mp3", credit: "nhóm dự án sưu tầm" },
     parts: [
       { label: "Bên nam", lines: [
-        { sd: "遠望[青]娘身[著烏]", sdStatus: "suy-luan", pa: "Dọn mong sếnh nhóng sin choác u", vn: "Kìa em áo tím đứng xa trông" },
-        { sd: "[上]日街頭係你冇", sdStatus: "suy-luan", pa: "Song nhít cai thói hay nhỉ mú", vn: "Có phải là em hôm chợ phiên" },
-        { sd: "[外]見人多[無]敢問", sdStatus: "suy-luan", pa: "Ngoi kẹn nhín tô mạo kảm mun", vn: "Bởi hội đông người không dám hỏi" },
-        { sd: "寄口檳榔到[處]冇", sdStatus: "suy-luan", pa: "Kỵ hói bi nóng tạo sụy mú", vn: "Anh gửi miếng trầu đến em chưa" }
+        { sd: "遠望[青]娘身[著烏]", sdStatus: "suy-luan", pa: "Dọn mong sếnh nhóng sin choác u", vn: "Kìa em áo tím đứng xa trông", t: 0 },
+        { sd: "[上]日街頭係你冇", sdStatus: "suy-luan", pa: "Song nhít cai thói hay nhỉ mú", vn: "Có phải là em hôm chợ phiên", t: 8.6 },
+        { sd: "[外]見人多[無]敢問", sdStatus: "suy-luan", pa: "Ngoi kẹn nhín tô mạo kảm mun", vn: "Bởi hội đông người không dám hỏi", t: 15.7 },
+        { sd: "寄口檳榔到[處]冇", sdStatus: "suy-luan", pa: "Kỵ hói bi nóng tạo sụy mú", vn: "Anh gửi miếng trầu đến em chưa", t: 22.2 }
       ] },
       { label: "Bên nữ", lines: [
-        { sd: "娘[哄]我", sdStatus: "suy-luan", pa: "Nhóng hổng ngơi", vn: "Anh nói gửi trầu có thấy đâu" },
-        { sd: "哪見檳榔到我家", sdStatus: "suy-luan", pa: "Ná kẹn bi nóng tạo ngơi ca", vn: "Anh nói gửi cau em chẳng thấy" },
-        { sd: "哪到檳榔到我屋", sdStatus: "suy-luan", pa: "Ná tạo bi nóng tạo ngơi ốc", vn: "Chẳng thấy trầu cau anh gửi đến" },
-        { sd: "檳榔到屋我來連", sdStatus: "suy-luan", pa: "Bi nóng tạo ốc ngơi lói lén", vn: "Trầu cau đến nhà hẹn hết duyên" }
+        { sd: "娘[哄]我", sdStatus: "suy-luan", pa: "Nhóng hổng ngơi", vn: "Anh nói gửi trầu có thấy đâu", t: 28.7 },
+        { sd: "哪見檳榔到我家", sdStatus: "suy-luan", pa: "Ná kẹn bi nóng tạo ngơi ca", vn: "Anh nói gửi cau em chẳng thấy", t: 32.7 },
+        { sd: "哪到檳榔到我屋", sdStatus: "suy-luan", pa: "Ná tạo bi nóng tạo ngơi ốc", vn: "Chẳng thấy trầu cau anh gửi đến", t: 38.4 },
+        { sd: "檳榔到屋我來連", sdStatus: "suy-luan", pa: "Bi nóng tạo ốc ngơi lói lén", vn: "Trầu cau đến nhà hẹn hết duyên", t: 44.8 }
       ] }
     ]
   },
@@ -164,13 +165,13 @@ SD.songs = [
     context: "Ví dụ thể biến tấu: câu đầu chỉ 3 chữ nêu sự vật chính, ba câu sau 7 chữ. Cô gái khiêm tốn mời chàng trai hút điếu thuốc tự vê.",
     source: "S5",
     status: "nguon-cong-bo",
-    media: null,
+    media: { type: "audio", src: "media/dieu-thuoc-ngon.mp3", credit: "nhóm dự án sưu tầm" },
     parts: [
       { label: "", lines: [
-        { sd: "好口煙", sdStatus: "suy-luan", pa: "Háo hói en", vn: "Điếu thuốc ngon" },
-        { sd: "娘今[手推尖無]圓", sdStatus: "suy-luan", pa: "Nhòng kim dzíu thùi tiêm mạo rèn", vn: "Em nay tay vụng, vê không tròn" },
-        { sd: "郎你有[心]食一口", sdStatus: "suy-luan", pa: "Lòng lý dịu dzim dzêch ít hói", vn: "Chàng nay vui lòng, hút một điếu" },
-        { sd: "孫仔[亦願]記萬年", sdStatus: "suy-luan", pa: "Sòn chấy dip dzon kỵ man nèn", vn: "Cho con cháu mãi nhớ thuốc ngon" }
+        { sd: "好口煙", sdStatus: "suy-luan", pa: "Háo hói en", vn: "Điếu thuốc ngon", t: 0 },
+        { sd: "娘今[手推尖無]圓", sdStatus: "suy-luan", pa: "Nhòng kim dzíu thùi tiêm mạo rèn", vn: "Em nay tay vụng, vê không tròn", t: 5.5 },
+        { sd: "郎你有[心]食一口", sdStatus: "suy-luan", pa: "Lòng lý dịu dzim dzêch ít hói", vn: "Chàng nay vui lòng, hút một điếu", t: 13.5 },
+        { sd: "孫仔[亦願]記萬年", sdStatus: "suy-luan", pa: "Sòn chấy dip dzon kỵ man nèn", vn: "Cho con cháu mãi nhớ thuốc ngon", t: 21.8 }
       ] }
     ]
   },
@@ -184,13 +185,13 @@ SD.songs = [
     context: "Lời hát ứng tác trong đời sống, mong ước được chung nhà, chung cổng. Nguồn in kèm bản \"tạm dịch\" theo thể lục bát.",
     source: "S6",
     status: "nguon-cong-bo",
-    media: null,
+    media: { type: "audio", src: "media/nang-oi-dung-nghi.mp3", credit: "nhóm dự án sưu tầm" },
     parts: [
       { label: "", lines: [
-        { sd: "娘你安心[無索愁]", sdStatus: "suy-luan", pa: "Nhóng lý on xim mạo sóc xòi", vn: "Nàng ơi đừng nghĩ lo nhiều" },
-        { sd: "難得郎娘共一[村]", sdStatus: "suy-luan", pa: "Nón tách lống nhòng không ết son", vn: "Để chàng cùng liệu việc mình với ta" },
-        { sd: "難得郎娘共一屋", sdStatus: "suy-luan", pa: "Nón tách lống nhòng không ết ốc", vn: "Ước gì chung mẹ chung cha" },
-        { sd: "共爺共[乸]共大門", sdStatus: "suy-luan", pa: "Không già không nạ không thai mòn", vn: "Chung nhà, chung cổng cùng vào một sân" }
+        { sd: "娘你安心[無索愁]", sdStatus: "suy-luan", pa: "Nhóng lý on xim mạo sóc xòi", vn: "Nàng ơi đừng nghĩ lo nhiều", t: 0 },
+        { sd: "難得郎娘共一[村]", sdStatus: "suy-luan", pa: "Nón tách lống nhòng không ết son", vn: "Để chàng cùng liệu việc mình với ta", t: 8.3 },
+        { sd: "難得郎娘共一屋", sdStatus: "suy-luan", pa: "Nón tách lống nhòng không ết ốc", vn: "Ước gì chung mẹ chung cha", t: 16.4 },
+        { sd: "共爺共[乸]共大門", sdStatus: "suy-luan", pa: "Không già không nạ không thai mòn", vn: "Chung nhà, chung cổng cùng vào một sân", t: 23.4 }
       ] }
     ]
   },
@@ -205,13 +206,13 @@ SD.songs = [
     source: "S6",
     status: "nguon-cong-bo",
     note: "Đã sửa lỗi gõ ở lời dịch của nguồn: \"giưã\" → \"giữa\", \"qua viên\" → \"quan viên\".",
-    media: null,
+    media: { type: "audio", src: "media/chao-don-hai-ho.mp3", credit: "nhóm dự án sưu tầm" },
     parts: [
       { label: "Họ nhà gái", lines: [
-        { sd: "[花籃定仔]一條[巷]", sdStatus: "suy-luan", pa: "Pha lán tạnh chấy ít théo khổng", vn: "Lễ nghi họ gái bày trước cửa" },
-        { sd: "[共]郎[陪唱]一雙紅", sdStatus: "suy-luan", pa: "Khống lống bọi sọng ít sông hống", vn: "Thiếp hồng nghênh tiếp giữa đường môn" },
-        { sd: "有[緣]今晚成家酒", sdStatus: "suy-luan", pa: "Dịu dón kim mạn sênh ca chíu", vn: "Hôm nay ngày đẹp thành hôn lễ" },
-        { sd: "成家酒禮[外]男[方]", sdStatus: "suy-luan", pa: "Sênh ca chíu lạy ngỏi lán hống", vn: "Chào đón quan viên họ trai sang" }
+        { sd: "[花籃定仔]一條[巷]", sdStatus: "suy-luan", pa: "Pha lán tạnh chấy ít théo khổng", vn: "Lễ nghi họ gái bày trước cửa", t: 0 },
+        { sd: "[共]郎[陪唱]一雙紅", sdStatus: "suy-luan", pa: "Khống lống bọi sọng ít sông hống", vn: "Thiếp hồng nghênh tiếp giữa đường môn", t: 8.6 },
+        { sd: "有[緣]今晚成家酒", sdStatus: "suy-luan", pa: "Dịu dón kim mạn sênh ca chíu", vn: "Hôm nay ngày đẹp thành hôn lễ", t: 16.1 },
+        { sd: "成家酒禮[外]男[方]", sdStatus: "suy-luan", pa: "Sênh ca chíu lạy ngỏi lán hống", vn: "Chào đón quan viên họ trai sang", t: 22.4 }
       ] },
       { label: "Họ nhà trai đáp", lines: [
         { sd: "紅雲來接[高山契]", sdStatus: "suy-luan", pa: "Hống vún lói chép cao san cạy", vn: "Sao sáng đến gặp mây tương ngộ" },
@@ -231,13 +232,13 @@ SD.songs = [
     context: "Phần hát cung kính và hát chúc: dâng chén rượu đào kính tổ tiên, chúc đôi trẻ hạnh phúc bền lâu — đậm nghĩa tình thông gia.",
     source: "S6",
     status: "nguon-cong-bo",
-    media: null,
+    media: { type: "audio", src: "media/dang-ruou-gia-tien.mp3", credit: "nhóm dự án sưu tầm" },
     parts: [
       { label: "", lines: [
-        { sd: "[開曉了]", sdStatus: "suy-luan", pa: "Hoi híu leo", vn: "Quan viên hai họ cùng dâng lên" },
-        { sd: "[三往定仔納往台]", sdStatus: "suy-luan", pa: "Tam váng tạnh chấy lép váng thói", vn: "Dâng chén rượu đào kính gia tiên" },
-        { sd: "[兩]個媒人來[乾]酒", sdStatus: "suy-luan", pa: "Na cọi mói nhín lói cón chíu", vn: "Hai nhà thông gia thành hôn lễ" },
-        { sd: "[兩]個擔[籠搬]出來", sdStatus: "suy-luan", pa: "Na cọi tạm lóng ben sút lói", vn: "Hạnh phúc đôi trẻ mãi vững bền" }
+        { sd: "[開曉了]", sdStatus: "suy-luan", pa: "Hoi híu leo", vn: "Quan viên hai họ cùng dâng lên", t: 0 },
+        { sd: "[三往定仔納往台]", sdStatus: "suy-luan", pa: "Tam váng tạnh chấy lép váng thói", vn: "Dâng chén rượu đào kính gia tiên", t: 4.6 },
+        { sd: "[兩]個媒人來[乾]酒", sdStatus: "suy-luan", pa: "Na cọi mói nhín lói cón chíu", vn: "Hai nhà thông gia thành hôn lễ", t: 12.4 },
+        { sd: "[兩]個擔[籠搬]出來", sdStatus: "suy-luan", pa: "Na cọi tạm lóng ben sút lói", vn: "Hạnh phúc đôi trẻ mãi vững bền", t: 19.3 }
       ] }
     ]
   }

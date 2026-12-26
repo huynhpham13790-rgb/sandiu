@@ -48,12 +48,12 @@ nên không còn chèn được file thử. Logic thời gian vẫn được ki�
 | TC-M10 | REQ-16 | Bấm phát 3 video của nhóm và 3 video YouTube ở Thư viện video | Video phát được; chú thích ảnh ghi đúng tác giả, giấy phép |
 | TC-M11 | REQ-19 | Đăng ký, tạo mã, quét bằng ứng dụng ngân hàng thật (không cần chuyển) | Hiện đúng người nhận, số tiền, nội dung |
 
-## Kết quả lần chạy gần nhất (2026-12-25, v2.8.0, Chrome trên Linux; các dòng TC-M là từ bản trước)
+## Kết quả lần chạy gần nhất (2026-12-26, v2.9.0, Chrome trên Linux; các dòng TC-M là từ bản trước)
 | Bộ | Kết quả |
 |---|---|
-| `npm test` | dựng 33 trang; 20 + 55 + 10 + 24 ca — đạt hết |
+| `npm test` | dựng 33 trang; 20 + 56 + 10 + 24 ca — đạt hết |
 | Chặn máy chủ nền bản đồ (OSM, CARTO) | 0 ô nền tải được, bản đồ vẫn hiện nhờ nền dự phòng |
-| `tests/e2e.html` tại máy | 51/51 đạt (thẻ phải luôn hiển thị; thẻ ra nền thì ca REQ-03 trình phát có thể lỗi vì Chrome dừng khung hình); bản đăng thật v2.5.0: 43/43 |
+| `tests/e2e.html` tại máy | 52/52 đạt (thẻ phải luôn hiển thị; thẻ ra nền thì ca REQ-03 trình phát có thể lỗi vì Chrome dừng khung hình); bản đăng thật v2.5.0: 43/43 |
 | Đăng bài thật có ảnh + video, xem như khách, xóa (Firebase thật) | Đạt; bài và ảnh đều mất sau khi xóa |
 | Đo tràn ngang trang chủ ở 1280 → 2560px (11 độ rộng) | Không tràn |
 | TC-M01, TC-M02, TC-M09 (xem bằng mắt 390px, ~1500px, 2493px) | Đạt |

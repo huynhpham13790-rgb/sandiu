@@ -40,14 +40,17 @@ test("bài hát: id duy nhất, chủ đề hợp lệ, có nguồn + trạng th
     ok(s.title && s.region && s.performer && s.context, "thiếu thông tin: " + s.id);
   }
 });
-test("mỗi câu hát có phiên âm + dịch nghĩa; mốc t (nếu có) tăng dần", () => {
+test("mỗi câu hát có phiên âm + dịch nghĩa; mốc t (nếu có) tăng dần, liền từ câu đầu", () => {
   for (const s of SD.songs) {
     ok(s.parts.length >= 1, "không có phần: " + s.id);
     const lines = s.parts.flatMap((p) => p.lines);
     ok(lines.length >= 2, "quá ít câu: " + s.id);
     for (const l of lines) ok(typeof l.pa === "string" && l.pa.trim() && l.vn.trim() && typeof l.sd === "string", "câu thiếu: " + s.id);
     const ts = lines.map((l) => l.t).filter((t) => t !== undefined);
-    if (ts.length) { eq(ts.length, lines.length, "phải có t cho mọi câu hoặc không câu nào: " + s.id); for (let i = 1; i < ts.length; i++) ok(ts[i] > ts[i - 1], "t không tăng: " + s.id); }
+    if (ts.length) {
+      ok(lines.slice(0, ts.length).every((l) => l.t !== undefined), "t phải liền từ câu đầu, không bỏ cách: " + s.id);
+      if (ts.length < lines.length) ok(s.media && s.parts.some((p, i) => s.parts.slice(0, i).flatMap((x) => x.lines).length === ts.length), "thiếu t chỉ được khi bản ghi dừng ở cuối một phần (ADR-012): " + s.id);
+      for (let i = 1; i < ts.length; i++) ok(ts[i] > ts[i - 1], "t không tăng: " + s.id); }
   }
 });
 test("media (nếu có) trỏ vào thư mục media/ với loại audio|video", () => {

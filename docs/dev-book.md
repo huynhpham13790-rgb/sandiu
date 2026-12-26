@@ -67,3 +67,9 @@
 - Firestore không có hàm phía máy chủ ở gói Spark nên mọi ràng buộc tiền nằm trong luật: `getAfter`, `existsAfter` buộc "trừ lượt" và "ghi bài đã mở" phải đi cùng nhau.
 - Duyệt kèm điều kiện `updateTime`: khách hủy rồi tạo yêu cầu gói khác khi admin đang mở trang thì lần bấm duyệt cũ bị từ chối.
 - Mã VietQR tự sinh trùng từng ký tự với mã do ngân hàng cấp (so trên máy, không lưu vào repo).
+
+## 2026-12-26 — Bản ghi 8 bài còn lại (v2.9.0)
+- Đối chiếu từng tệp với lời bằng Whisper large-v3-turbo trên máy, `language=vi` cũng ra âm khá sát vì tệp sạch: cả 8 tệp đúng bài theo số thứ tự trong Kho làn điệu.
+- Mốc câu = chỗ bắt đầu tiếng sau khoảng lặng. Trước câu hay có tiếng lấy hơi nhỏ (khoảng -40 dB) nên phải xem mức âm, không lấy ngay `silence_end`.
+- `loudnorm` một lượt làm đỉnh chạm 0 dB; dùng tăng âm đều tới trung bình -17 dB rồi chặn đỉnh. MP3 mono 96 kbps, đã xóa siêu dữ liệu. Tệp gốc ở thư mục gốc được `.gitignore` bỏ qua.
+- Không còn bài nào thiếu bản ghi, nên ca kiểm thử chạy nhịp dùng sự kiện `error` của thẻ audio để chuyển sang chạy nhịp.

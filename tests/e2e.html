@@ -328,13 +328,25 @@
         click("#ad-nap [data-ok]"); await until(function () { return done; }); eq(done.join(), "SC123456,5"); await until(function () { return !$("#ad-nap li"); });
       });
 
-      await t("REQ-19 bài chưa có bản ghi: chạy nhịp tới câu 3 thì dừng, tua hay câu sau đều không lọt; chưa nhập số tài khoản thì dùng ảnh QR", async function () {
-        await open("bai-hat/mua-xuan/", "#lyrics tr.lrow"); var pl = W.SD.currentPlayer; eq(pl.getMode(), "nhip"); eq($$("#lyrics tr.locked").length, 2);
+      await t("REQ-19 bản ghi lỗi tải thì chạy nhịp tới câu 3 thì dừng, tua hay câu sau đều không lọt; chưa nhập số tài khoản thì dùng ảnh QR", async function () {
+        await open("bai-hat/mua-xuan/", "#lyrics tr.lrow"); var pl = W.SD.currentPlayer; eq(pl.getMode(), "media"); pl.media.dispatchEvent(new W.Event("error")); eq(pl.getMode(), "nhip"); eq($$("#lyrics tr.locked").length, 2);
         pl.setRate(8); pl.play(); await until(function () { return vis(".pay-dlg"); }, 6000, "dừng ở câu 3"); ok(!pl.isPlaying() && pl.activeIndex === 1, "câu " + pl.activeIndex); click(".pay-dlg [data-x]");
         click("#pbar .b-next"); ok(vis(".pay-dlg"), "nút câu sau"); eq(pl.activeIndex, 1); click(".pay-dlg [data-x]"); pl.seek(18); ok(vis(".pay-dlg") && pl.activeIndex === 1, "tua lọt");
         await open("tai-khoan/", "#ac-reg"); var C = W.SD.cloud; C.ready = function () { return true; }; C.user = function () { return { uid: "u", email: "lan@x", vai: "khach" }; };
         C.wallet = async function () { return { ten: "Lan", tk: "lan", luot: 0, daNap: 0 }; }; C.owned = async function () { return ["hat-mua-xuan"]; }; C.bank = async function () { return null; }; C.topup = async function () { return { goi: 10, ma: "SC123456" }; };
-        await W.SD.pay.load(); await until(function () { return $("#ac-qr img") && $("#ac-qr img").naturalWidth > 0; }); ok(vis("#ac-tay") && !vis("#ac-so")); eq($("#ac-ma").textContent, "SC123456"); ok(!$("#ac-owned a[download]")); noOverflow("tai-khoan ảnh QR");
+        await W.SD.pay.load(); await until(function () { return $("#ac-qr img") && $("#ac-qr img").naturalWidth > 0; }); ok(vis("#ac-tay") && !vis("#ac-so")); eq($("#ac-ma").textContent, "SC123456"); ok($('#ac-owned a[download][href$="mua-xuan.mp3"]'), "tải bản ghi"); noOverflow("tai-khoan ảnh QR");
+      });
+
+      await t("REQ-03 cả 10 bài có bản ghi: tải được, mốc câu nằm trong bản ghi; bài 9 mới có phần nhà gái (ADR-012)", async function () {
+        await open("lan-dieu/", "#song-list a"); var hrefs = $$("#song-list a").map(function (a) { return a.getAttribute("href").replace(/^(\.\.\/)+/, ""); }); eq(hrefs.length, 10);
+        for (var i = 0; i < hrefs.length; i++) {
+          await open(hrefs[i], "#lyrics tr.lrow"); var pl = W.SD.currentPlayer; await until(function () { return pl.media && pl.media.duration > 0; }, 8000, "bản ghi " + hrefs[i]);
+          var ts = pl.getTimes().filter(function (x) { return isFinite(x.start); }); eq(pl.getMode(), "media"); ok(ts.every(function (x) { return x.end - x.start > 2.5; }) && ts[ts.length - 1].end === pl.media.duration, "mốc " + hrefs[i]);
+          eq(ts.length, $$("#lyrics tr.lrow").length - (/chao-don-hai-ho/.test(hrefs[i]) ? 4 : 0), "số câu có giọng " + hrefs[i]);
+        }
+        await open("bai-hat/chao-don-hai-ho/", "#lyrics tr.lrow"); var p9 = W.SD.currentPlayer; await until(function () { return p9.media.duration > 0; }); ok(vis("#hoc .mode-note"), "ghi chú thiếu phần đáp");
+        W.SD.pay.state.owned = ["hat-chao-don-hai-ho"]; W.SD.pay.render(); click($$("#lyrics tr.lrow")[5]); await sleep(200); ok(!p9.isPlaying(), "câu chưa có giọng mà vẫn phát");
+        click($$("#lyrics tr.lrow")[3]); await until(function () { return p9.activeIndex === 3; }, 3000, "câu 4"); p9.pause(); noOverflow("bài 9");
       });
 
       sec("Màn hình máy tính & màn hình rất rộng (REQ-15)");

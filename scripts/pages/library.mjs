@@ -45,6 +45,7 @@ function songPage(SD, s, idx) {
   const crumbs = [HOME, LIB_CRUMB, { label: theme.name, path: `lan-dieu/${theme.id}/` }, { label: s.title, path: `bai-hat/${s.id}/` }];
   const sync = vids.find((v) => v.sync);
   const media = s.media || null;
+  const noVoice = lines.some((l) => l.t !== undefined) ? lines.filter((l) => l.t === undefined) : []; /* ADR-012 */
   const data = {
     id: s.id, title: s.title, sub: `${theme.name} • ${region.name}${region.sub ? ", " + region.sub : ""}`,
     lines: lines.map((l) => ({ pa: l.pa, vn: l.vn, t: l.t })), spl: cfg.secondsPerLine,
@@ -77,6 +78,7 @@ function songPage(SD, s, idx) {
     <section class="tabpanel lesson card frame" id="hoc" role="tabpanel">
       <h2>Bản dịch &amp; học lời ca${sevens ? " (7 chữ)" : ""}</h2>
       ${media || sync ? "" : `<div class="notice info mode-note">${icon("info")}<div><p>Bài này <b>chưa có bản ghi khớp lời</b>. Trình phát đang <b>chạy lời theo nhịp</b> (${cfg.secondsPerLine} giây/câu 7 chữ) để bạn đọc theo<span class="say-hint">; nút ${icon("volume-2")} đọc thử bằng giọng máy — chỉ để tham khảo cách đọc chữ quốc ngữ.</span><span class="say-none">.</span>${vids.length || related.length ? " Nghe giọng hát thật ở tab <a href=\"#ghi-am\">Nghe bản ghi thật</a>." : ""}</p></div></div>`}
+      ${media && noVoice.length ? `<div class="notice info mode-note">${icon("info")}<div><p>Bản ghi mới có ${lines.length - noVoice.length} câu đầu. ${noVoice.length} câu${noVoice[0].partLabel ? ` phần <b>${esc(noVoice[0].partLabel)}</b>` : " sau"} <b>chưa có giọng hát</b>, ai có bản ghi mời <a href="${R}dong-gop/">gửi cho dự án</a>.</p></div></div>` : ""}
       ${lockBar(SD, "hat-" + s.id, s.title, media ? R + media.src : "")}
       <div class="layer-row" role="group" aria-label="Chọn cột hiển thị"><span>Hiện cột:</span>
         <button type="button" class="chip" data-layer="sd" aria-pressed="true">Chữ gốc</button>
