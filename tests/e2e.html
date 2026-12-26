@@ -174,11 +174,12 @@
       sec("Giọng hát thật & nghệ nhân (REQ-16, REQ-17)");
       await open("ghi-am/", ".vcard");
       await t("REQ-16 video của nhóm nằm trên cùng, tải và phát được", async function () {
-        ok($(".vcard").classList.contains("tvcard"), "video đầu tiên phải là của nhóm"); ok($$("video.tv").length >= 7, "số video");
+        ok($$(".vcard").filter(function (c) { return !c.closest("#cloud-videos"); })[0].classList.contains("tvcard"), "sau mục Video mới đăng phải là video của nhóm"); ok($$("video.tv").length >= 7, "số video");
         var v = $$("video.tv")[4]; v.muted = true; await v.play(); await until(function () { return v.currentTime > 0.2; }, 8000, "phát"); v.pause(); eq(v.videoWidth, 1280, "khổ hình");
       });
       await t("REQ-19 video của nhóm chỉ xem thử 15 giây, không có nút tải; video YouTube không khóa", async function () {
         eq($$("[data-lock]").length, 7, "số video khóa"); ok(!$(".yt [data-lock]")); var v = $$("video.tv")[4]; eq(v.getAttribute("controlslist"), "nodownload");
+        v.muted = true; if (!v.duration) { v.preload = "metadata"; v.load(); } await until(function () { return v.duration > 0; }, 8000, "nạp video");
         v.currentTime = 30; await until(function () { return vis(".pay-dlg"); }, 5000, "hộp mở khóa"); await sleep(200); ok(v.currentTime <= 15.01 && v.paused, "tua lọt khóa"); click(".pay-dlg [data-x]");
       });
       await t("REQ-16 thư viện video: có video theo vùng, chưa nạp YouTube trước khi bấm", function () {
