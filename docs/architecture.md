@@ -30,6 +30,8 @@ _site/<trang>/index.html ──nạp──▶ assets/css/site.css
 | `hoi-dap/` | Hỏi đáp | `pages/faq.mjs` | — |
 | `dong-gop/`, `hoc-lieu/`, `nguon/`, `tim-kiem/`, `404.html` | Trang khác | `pages/misc.mjs` | `pages/resources.js` (QR) |
 
+**Trang vùng không còn bài** (`REGIONS` trong `parts.mjs`): `build.mjs` để lại trang chuyển hướng về `lan-dieu/`.
+
 **Liên kết cũ** (mã QR in từ bản 1.0, dạng `#/lan-dieu/<id>`): `app.js` đọc hash và chuyển sang URL mới.
 
 ## Các thành phần chính

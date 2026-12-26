@@ -1,5 +1,10 @@
 # Nhật ký thay đổi
 
+## [2.9.1] — 2026-12-26
+### Thay đổi
+- **Cả 10 bài hát ghi địa phương Nam Hòa** theo bản ghi, do chủ dự án xác nhận. Ghi chú từng bài vẫn nêu nơi sưu tầm của phần chữ.
+- Hai trang vùng "Lục Ngạn" và "Chưa rõ nơi sưu tầm" không còn bài nên bỏ khỏi menu; địa chỉ cũ tự chuyển về Kho làn điệu.
+
 ## [2.9.0] — 2026-12-26
 ### Thêm
 - **Giọng hát thật khớp lời cho 8 bài còn lại** (REQ-03): cả 10 bài trong Kho làn điệu đều có bản ghi.

@@ -13,7 +13,7 @@ import map from "./pages/map.mjs";
 import faq from "./pages/faq.mjs";
 import posts from "./pages/posts.mjs";
 import account from "./pages/account.mjs";
-import { wordLocked } from "./pages/parts.mjs";
+import { wordLocked, REGIONS } from "./pages/parts.mjs";
 import misc from "./pages/misc.mjs";
 
 const OUT = path.join(ROOT, "_site");
@@ -45,6 +45,14 @@ for (const p of pages) {
   const file = p.file ? path.join(OUT, p.file) : path.join(OUT, p.path, "index.html");
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, layout(SD, p));
+}
+
+/* 2b. Trang vùng không còn bài (v2.9.1): giữ địa chỉ cũ, chuyển về Kho làn điệu */
+for (const r of REGIONS) {
+  const p = `lan-dieu/${r.id}/`;
+  if (seen.has(p)) continue;
+  fs.mkdirSync(path.join(OUT, p), { recursive: true });
+  fs.writeFileSync(path.join(OUT, p, "index.html"), `<!DOCTYPE html><html lang="vi"><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=../"><title>Kho làn điệu</title><a href="../">Kho làn điệu Soọng Cô</a></html>\n`);
 }
 
 /* 3. Chỉ mục tìm kiếm ô tìm kiếm đầu trang */

@@ -6,14 +6,18 @@ import { ROOT, test, eq, ok, done } from "./lib/load.mjs";
 const SITE = path.join(ROOT, "_site");
 if (!fs.existsSync(SITE)) { console.error("Chưa có _site/ — chạy: npm run build"); process.exit(1); }
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
-const pages = walk(SITE).filter((f) => f.endsWith(".html") && !/[\/\\](tests|tools|assets|media)[\/\\]/.test(f) && !f.endsWith("print.html"));
+const all = walk(SITE).filter((f) => f.endsWith(".html") && !/[\/\\](tests|tools|assets|media)[\/\\]/.test(f) && !f.endsWith("print.html"));
 const read = (f) => fs.readFileSync(f, "utf8");
+const moved = all.filter((f) => /http-equiv="refresh"/.test(read(f))), pages = all.filter((f) => !moved.includes(f)); /* trang chuyển hướng: kiểm riêng */
 const meta = (h, attr, name) => { const m = h.match(new RegExp(`<meta ${attr}="${name}" content="([^"]*)"`)); return m && m[1]; };
 const rel = (f) => path.relative(SITE, f);
 const EMOJI = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{1F000}-\u{1F2FF}]/u;
 console.log(`\nKiểm tra ${pages.length} trang trong _site/`);
 
 test("có đủ trang chính (≥ 25) và 404.html", () => { ok(pages.length >= 25, "số trang " + pages.length); ok(fs.existsSync(path.join(SITE, "404.html"))); });
+test("REQ-14 trang vùng cũ chuyển hướng tới trang có thật, không lập chỉ mục", () => {
+  for (const f of moved) { const h = read(f); ok(/noindex/.test(h), rel(f)); ok(fs.existsSync(path.join(path.dirname(f), h.match(/url=([^"]+)"/)[1], "index.html")), rel(f)); }
+});
 test("REQ-14 mỗi trang: <title> 15–70 ký tự, description 50–170 ký tự, lang=vi, viewport", () => {
   for (const f of pages) {
     const h = read(f), t = ((h.match(/<title>([^<]*)<\/title>/) || [])[1] || "").replace(/&amp;/g, "&"), d = meta(h, "name", "description") || "";

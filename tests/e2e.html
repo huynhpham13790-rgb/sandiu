@@ -121,7 +121,7 @@
         ok($$("#song-list .scard").filter(vis).length > 0, "bỏ lọc");
       });
       await t("REQ-02 trang chủ đề 'Hát giao duyên' có bài và có thanh bên", async function () {
-        await open("lan-dieu/giao-duyen/", "#song-list"); ok($$("#song-list .scard").length > 0, "bài"); ok($(".side"), "thanh bên");
+        await open("lan-dieu/giao-duyen/", "#song-list"); ok(!$('.side a[href*="luc-ngan"]') && $$("#song-list .badge.red").length === $$("#song-list .scard").length, "mọi bài ghi Nam Hòa"); ok($$("#song-list .scard").length > 0, "bài"); ok($(".side"), "thanh bên");
       });
 
       /* ---------- Trang bài hát ---------- */

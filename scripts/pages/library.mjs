@@ -65,7 +65,7 @@ function songPage(SD, s, idx) {
         <li>Địa phương: <b>${esc(s.region)}</b></li>
         <li>${/^Nghệ nhân /.test(s.performer) ? "Người hát" : "Tư liệu"}: <b>${esc(s.performer)}</b></li>
       </ul>
-      <p style="display:flex;gap:6px;flex-wrap:wrap">${badge(SD, s.status)}${s.isNamHoa ? `<span class="badge red">${icon("map-pin")} Lời hát Nam Hòa</span>` : `<span class="badge info">Tư liệu vùng ${esc(region.name)}${region.sub ? " – " + esc(region.sub) : ""}</span>`}${media || vids.length ? `<span class="badge ok">${icon(media ? "headphones" : "video")} Có bản ghi thật</span>` : ""}</p>
+      <p style="display:flex;gap:6px;flex-wrap:wrap">${badge(SD, s.status)}${s.isNamHoa ? `<span class="badge red">${icon("map-pin")} Giọng hát Nam Hòa</span>` : `<span class="badge info">Tư liệu vùng ${esc(region.name)}${region.sub ? " – " + esc(region.sub) : ""}</span>`}${media || vids.length ? `<span class="badge ok">${icon(media ? "headphones" : "video")} Có bản ghi thật</span>` : ""}</p>
     </header>
 
     <nav class="tabs" role="tablist" aria-label="Nội dung bài hát">
@@ -176,7 +176,7 @@ export default function library(SD) {
     if (!songs.length) continue;
     out.push(listPage(SD, {
       path: `lan-dieu/${r.id}/`, title: `Soọng Cô ${r.name}${r.sub ? " – " + r.sub : ""}`, h1: `Làn điệu ${r.name}${r.sub ? " – " + r.sub : ""}`,
-      intro: r.id === "nam-hoa" ? "Lời hát do nghệ nhân xã Nam Hòa hát, đã được báo chí công bố. Dự án đang cùng nghệ nhân bổ sung thêm bài và bản ghi." :
+      intro: r.id === "nam-hoa" ? "Các bài Soọng Cô có bản ghi giọng hát ở xã Nam Hòa do nhóm dự án sưu tầm. Phần chữ lấy từ tư liệu đã công bố, nguồn ghi ở từng bài." :
         r.id === "luc-ngan" ? "Tư liệu đã công bố về hát Soọng Cô của người Sán Dìu ở Lục Ngạn (Bắc Giang) — dùng để tham khảo, so sánh với lời hát Nam Hòa." : "Bài hát chưa ghi rõ nơi sưu tầm trong nguồn công bố.",
       songs, current: r.id, crumbs: [HOME, LIB_CRUMB, { label: r.name, path: `lan-dieu/${r.id}/` }],
       description: `Các bài hát Soọng Cô sưu tầm ở ${r.name}${r.sub ? ", " + r.sub : ""}: lời phiên âm Sán Dìu và dịch nghĩa tiếng Việt.`

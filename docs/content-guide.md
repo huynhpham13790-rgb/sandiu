@@ -26,7 +26,7 @@ trong Google Forms của người tạo (có thể bấm "Liên kết với Tran
 Sao chép một khối `{ id: …, … }` trong `data/songs.js` rồi sửa:
 - `id`: chữ thường không dấu, nối bằng `-` (không trùng).
 - `theme`: `que-huong` | `lao-dong` | `giao-duyen` | `dam-cuoi`.
-- `isNamHoa: true` nếu sưu tầm tại Nam Hòa.
+- `isNamHoa: true` nếu bài hoặc bản ghi giọng hát là của Nam Hòa. Phần chữ lấy từ nơi khác thì ghi rõ trong `note`.
 - `source`: mã nguồn trong `data/sources.js` (thêm nguồn mới nếu cần, ví dụ `S11: { title, publisher, date, url }`;
   nếu do nghệ nhân cung cấp trực tiếp, ghi publisher là "Nghệ nhân … cung cấp cho nhóm, ngày …").
 - `status`: `da-kiem-dinh` khi đã được nghệ nhân xác nhận.
