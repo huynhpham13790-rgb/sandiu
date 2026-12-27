@@ -16,9 +16,10 @@ export function loadSD() {
     const p = path.join(ROOT, "data", f + ".js");
     if (fs.existsSync(p)) vm.runInContext(fs.readFileSync(p, "utf8"), ctx, { filename: p });
   }
-  for (const f of ["assets/js/core.js", "assets/js/pages/dictionary.js", "assets/js/pages/contribute.js"]) {
+  for (const f of ["assets/js/core.js", "assets/js/song-view.js", "assets/js/pages/dictionary.js", "assets/js/pages/contribute.js"]) {
     vm.runInContext(fs.readFileSync(path.join(ROOT, f), "utf8"), ctx, { filename: f });
   }
+  ctx.SD.icons = new Proxy({}, { get: (_, n) => icon(n) }); /* cho assets/js/song-view.js */
   return ctx.SD;
 }
 
@@ -175,6 +176,7 @@ ${ldBlocks.map(ld).join("\n")}
       ${icon("search")}<input id="q-top" name="q" type="search" placeholder="Tìm làn điệu, từ, nghệ nhân…" autocomplete="off">
       <div class="sresults" hidden></div>
     </form>
+    <a class="btn-adm" href="${R}quan-tri/" rel="nofollow" data-adm hidden>${icon("pencil")}<span>Quản trị</span></a>
     <button type="button" class="btn-ai" data-open-assistant>${icon("message-circle")}<span>Hỏi trợ lý</span></button>
     <button type="button" class="icon-btn menu-btn" aria-label="Mở menu" aria-expanded="false" aria-controls="drawer">${icon("menu")}</button>
   </div>
@@ -184,7 +186,7 @@ ${ldBlocks.map(ld).join("\n")}
   <div class="drawer-panel" role="dialog" aria-label="Menu">
     <div class="drawer-head">${LOGO}<strong>${esc(cfg.brandName)}</strong><button type="button" class="icon-btn" data-close-drawer aria-label="Đóng menu">${icon("x")}</button></div>
     <form class="hsearch in-drawer" role="search" action="${R}tim-kiem/" data-search><label class="sr" for="q-dr">Tìm kiếm</label>${icon("search")}<input id="q-dr" name="q" type="search" placeholder="Tìm làn điệu, từ, nghệ nhân…" autocomplete="off"><div class="sresults" hidden></div></form>
-    <nav class="drawer-nav" aria-label="Tất cả trang">${NAV.map((n) => `<a href="${R}${n.path}"${active(n.path) ? ' aria-current="page"' : ""}>${icon(n.icon)}<span>${esc(n.label)}</span></a>`).join("")}${moreLinks}</nav>
+    <nav class="drawer-nav" aria-label="Tất cả trang"><a href="${R}quan-tri/" rel="nofollow" data-adm hidden>${icon("pencil")}<span>Quản trị nội dung</span></a>${NAV.map((n) => `<a href="${R}${n.path}"${active(n.path) ? ' aria-current="page"' : ""}>${icon(n.icon)}<span>${esc(n.label)}</span></a>`).join("")}${moreLinks}</nav>
   </div>
 </div>
 <main id="noi-dung" class="${page.mainClass || ""}">

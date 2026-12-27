@@ -37,7 +37,7 @@ export default function home(SD) {
     const k = pick(SD, ["people", "costume", "performance"]);
     if (k) return photo(SD, k, { rel: R, caption: true, sizes: "(max-width: 900px) 100vw, 50vw" });
     const v = (SD.videos || []).find((x) => /Nam Hòa/.test(x.region));
-    if (v) return `${ytFacade(v)}<p class="small muted" style="margin-top:8px">${icon("video")} ${esc(v.title)} — kênh ${esc(v.channel)}. <a href="ghi-am/">Nghe thêm bản ghi</a></p>`;
+    if (v) return `${ytFacade(SD, v)}<p class="small muted" style="margin-top:8px">${icon("video")} ${esc(v.title)} — kênh ${esc(v.channel)}. <a href="ghi-am/">Nghe thêm bản ghi</a></p>`;
     return k ? "" : `<div class="ph-art">${icon("music", "big")}</div>`;
   };
   const body = `

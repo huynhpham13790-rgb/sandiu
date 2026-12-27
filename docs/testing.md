@@ -5,14 +5,14 @@
 |---|---|
 | `npm test` | Dựng `_site/` rồi chạy 4 bộ Node bên dưới (không cần cài gói) — GitHub Actions chạy lệnh này trước mỗi lần đăng |
 | `node tests/validate-data.mjs` | Hợp đồng dữ liệu (`docs/contracts/data.md`), gồm nghệ nhân (REQ-17), video và ảnh (REQ-16), link Google Form (REQ-08), chữ gốc phục dựng (ADR-006), video – ảnh của nhóm (ADR-007), nền bản đồ dự phòng (REQ-06) — 20 ca |
-| `node tests/unit.mjs` | Hàm thuần: bỏ dấu, thời gian lời, từ điển, sinh câu hỏi, chấm điểm, trợ lý, link Form — 47 ca |
-| `node tests/check-site.mjs` | **Trang đã dựng (REQ-14 SEO):** title/description đúng độ dài và không trùng, canonical, Open Graph, đúng 1 `<h1>`, JSON-LD hợp lệ, sitemap đầy đủ, mọi liên kết nội bộ tương đối và tồn tại, không emoji, `<img>` đủ alt/kích thước, không nạp sẵn iframe YouTube — 10 ca |
+| `node tests/unit.mjs` | Hàm thuần: bỏ dấu, thời gian lời, từ điển, sinh câu hỏi, chấm điểm, trợ lý, link Form, đọc và gói lời bài hát (REQ-20) — 62 ca |
+| `node tests/check-site.mjs` | **Trang đã dựng (REQ-14 SEO):** title/description đúng độ dài và không trùng, canonical, Open Graph, đúng 1 `<h1>`, JSON-LD hợp lệ, sitemap đầy đủ, mọi liên kết nội bộ tương đối và tồn tại, không emoji, `<img>` đủ alt/kích thước, không nạp sẵn iframe YouTube — 11 ca |
 | `node tests/check-docs.mjs` | Tài liệu khớp code: mỗi REQ có code + test + dòng RTM; đường dẫn trong module-map/RTM tồn tại |
-| Mở `<web>/tests/e2e.html` | **Đầu-cuối trên trình duyệt**: mở lần lượt từng trang trong khung 390px rồi 1440px, 2560px — 40 ca; kết quả ở `window.E2E_RESULT` |
+| Mở `<web>/tests/e2e.html` | **Đầu-cuối trên trình duyệt**: mở lần lượt từng trang trong khung 390px rồi 1440px, 2560px — 60 ca; kết quả ở `window.E2E_RESULT` |
 
 Chạy e2e tại máy: `npm start` rồi mở `http://localhost:8080/tests/e2e.html`.
 
-### Thử luật Firebase (REQ-18) — chạy tay khi sửa `firebase/` hoặc `assets/js/cloud.js`
+### Thử luật Firebase (REQ-18, REQ-19, REQ-20) — chạy tay khi sửa `firebase/` hoặc `assets/js/cloud.js`
 Cần Java. Chạy trong `firebase/`: `npx firebase-tools emulators:start --project demo-soongco --only auth,firestore`,
 rồi ở cửa sổ khác: `node tests/firebase-rules.mjs`. Dự án `demo-…` chỉ nằm trên máy, không chạm dữ liệu thật.
 Lần chạy gần nhất (2026-12-25): 71 ca đạt.
@@ -47,13 +47,14 @@ nên không còn chèn được file thử. Logic thời gian vẫn được ki�
 | TC-M09 | REQ-15 | Xem trang chủ, bài hát, thư viện video ở 390px, 1440px, 2560px | Không bỏ trống hai bên, không tràn ngang, chữ đọc rõ |
 | TC-M10 | REQ-16 | Bấm phát 3 video của nhóm và 3 video YouTube ở Thư viện video | Video phát được; chú thích ảnh ghi đúng tác giả, giấy phép |
 | TC-M11 | REQ-19 | Đăng ký, tạo mã, quét bằng ứng dụng ngân hàng thật (không cần chuyển) | Hiện đúng người nhận, số tiền, nội dung |
+| TC-M12 | REQ-20 | Trên Firebase thật: thêm một bài hát có bản ghi, sửa tên, xóa | Bài hiện, nghe được, tên đổi, xóa xong thì mất cả bản ghi |
 
-## Kết quả lần chạy gần nhất (2026-12-26, v2.9.1, Chrome trên Linux; các dòng TC-M là từ bản trước)
+## Kết quả lần chạy gần nhất (2026-12-27, v2.10.0, Chrome trên Linux; các dòng TC-M là từ bản trước)
 | Bộ | Kết quả |
 |---|---|
-| `npm test` | dựng 31 trang; 20 + 56 + 11 + 24 ca — đạt hết |
+| `npm test` | dựng 32 trang; 20 + 62 + 11 + 25 ca — đạt hết |
 | Chặn máy chủ nền bản đồ (OSM, CARTO) | 0 ô nền tải được, bản đồ vẫn hiện nhờ nền dự phòng |
-| `tests/e2e.html` tại máy | 52/52 đạt (thẻ phải luôn hiển thị; thẻ ra nền thì ca REQ-03 trình phát có thể lỗi vì Chrome dừng khung hình); bản đăng thật v2.5.0: 43/43 |
+| `tests/e2e.html` tại máy | 60/60 đạt (thẻ phải luôn hiển thị; thẻ ra nền thì ca REQ-03 trình phát có thể lỗi vì Chrome dừng khung hình); bản đăng thật v2.5.0: 43/43 |
 | Đăng bài thật có ảnh + video, xem như khách, xóa (Firebase thật) | Đạt; bài và ảnh đều mất sau khi xóa |
 | Đo tràn ngang trang chủ ở 1280 → 2560px (11 độ rộng) | Không tràn |
 | TC-M01, TC-M02, TC-M09 (xem bằng mắt 390px, ~1500px, 2493px) | Đạt |
@@ -64,3 +65,6 @@ nên không còn chèn được file thử. Logic thời gian vẫn được ki�
 | TC-M06 (quét QR bằng điện thoại thật), TC-M08 (xem trước khi chia sẻ Facebook/Zalo, Rich Results Test) | **Chưa làm** |
 | REQ-19 trọn luồng trên Chrome với bộ giả lập Firebase (đăng ký → tạo mã → duyệt → mở khóa → nghe quá 15 giây), 25/12 | Đạt; mã QR giải ra đúng ngân hàng, số tiền, nội dung |
 | TC-M11 (quét bằng ứng dụng ngân hàng thật), chạy trên Firebase thật | **Chưa làm** |
+| REQ-18, REQ-20 trên Chrome với bộ giả lập Firebase (sửa bài viết, video; thêm bài hát kèm bản ghi, đánh dấu câu; sửa bài có sẵn; nghe lại; đăng xuất thì khóa lại), 27/12 | Đạt |
+| Độ rộng 320 → 1920px khi có nút Quản trị | Không tràn; nút menu đủ 44px |
+| TC-M12, thêm và sửa trên Firebase thật | **Chưa làm**, chờ đăng luật mới |

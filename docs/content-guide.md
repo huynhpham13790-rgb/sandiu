@@ -86,7 +86,7 @@ Chỉ dùng ảnh **tự chụp (được người trong ảnh đồng ý)** ho�
 ## 10. Xem thử trên máy trước khi đẩy lên
 Cần Node.js ≥ 20: `npm start` (dựng + chạy) → mở `http://localhost:8080/`. `npm test` để kiểm tra toàn bộ.
 
-## 11. Đăng bài và xóa bài — ADR-009
+## 11. Đăng, sửa, xóa bài; thêm bài hát — ADR-009, ADR-013
 **Đăng bài:** mở `quan-tri/` (link "Quản trị nội dung" ở chân trang) → đăng nhập → nhập tiêu đề, nội dung → bấm **Đăng bài**.
 - Video: đăng lên YouTube trước, bấm Chia sẻ, sao chép link rồi dán vào.
 - Ảnh: tối đa 6 ảnh JPG hoặc PNG, web tự thu nhỏ.
@@ -96,7 +96,19 @@ Cần Node.js ≥ 20: `npm start` (dựng + chạy) → mở `http://localhost:8
 Video hiện ở mục "Video mới đăng" đầu trang. Video trên YouTube phải để Công khai hoặc Không công khai (không để Riêng tư) và cho phép nhúng.
 22 video có sẵn từ trước nằm trong `data/media.js`, không xóa được ở trang quản trị. Xóa ở đây chỉ gỡ khỏi web, không xóa trên YouTube.
 
-**Xóa bài:** ở mục "Bài đã đăng", bấm **Xóa** hai lần. Xóa là mất hẳn. Muốn sửa bài thì xóa rồi đăng lại.
+**Thêm bài vào Kho làn điệu:** trong trang quản trị bấm **Kho làn điệu**.
+1. Nhập tên, chủ đề, địa phương. Dán phiên âm và dịch nghĩa, mỗi câu một dòng, số dòng hai ô phải bằng nhau. Bài có hai bên hát thì ghi tên bên ở dòng riêng trong ô phiên âm, bắt đầu bằng `#`, ví dụ `# Khách hát`.
+2. Ghi nguồn lời (ai đọc, ai chép). Chữ gốc chưa có thì để trống, không tự đặt.
+3. Chọn bản ghi âm nếu có (mp3 hoặc m4a, tối đa 6 MB), bấm phát, cứ bắt đầu hát câu nào thì bấm nút đỏ **Đánh dấu câu**. Có thể sửa số giây bằng tay.
+4. Bấm **Đăng bài hát**. Bài hiện ngay, có nghe thử và khóa như các bài khác.
+
+**Sửa bài:** bấm **Sửa** ở danh sách cuối mỗi mục, hoặc nút **Sửa bài này** ngay trên trang bài → sửa → **Lưu thay đổi**. Ngày đăng giữ nguyên.
+Mười bài hát có sẵn cũng sửa được; bấm **Về bản gốc** hai lần để bỏ bản sửa.
+Bài hát đăng ở đây chưa có trong trò chơi, bản in và máy tìm kiếm.
+
+**Quay lại trang quản trị:** đang đăng nhập thì trang nào cũng có nút **Quản trị** ở đầu trang.
+
+**Xóa bài:** ở danh sách bài đã đăng, bấm **Xóa** hai lần. Xóa là mất hẳn.
 Dùng máy chung thì nhớ bấm **Đăng xuất**.
 
 **Cài đặt Firebase (làm một lần):**

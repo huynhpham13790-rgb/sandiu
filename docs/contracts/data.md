@@ -69,10 +69,16 @@ start: giây, end?: giây, verified: bool, featured?: bool, song?: "<id bài>" }
 
 ## Firestore (ngoài repo, từ v2.5 — REQ-18, ADR-009)
 Luật kiểm tra nằm ở `firebase/firestore.rules`; đổi trường nào phải sửa luật và `assets/js/cloud.js` cùng lúc.
-- `bai/{id}`: `tieuDe` (≤150), `noiDung` (≤20000, chữ thuần), `tacGia` (≤80), `youtube` (mã 11 ký tự hoặc `""`), `thumb` (ảnh bìa data URL), `soAnh` (0–6), `tao` (giờ máy chủ).
+- `bai/{id}`: `tieuDe` (≤150), `noiDung` (≤20000, chữ thuần), `tacGia` (≤80), `youtube` (mã 11 ký tự hoặc `""`), `thumb` (ảnh bìa data URL), `soAnh` (0–6), `tao` (giờ máy chủ), `sua` (giờ sửa gần nhất, chỉ có khi đã sửa).
 - `anh/{id}-{0..5}`: `du` (ảnh data URL, ≤900000 ký tự).
-- `video/{mã YouTube}`: `tieuDe` (≤150), `moTa` (≤500), `youtube` (trùng mã tài liệu), `tao`.
-- `quan_tri/{uid}`: tài liệu rỗng; có mặt = được đăng, xóa bài. Chỉ sửa trong Firebase Console.
+- `video/{mã YouTube}`: `tieuDe` (≤150), `moTa` (≤500), `youtube` (trùng mã tài liệu), `tao`, `sua`.
+- `quan_tri/{uid}`: tài liệu rỗng; có mặt = được đăng, sửa, xóa bài. Chỉ sửa trong Firebase Console.
+
+Từ v2.10 (REQ-20, ADR-013).
+- `lan_dieu/{id}`: `tieuDe` (≤120), `chuDe` (id trong `SD.themes`), `diaPhuong` (≤120), `nguoiHat` (≤120), `hoanCanh` (≤3000), `ghiChu` (≤2000), `nguon` (≤500, bắt buộc), `youtube`,
+  `loi` (chuỗi JSON `[[tên phần, [[chữ gốc, phiên âm, dịch nghĩa, giây bắt đầu | null], …]], …]`, ≤60000), `phucDung` (1 = chữ gốc phục dựng), `soAm` (số mẩu bản ghi, 0–9), `loaiAm` (`""`, `goc` = dùng bản ghi có sẵn, hoặc kiểu tệp), `goc` (1 = bản sửa của bài có sẵn cùng `id`), `tao`, `sua`.
+- `am/{id}-{0..8}`: `du` (bytes, ≤750000), ghép theo thứ tự thành tệp âm thanh.
+- Thêm chủ đề vào `SD.themes` thì phải thêm vào `chuDe` trong luật.
 
 Từ v2.8 (REQ-19, ADR-011). Mã mục: `hat-<id bài>` hoặc `vid-<id video của nhóm>`; đã bán thì không đổi `id`.
 - `vi/{uid}`: `ten` (≤60), `tk` (tên đăng nhập), `luot` (lượt còn), `daNap` (tổng nghìn đồng đã duyệt; > 0 thì mở từ điển), `cuoi` (mục mở gần nhất, để luật kiểm tra).

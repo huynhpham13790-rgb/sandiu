@@ -1,4 +1,4 @@
-/* REQ-18 — Bài viết lưu ở Firebase (ADR-009): gọi thẳng REST của Google, không cần thư viện.
+/* REQ-18, REQ-19, REQ-20 — Bài viết, video, bài hát, tài khoản lưu ở Firebase (ADR-009, ADR-011, ADR-013): gọi thẳng REST của Google, không cần thư viện.
  * apiKey của Firebase web là mã nhận dạng công khai, KHÔNG phải mật khẩu; quyền do firebase/firestore.rules quyết định. */
 (function () {
   "use strict";
@@ -29,7 +29,7 @@
   };
   C.decode = function (doc) {
     var o = { id: String(doc.name || "").split("/").pop() }, f = doc.fields || {};
-    Object.keys(f).forEach(function (k) { var v = f[k]; o[k] = "integerValue" in v ? Number(v.integerValue) : "timestampValue" in v ? v.timestampValue : v.stringValue; });
+    Object.keys(f).forEach(function (k) { var v = f[k]; o[k] = "integerValue" in v ? Number(v.integerValue) : "timestampValue" in v ? v.timestampValue : "bytesValue" in v ? v.bytesValue : v.stringValue; });
     o._sua = doc.updateTime; /* để duyệt nạp tiền đúng bản đang xem */
     return o;
   };
@@ -58,6 +58,7 @@
     if (/OPERATION_NOT_ALLOWED|ADMIN_ONLY_OPERATION/.test(m)) return "Web chưa mở đăng ký tài khoản.";
     if (m === "DANG_CHO") return "Bạn đang có một yêu cầu nạp chờ duyệt.";
     if (m === "DA_DOI") return "Yêu cầu này đã được xử lý hoặc vừa thay đổi. Danh sách đã tải lại.";
+    if (m === "BAI_DOI") return "Bài này vừa được sửa hoặc xóa ở nơi khác. Hãy bấm Hủy sửa rồi mở lại bản mới nhất.";
     if (m === "KHONG_QUYEN") return "Tài khoản này chưa được cấp quyền đăng bài.";
     if (m === "TRUNG") return "Video này đã có trong mục Video mới đăng.";
     if (m === "HET_PHIEN" || e && e.status === 401 || /TOKEN_EXPIRED|INVALID_REFRESH_TOKEN/.test(m)) return "Phiên đăng nhập đã hết. Hãy đăng nhập lại.";
@@ -73,10 +74,10 @@
     var rows = await post(key(base("db") + "/" + root() + ":runQuery"), { structuredQuery: q });
     return rows.filter(function (r) { return r.document; }).map(function (r) { return C.decode(r.document); });
   };
-  C.get = async function (id) { return C.decode(await call(key(base("db") + "/" + root() + "/bai/" + encodeURIComponent(id)))); };
-  C.images = async function (p) {
+  C.get = async function (id, col) { return C.decode(await call(key(base("db") + "/" + root() + "/" + (col || "bai") + "/" + encodeURIComponent(id)))); };
+  C.images = async function (p, strict) { /* strict: thiếu một ảnh là báo lỗi (khi sửa bài, để không lưu đè làm mất ảnh) */
     var ids = []; for (var i = 0; i < Math.min(p.soAnh || 0, 6); i++) ids.push(p.id + "-" + i);
-    var l = await Promise.all(ids.map(function (id) { return call(key(base("db") + "/" + root() + "/anh/" + encodeURIComponent(id))).then(C.decode).catch(function () { return {}; }); }));
+    var l = await Promise.all(ids.map(function (id) { return call(key(base("db") + "/" + root() + "/anh/" + encodeURIComponent(id))).then(C.decode).catch(function (e) { if (strict) throw e; return {}; }); }));
     return l.map(function (d) { return d.du; }).filter(C.isImage);
   };
 
@@ -89,6 +90,7 @@
   }
   try { S = JSON.parse(sessionStorage.getItem(KEY) || localStorage.getItem(KEY) || "null"); } catch (e) { S = null; }
   C.user = function () { return S; };
+  C.isAdmin = function () { var u = C.user(); return !!u && u.vai !== "khach"; }; /* chỉ để hiện giao diện; quyền ghi do luật Firestore quyết định */
   C.logout = function () { save(null); };
   async function token() {
     if (!S) throw new Error("HET_PHIEN");
@@ -117,28 +119,85 @@
   };
 
   /* ---------- Đăng / xóa (bài và ảnh đi cùng một lần ghi: hoặc xong hết, hoặc không gì cả) ---------- */
-  C.create = async function (p, images) {
+  function newId() {
     var id = "", abc = "abcdefghijklmnopqrstuvwxyz0123456789", rnd = crypto.getRandomValues(new Uint8Array(16));
     for (var i = 0; i < 16; i++) id += abc[rnd[i] % 36];
+    return id;
+  }
+  C.create = async function (p, images) {
+    var id = newId();
     var w = [{ update: { name: root() + "/bai/" + id, fields: C.encode({ tieuDe: p.tieuDe, noiDung: p.noiDung, tacGia: p.tacGia, youtube: p.youtube, thumb: p.thumb, soAnh: images.length }) },
       updateTransforms: [{ fieldPath: "tao", setToServerValue: "REQUEST_TIME" }], currentDocument: { exists: false } }];
     images.forEach(function (d, n) { w.push({ update: { name: root() + "/anh/" + id + "-" + n, fields: C.encode({ du: d }) }, currentDocument: { exists: false } }); });
     await post(key(base("db") + "/" + root() + ":commit"), { writes: w }, await token());
     return id;
   };
-  /* Video của Thư viện: mã tài liệu = mã YouTube nên không đăng trùng được */
-  C.createVideo = async function (v) {
-    var name = root() + "/video/" + v.youtube, had = true;
-    try { await call(key(base("db") + "/" + name)); } catch (e) { if (e.status !== 404) throw e; had = false; }
-    if (had) throw new Error("TRUNG");
-    await post(key(base("db") + "/" + root() + ":commit"), { writes: [{ update: { name: name, fields: C.encode({ tieuDe: v.tieuDe, moTa: v.moTa, youtube: v.youtube }) },
-      updateTransforms: [{ fieldPath: "tao", setToServerValue: "REQUEST_TIME" }], currentDocument: { exists: false } }] }, await token());
+  /* Sửa tại chỗ: giữ ngày đăng, ghi thêm "sua". Chỉ lưu khi bài vẫn đúng là bản đang mở (p._sua) */
+  function edit(path, fields, p) {
+    return { update: { name: root() + "/" + path, fields: C.encode(fields) }, updateMask: { fieldPaths: Object.keys(fields) },
+      updateTransforms: [{ fieldPath: "sua", setToServerValue: "REQUEST_TIME" }], currentDocument: { updateTime: p._sua } };
+  }
+  async function saveEdit(writes, path, p) {
+    try { await commit(writes); }
+    catch (e) {
+      if (e.status !== 403) stale(e, "BAI_DOI"); /* 403: bài đã bị xóa, hoặc luật chưa cập nhật — xem lại để báo đúng */
+      var c = await getDoc(path); throw c && c._sua === p._sua ? e : new Error("BAI_DOI");
+    }
+  }
+  /* images = null: giữ nguyên ảnh cũ */
+  C.update = function (old, p, images) {
+    var n = images ? images.length : old.soAnh || 0, w = [edit("bai/" + old.id, { tieuDe: p.tieuDe, noiDung: p.noiDung, tacGia: p.tacGia, youtube: p.youtube, thumb: p.thumb, soAnh: n }, old)];
+    (images || []).forEach(function (d, i) { w.push({ update: { name: root() + "/anh/" + old.id + "-" + i, fields: C.encode({ du: d }) } }); });
+    for (var i = n; i < (old.soAnh || 0); i++) w.push({ delete: root() + "/anh/" + old.id + "-" + i });
+    return saveEdit(w, "bai/" + old.id, old);
   };
+  /* Đổi link = video khác: gỡ mục cũ, thêm mục mới trong cùng một lần ghi */
+  C.updateVideo = async function (old, v) {
+    if (v.youtube === old.id) return saveEdit([edit("video/" + old.id, { tieuDe: v.tieuDe, moTa: v.moTa }, old)], "video/" + old.id, old);
+    await freeVideo(v.youtube);
+    return saveEdit([{ delete: root() + "/video/" + old.id, currentDocument: { updateTime: old._sua } }, newVideo(v)], "video/" + old.id, old);
+  };
+  /* Video của Thư viện: mã tài liệu = mã YouTube nên không đăng trùng được */
+  async function freeVideo(id) { if (await getDoc("video/" + id)) throw new Error("TRUNG"); }
+  function newVideo(v) { return { update: { name: root() + "/video/" + v.youtube, fields: C.encode({ tieuDe: v.tieuDe, moTa: v.moTa, youtube: v.youtube }) }, updateTransforms: TIME, currentDocument: { exists: false } }; }
+  C.createVideo = async function (v) { await freeVideo(v.youtube); await commit([newVideo(v)]); };
   C.removeVideo = async function (v) { await post(key(base("db") + "/" + root() + ":commit"), { writes: [{ delete: root() + "/video/" + v.id }] }, await token()); };
   C.remove = async function (p) {
     var w = [{ delete: root() + "/bai/" + p.id }];
     for (var i = 0; i < (p.soAnh || 0); i++) w.push({ delete: root() + "/anh/" + p.id + "-" + i });
     await post(key(base("db") + "/" + root() + ":commit"), { writes: w }, await token());
+  };
+
+  /* ---------- Bài hát của Kho làn điệu (REQ-20, ADR-013) ---------- */
+  /* goc = 1: bản sửa của bài có sẵn trong data/songs.js (mã tài liệu = id bài) */
+  C.songs = async function () { return (await C.list(200, null, "lan_dieu")).reverse(); };
+  /* Truy vấn thay vì đọc thẳng: phần lớn bài có sẵn không có bản sửa, đọc thẳng sẽ báo lỗi 404 ở mọi trang */
+  C.song = async function (id) {
+    var q = { from: [{ collectionId: "lan_dieu" }], where: { fieldFilter: { field: { fieldPath: "__name__" }, op: "EQUAL", value: { referenceValue: root() + "/lan_dieu/" + id } } }, limit: 1 };
+    var rows = (await post(key(base("db") + "/" + root() + ":runQuery"), { structuredQuery: q })).filter(function (r) { return r.document; });
+    return rows.length ? C.decode(rows[0].document) : null;
+  };
+  /* Bản ghi cắt thành mẩu vì mỗi tài liệu Firestore tối đa 1 MB */
+  C.AUDIO_MAX = 6 * 1024 * 1024; var PART = 700000;
+  C.audio = async function (d) {
+    var ids = []; for (var i = 0; i < Math.min(d.soAm || 0, 12); i++) ids.push(d.id + "-" + i);
+    var l = await Promise.all(ids.map(function (id) { return C.get(id, "am"); }));
+    return new Blob(l.map(function (x) { var s = atob(x.du), a = new Uint8Array(s.length); for (var k = 0; k < s.length; k++) a[k] = s.charCodeAt(k); return a; }), { type: d.loaiAm });
+  };
+  function b64(a) { var s = ""; for (var i = 0; i < a.length; i += 8192) s += String.fromCharCode.apply(null, a.subarray(i, i + 8192)); return btoa(s); }
+  /* old = null: bài mới; s.id có sẵn: bản sửa của bài gốc. audio: undefined = giữ nguyên, null = bỏ, Uint8Array = bản ghi mới */
+  C.saveSong = async function (old, s, audio) {
+    var id = old ? old.id : s.goc ? s.id : newId(), had = old ? old.soAm || 0 : 0, n = audio === undefined ? had : audio ? Math.ceil(audio.length / PART) : 0, w, i;
+    var f = { tieuDe: s.tieuDe, chuDe: s.chuDe, diaPhuong: s.diaPhuong, nguoiHat: s.nguoiHat, hoanCanh: s.hoanCanh, ghiChu: s.ghiChu, nguon: s.nguon, youtube: s.youtube, loi: s.loi, phucDung: s.phucDung, soAm: n, loaiAm: s.loaiAm, goc: s.goc ? 1 : 0 };
+    w = [old ? edit("lan_dieu/" + id, f, old) : { update: { name: root() + "/lan_dieu/" + id, fields: C.encode(f) }, updateTransforms: TIME.concat({ fieldPath: "sua", setToServerValue: "REQUEST_TIME" }), currentDocument: { exists: false } }];
+    if (audio) for (i = 0; i < n; i++) w.push({ update: { name: root() + "/am/" + id + "-" + i, fields: { du: { bytesValue: b64(audio.subarray(i * PART, (i + 1) * PART)) } } } });
+    for (i = n; i < had; i++) w.push({ delete: root() + "/am/" + id + "-" + i });
+    await (old ? saveEdit(w, "lan_dieu/" + id, old) : commit(w));
+    return id;
+  };
+  C.removeSong = function (d) {
+    var w = [{ delete: root() + "/lan_dieu/" + d.id }]; for (var i = 0; i < (d.soAm || 0); i++) w.push({ delete: root() + "/am/" + d.id + "-" + i });
+    return commit(w);
   };
 
   /* ---------- Khách: đăng ký, lượt mở khóa, nạp tiền (REQ-19, ADR-011) ---------- */
@@ -191,7 +250,7 @@
     return query({ from: [{ collectionId: col }], orderBy: [{ field: { fieldPath: "tao" }, direction: col === "nap" ? "ASCENDING" : "DESCENDING" }], limit: limit || 100 });
   };
   /* Yêu cầu đã bị rút / thay / người khác duyệt → máy chủ từ chối cả lần ghi */
-  function stale(e) { if (/NOT_FOUND|FAILED_PRECONDITION|base version|No document|does not match/i.test(e.message) || e.status === 409) throw new Error("DA_DOI"); throw e; }
+  function stale(e, ma) { if (/NOT_FOUND|FAILED_PRECONDITION|base version|No document|does not match/i.test(e.message) || e.status === 409) throw new Error(ma || "DA_DOI"); throw e; }
   C.approve = function (n, luot) {
     return commit([
       { delete: root() + "/nap/" + n.id, currentDocument: { updateTime: n._sua } },
@@ -201,5 +260,5 @@
       var c = await getDoc("nap/" + n.id); throw c && c._sua === n._sua ? e : new Error("DA_DOI");
     });
   };
-  C.reject = function (n) { return commit([{ delete: root() + "/nap/" + n.id, currentDocument: { updateTime: n._sua } }]).catch(stale); };
+  C.reject = function (n) { return commit([{ delete: root() + "/nap/" + n.id, currentDocument: { updateTime: n._sua } }]).catch(function (e) { stale(e); }); };
 })();

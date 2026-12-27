@@ -1,5 +1,14 @@
 # Nhật ký thay đổi
 
+## [2.10.0] — 2026-12-27
+### Thêm
+- **Thêm bài hát ở trang quản trị** (REQ-20, ADR-013): lời 3 lớp, bản ghi âm tới 6 MB, khớp lời bằng cách bấm nút theo giọng hát. Bài hiện ngay trong Kho làn điệu và ô tìm nhanh.
+- **Sửa tại chỗ** bài viết, video, bài hát, kể cả 10 bài có sẵn; bài có sẵn trả về bản gốc được. Hai người cùng sửa thì người lưu sau được báo.
+- **Nút Quản trị** ở đầu mọi trang khi đang đăng nhập admin, kèm nút "Sửa bài này" trên trang bài hát.
+### Thay đổi
+- Quản trị viên nghe hết, xem hết lời, từ điển và video, không cần mở khóa (REQ-19).
+- Luật Firestore đổi: phải đăng `firebase/firestore.rules` ở Firebase Console thì thêm, sửa mới chạy.
+
 ## [2.9.1] — 2026-12-26
 ### Thay đổi
 - **Cả 10 bài hát ghi địa phương Nam Hòa** theo bản ghi, do chủ dự án xác nhận. Ghi chú từng bài vẫn nêu nơi sưu tầm của phần chữ.

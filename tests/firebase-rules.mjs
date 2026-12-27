@@ -1,9 +1,9 @@
-// REQ-18, REQ-19, ADR-009, ADR-011 — Thử luật bảo vệ và phần đăng/xóa bài với bộ giả lập Firebase trên máy (KHÔNG chạm dữ liệu thật).
+// REQ-18, REQ-19, REQ-20, ADR-009, ADR-011, ADR-013 — Thử luật bảo vệ và phần đăng/sửa/xóa bài với bộ giả lập Firebase trên máy (KHÔNG chạm dữ liệu thật).
 // Cách chạy: xem docs/testing.md. Cần Java; bộ giả lập phải đang chạy ở 127.0.0.1 (cổng trong firebase/firebase.json).
 import fs from "node:fs"; import vm from "node:vm"; import crypto from "node:crypto";
 const P="demo-soongco", A="http://127.0.0.1:9198/identitytoolkit.googleapis.com/v1", F="http://127.0.0.1:8188/v1", ROOT=`projects/${P}/databases/(default)/documents`;
 const cfg={apiKey:"x",projectId:P,base:{auth:A,token:"http://127.0.0.1:9198/securetoken.googleapis.com/v1",db:F}};
-const mk=()=>{const c={fetch,crypto:crypto.webcrypto,Date,JSON,Math,encodeURIComponent,setTimeout,sessionStorage:{getItem(){return null},setItem(){},removeItem(){}},localStorage:{getItem(){return null},setItem(){},removeItem(){}},SD:{config:{firebase:cfg}}};c.window=c;vm.createContext(c);vm.runInContext(fs.readFileSync(new URL("../assets/js/cloud.js", import.meta.url),"utf8"),c);return c.SD.cloud};
+const mk=()=>{const c={fetch,Blob,atob,btoa,Uint8Array,crypto:crypto.webcrypto,Date,JSON,Math,encodeURIComponent,setTimeout,sessionStorage:{getItem(){return null},setItem(){},removeItem(){}},localStorage:{getItem(){return null},setItem(){},removeItem(){}},SD:{config:{firebase:cfg}}};c.window=c;vm.createContext(c);vm.runInContext(fs.readFileSync(new URL("../assets/js/cloud.js", import.meta.url),"utf8"),c);return c.SD.cloud};
 const J=(u,m,b,t)=>fetch(u,{method:m,headers:{"Content-Type":"application/json",...(t?{Authorization:"Bearer "+t}:{})},body:b&&JSON.stringify(b)}).then(async r=>({s:r.status,j:await r.json()}));
 let bad=0;const T=(n,v)=>{if(!v)bad++;console.log(v?"ok  ":"FAIL",n)};
 const pw="thu-"+crypto.randomBytes(6).toString("hex");
@@ -32,7 +32,14 @@ T("người lạ không tự thêm mình làm admin",await J(`${F}/${ROOT}/quan_
 T("admin cũng không sửa được danh sách admin",await J(`${F}/${ROOT}/quan_tri/${out.localId}`,"PATCH",{fields:{}},tk).then(r=>r.s)===403);
 T("không liệt kê được danh sách admin",(await J(`${F}/${ROOT}/quan_tri`,"GET",null,tk)).s===403);
 T("không sửa đè bài cũ",await J(`${F}/${ROOT}/bai/${id}`,"PATCH",{fields:C.encode(base)},tk).then(r=>r.s)===403);
-C.user().exp=0; await C.remove(g); T("phiên cũ tự gia hạn rồi xóa bài",await G.get(id).then(()=>0,e=>e.status===404));
+// ---------- Sửa tại chỗ (REQ-18) ----------
+await C.update(g,{...p,tieuDe:"Đã sửa"},null); let g2=await G.get(id); T("sửa bài: đổi tiêu đề, giữ ngày đăng và ảnh, có giờ sửa",g2.tieuDe==="Đã sửa"&&g2.tao===g.tao&&g2.sua>g2.tao&&g2.soAnh===6&&(await G.images(g2,true)).length===6);
+T("sửa từ bản cũ thì báo, không lưu đè",await C.update(g,{...p,tieuDe:"Bản cũ"},null).then(()=>0,e=>e.message==="BAI_DOI")&&(await G.get(id)).tieuDe==="Đã sửa");
+await C.update(g2,p,[img.replace(/A{4}$/,"BBBB"),img]); g2=await G.get(id); T("sửa ảnh: còn 2 ảnh, ảnh thừa bị xóa",g2.soAnh===2&&(await G.images(g2,true))[0].endsWith("BBBB")&&(await J(`${F}/${ROOT}/anh/${id}-2`,"GET")).s===404);
+const ed=(path,f,t,tr=[{fieldPath:"sua",setToServerValue:"REQUEST_TIME"}],mask)=>J(`${F}/${ROOT}:commit`,"POST",{writes:[{update:{name:`${ROOT}/${path}`,fields:C.encode(f)},updateMask:{fieldPaths:mask||Object.keys(f)},updateTransforms:tr}]},t).then(r=>r.s);
+T("khách, người lạ không sửa được bài và ảnh",await ed("bai/"+id,{tieuDe:"x"})===403&&await ed("bai/"+id,{tieuDe:"x"},out.idToken)===403&&await ed("anh/"+id+"-0",{du:img},out.idToken,[])===403);
+T("không đổi được ngày đăng",await ed("bai/"+id,{tieuDe:"x"},tk,[{fieldPath:"tao",setToServerValue:"REQUEST_TIME"},{fieldPath:"sua",setToServerValue:"REQUEST_TIME"}])===403); T("sửa quá dài bị chặn",await ed("bai/"+id,{tieuDe:"x".repeat(151)},tk)===403);
+C.user().exp=0; await C.remove(g2); T("phiên cũ tự gia hạn rồi xóa bài",await G.get(id).then(()=>0,e=>e.status===404));
 T("ảnh cũng bị xóa",(await J(`${F}/${ROOT}/anh/${id}-5`,"GET")).s===404);
 const vid=[...crypto.randomBytes(8).toString("base64url")].join("").slice(0,11).padEnd(11,"x"), V={tieuDe:"Video thử",moTa:"",youtube:vid};
 const wv=(id,f,t)=>J(`${F}/${ROOT}:commit`,"POST",{writes:[{update:{name:ROOT+"/video/"+id,fields:C.encode(f)},updateTransforms:[{fieldPath:"tao",setToServerValue:"REQUEST_TIME"}]}]},t).then(r=>r.s);
@@ -41,7 +48,24 @@ T("khách/người lạ không thêm được video",await wv(vid,V)===403&&awai
 T("mã tài liệu khác mã YouTube bị chặn",await wv("aaaaaaaaaaa",V,tk2)===403); T("mô tả quá dài bị chặn",await wv(vid,{...V,moTa:"x".repeat(501)},tk2)===403);
 await C.createVideo(V); T("admin thêm video, khách thấy",(await G.list(5,null,"video"))[0].id===vid);
 T("đăng trùng video thì báo",await C.createVideo(V).then(()=>0,e=>e.message==="TRUNG")); T("khách không xóa được video",await del("video/"+vid)===403);
+let v0=await G.get(vid,"video"); await C.updateVideo(v0,{...V,tieuDe:"Tên mới"}); v0=await G.get(vid,"video"); T("sửa tên video",v0.tieuDe==="Tên mới"&&!!v0.sua); T("người lạ không sửa được video",await ed("video/"+vid,{tieuDe:"x"},out.idToken)===403);
+const vid2=vid.slice(0,10)+(vid[10]==="a"?"b":"a"); await C.updateVideo(v0,{...V,youtube:vid2}); T("đổi link video: mục cũ mất, mục mới có",(await G.list(5,null,"video"))[0].id===vid2&&await G.get(vid,"video").then(()=>0,e=>e.status===404));
+await C.createVideo(V); T("đổi sang link đã có thì báo trùng",await C.updateVideo(await G.get(vid2,"video"),V).then(()=>0,e=>e.message==="TRUNG")); await C.removeVideo({id:vid2});
 await C.removeVideo({id:vid}); T("admin xóa video",!(await G.list(5,null,"video")).some(v=>v.id===vid));
+// ---------- REQ-20, ADR-013: bài hát ----------
+const H={tieuDe:"Bài <b>thử</b>",chuDe:"lao-dong",diaPhuong:"Xã Nam Hòa",nguoiHat:"",hoanCanh:"",ghiChu:"",nguon:"Người thử",youtube:"",loi:'[["",[["","a","b",null]]]]',phucDung:0,loaiAm:"audio/mpeg"}, snd=crypto.randomBytes(6*1024*1024), same=async(d,b)=>Buffer.from(await (await G.audio(d)).arrayBuffer()).equals(Buffer.from(b));
+const sid=await C.saveSong(null,H,new Uint8Array(snd)); let h=await G.song(sid); T("đăng bài hát kèm bản ghi 6 MB, khách tải về đúng từng byte",h.soAm===9&&h.sua===h.tao&&await same(h,snd));
+T("khách thấy bài trong danh sách; bài không có thì trả về rỗng",(await G.songs()).some(x=>x.id===sid)&&(await G.song("khong-co"))===null);
+await C.saveSong(h,{...H,tieuDe:"Tên mới"},undefined); let h2=await G.song(sid); T("sửa chữ: giữ bản ghi, giữ ngày đăng",h2.tieuDe==="Tên mới"&&h2.soAm===9&&h2.tao===h.tao&&h2.sua>h2.tao&&await same(h2,snd));
+T("sửa từ bản cũ thì báo",await C.saveSong(h,H,undefined).then(()=>0,e=>e.message==="BAI_DOI"));
+const s2=snd.subarray(0,800000); await C.saveSong(h2,H,new Uint8Array(s2)); h=await G.song(sid); T("thay bản ghi ngắn hơn: mẩu thừa bị xóa",h.soAm===2&&await same(h,s2)&&(await J(`${F}/${ROOT}/am/${sid}-2`,"GET")).s===404);
+await C.saveSong(h,{...H,loaiAm:""},null); h=await G.song(sid); T("bỏ bản ghi",h.soAm===0&&(await J(`${F}/${ROOT}/am/${sid}-0`,"GET")).s===404);
+const tk3=C.user().id, hw=(id,f,t)=>J(`${F}/${ROOT}:commit`,"POST",{writes:[{update:{name:ROOT+"/lan_dieu/"+id,fields:C.encode({...H,soAm:0,goc:0,...f})},updateTransforms:["tao","sua"].map(k=>({fieldPath:k,setToServerValue:"REQUEST_TIME"}))}]},t).then(r=>r.s);
+T("đối chứng: admin ghi thẳng bài hợp lệ được",await hw("thu-"+run,{},tk3)===200); T("khách, người lạ không đăng, sửa, xóa được bài hát",await hw("la-"+run,{})===403&&await hw("la-"+run,{},out.idToken)===403&&await ed("lan_dieu/"+sid,{tieuDe:"x"},out.idToken)===403&&await del("lan_dieu/"+sid,out.idToken)===403);
+for(const [n,f] of [["thiếu nguồn",{nguon:""}],["chủ đề lạ",{chuDe:"khac"}],["lời quá dài",{loi:"x".repeat(60001)}],["kiểu tệp lạ",{loaiAm:"text/html"}],["trường lạ",{la:"1"}],["link YouTube bậy",{youtube:"javascript:x"}]]) T("bài hát bị chặn: "+n,await hw("la-"+run,f,tk3)===403);
+T("mã bài lạ bị chặn",await hw("A_"+run,{},tk3)===403); T("người lạ không ghi được bản ghi",await J(`${F}/${ROOT}/am/${sid}-0`,"PATCH",{fields:{du:{bytesValue:"AAAA"}}},out.idToken).then(r=>r.s)===403);
+const gid="goc-"+run; await C.saveSong(null,{...H,goc:1,id:gid,loaiAm:"goc"},null); h=await G.song(gid); T("bản sửa của bài có sẵn dùng đúng mã bài",h.goc===1&&h.loaiAm==="goc"); await C.removeSong(h); T("trả về bản gốc",(await G.song(gid))===null);
+await C.removeSong(await G.song(sid)); await C.removeSong({id:"thu-"+run}); T("xóa bài hát",(await G.song(sid))===null);
 await C.changePassword("sai",pw+"-moi").then(()=>T("đổi mật khẩu khi sai mật khẩu cũ",0),()=>T("sai mật khẩu cũ thì không đổi được",1));
 await C.changePassword(pw,pw+"-moi"); const N=mk();
 T("mật khẩu cũ hết dùng được",await N.login(ADM,pw).then(()=>0,()=>1)); await N.login(ADM,pw+"-moi"); T("đăng nhập bằng mật khẩu mới",!!N.user());

@@ -1,5 +1,5 @@
-// REQ-18, REQ-19, ADR-009, ADR-011 — Luật bảo vệ bài viết, video, tài khoản khách và lượt mở khóa. Dán vào Firebase Console → Firestore → Rules → Publish.
-// Ai cũng xem được bài; chỉ tài khoản có trong bộ sưu tập "quan_tri" (tên tài liệu = UID) mới đăng, xóa được.
+// REQ-18, REQ-19, REQ-20, ADR-009, ADR-011, ADR-013 — Luật bảo vệ bài viết, video, bài hát, tài khoản khách và lượt mở khóa. Dán vào Firebase Console → Firestore → Rules → Publish.
+// Ai cũng xem được bài; chỉ tài khoản có trong bộ sưu tập "quan_tri" (tên tài liệu = UID) mới đăng, sửa, xóa được.
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -7,36 +7,65 @@ service cloud.firestore {
       return request.auth != null && exists(/databases/$(database)/documents/quan_tri/$(request.auth.uid));
     }
     function baiHopLe(d) {
-      return d.keys().hasOnly(['tieuDe', 'noiDung', 'tacGia', 'youtube', 'thumb', 'soAnh', 'tao'])
+      return d.keys().hasOnly(['tieuDe', 'noiDung', 'tacGia', 'youtube', 'thumb', 'soAnh', 'tao', 'sua'])
         && d.tieuDe is string && d.tieuDe.size() > 0 && d.tieuDe.size() <= 150
         && d.noiDung is string && d.noiDung.size() <= 20000
         && d.tacGia is string && d.tacGia.size() <= 80
         && d.youtube is string && d.youtube.matches('^([A-Za-z0-9_-]{11})?$')
         && d.thumb is string && d.thumb.size() <= 120000
-        && d.soAnh is int && d.soAnh >= 0 && d.soAnh <= 6
-        && d.tao == request.time;
+        && d.soAnh is int && d.soAnh >= 0 && d.soAnh <= 6;
     }
+    // Đăng mới: ngày đăng là giờ máy chủ. Sửa: giữ ngày đăng, ghi giờ sửa
+    function moi(d) { return d.tao == request.time; }
+    function sua(d) { return d.tao == resource.data.tao && d.sua == request.time; }
     match /bai/{id} {
       allow read: if true;
-      allow create: if laAdmin() && baiHopLe(request.resource.data);
+      allow create: if laAdmin() && baiHopLe(request.resource.data) && moi(request.resource.data);
+      allow update: if laAdmin() && baiHopLe(request.resource.data) && sua(request.resource.data);
       allow delete: if laAdmin();
     }
     match /anh/{id} {
       allow get: if true;
-      allow create: if laAdmin() && request.resource.data.keys().hasOnly(['du']) && request.resource.data.du is string && request.resource.data.du.size() <= 900000;
+      allow create, update: if laAdmin() && request.resource.data.keys().hasOnly(['du']) && request.resource.data.du is string && request.resource.data.du.size() <= 900000;
       allow delete: if laAdmin();
     }
     // Video của Thư viện video: mã tài liệu phải trùng mã YouTube
     function videoHopLe(d, id) {
-      return d.keys().hasOnly(['tieuDe', 'moTa', 'youtube', 'tao'])
+      return d.keys().hasOnly(['tieuDe', 'moTa', 'youtube', 'tao', 'sua'])
         && d.tieuDe is string && d.tieuDe.size() > 0 && d.tieuDe.size() <= 150
         && d.moTa is string && d.moTa.size() <= 500
-        && d.youtube is string && d.youtube.matches('^[A-Za-z0-9_-]{11}$') && d.youtube == id
-        && d.tao == request.time;
+        && d.youtube is string && d.youtube.matches('^[A-Za-z0-9_-]{11}$') && d.youtube == id;
     }
     match /video/{id} {
       allow read: if true;
-      allow create: if laAdmin() && videoHopLe(request.resource.data, id);
+      allow create: if laAdmin() && videoHopLe(request.resource.data, id) && moi(request.resource.data);
+      allow update: if laAdmin() && videoHopLe(request.resource.data, id) && sua(request.resource.data);
+      allow delete: if laAdmin();
+    }
+    // ---------- REQ-20, ADR-013: bài hát của Kho làn điệu ----------
+    function chu(v, n) { return v is string && v.size() <= n; }
+    function hatHopLe(d) {
+      return d.keys().hasOnly(['tieuDe', 'chuDe', 'diaPhuong', 'nguoiHat', 'hoanCanh', 'ghiChu', 'nguon', 'youtube', 'loi', 'phucDung', 'soAm', 'loaiAm', 'goc', 'tao', 'sua'])
+        && chu(d.tieuDe, 120) && d.tieuDe.size() > 0
+        && d.chuDe in ['que-huong', 'lao-dong', 'giao-duyen', 'dam-cuoi']
+        && chu(d.diaPhuong, 120) && d.diaPhuong.size() > 0 && chu(d.nguoiHat, 120)
+        && chu(d.hoanCanh, 3000) && chu(d.ghiChu, 2000) && chu(d.nguon, 500) && d.nguon.size() > 0
+        && d.youtube is string && d.youtube.matches('^([A-Za-z0-9_-]{11})?$')
+        && chu(d.loi, 60000) && d.loi.size() > 0
+        && d.phucDung in [0, 1] && d.goc in [0, 1]
+        && d.soAm is int && d.soAm >= 0 && d.soAm <= 9
+        && d.loaiAm in ['', 'goc', 'audio/mpeg', 'audio/mp4', 'audio/aac', 'audio/wav', 'audio/ogg'];
+    }
+    match /lan_dieu/{id} {
+      allow read: if true;
+      allow create: if laAdmin() && id.matches('^[a-z0-9-]{1,56}$') && hatHopLe(request.resource.data) && moi(request.resource.data) && request.resource.data.sua == request.time;
+      allow update: if laAdmin() && hatHopLe(request.resource.data) && sua(request.resource.data) && request.resource.data.goc == resource.data.goc;
+      allow delete: if laAdmin();
+    }
+    // Bản ghi âm cắt thành mẩu: am/{id bài}-{số thứ tự}
+    match /am/{id} {
+      allow get: if true;
+      allow create, update: if laAdmin() && request.resource.data.keys().hasOnly(['du']) && request.resource.data.du is bytes && request.resource.data.du.size() <= 750000;
       allow delete: if laAdmin();
     }
     // ---------- REQ-19, ADR-011: khách đăng ký, nạp tiền, mở khóa ----------

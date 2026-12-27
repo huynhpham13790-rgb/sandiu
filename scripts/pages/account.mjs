@@ -15,6 +15,7 @@ export default function account(SD) {
   <p>Ai cũng nghe thử được ${pay.trialSeconds} giây và xem ${pay.freeLines} câu đầu mỗi bài. Nạp tiền để nghe, xem cả bài, tải bản ghi về máy và xem hết từ điển.</p>
   <p id="ac-msg" class="ad-msg" role="status"></p>
   <div id="ac-off" class="notice warn" hidden>${icon("triangle-alert")}<div><p>Phần tài khoản đang được chuẩn bị.</p></div></div>
+  <div id="ac-admin" class="card" hidden><p>Bạn đang đăng nhập bằng tài khoản quản trị nên xem được tất cả, không cần nạp tiền.</p><p><a class="btn btn-navy" href="../quan-tri/" rel="nofollow">Vào trang quản trị</a></p></div>
   <div id="ac-guest" hidden>
     <div class="ad-tabs ad-narrow" role="group" aria-label="Chọn">
       <button type="button" class="btn btn-navy" data-ac="reg" aria-pressed="true">Đăng ký</button>

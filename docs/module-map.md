@@ -7,11 +7,11 @@ GitHub Actions dựng và đăng). JavaScript phía trình duyệt chỉ **gắn
 
 | Module | Đường dẫn | REQ | Ghi chú |
 |---|---|---|---|
-| Lệnh dựng | `scripts/build.mjs` | REQ-12, REQ-14 | Chép tài nguyên, dựng 30 trang, sinh `sitemap.xml`, `robots.txt`, chỉ mục tìm kiếm `_site/assets/js/search-index.js` |
+| Lệnh dựng | `scripts/build.mjs` | REQ-12, REQ-14 | Chép tài nguyên, dựng 32 trang, sinh `sitemap.xml`, `robots.txt`, chỉ mục tìm kiếm `_site/assets/js/search-index.js` |
 | Thư viện dựng | `scripts/lib/site.mjs` | REQ-10, REQ-14, REQ-15 | `layout()` (head SEO, header, menu, chân trang, trợ lý), `icon()` (Lucide), `photo()` (ảnh + ghi công), `breadcrumbs()`, `badge()` |
 | Phần dùng chung | `scripts/pages/parts.mjs` | REQ-02, REQ-03, REQ-16 | `lyricTable()`, `ytFacade()`, `videoCard()`, `songSidebar()`, `songCard()`, `REGIONS` |
 | Trang chủ | `scripts/pages/home.mjs` | REQ-01, REQ-15 | Ảnh lớn đầu trang, số liệu, thẻ chức năng, học thử, video nổi bật, nghệ nhân |
-| Kho làn điệu + trang bài | `scripts/pages/library.mjs` | REQ-02, REQ-03 | URL lan-dieu/, URL lan-dieu/<chủ đề hoặc vùng>/, URL bai-hat/<id>/ (thanh bên, tab, bảng 3 cột, thanh phát) |
+| Kho làn điệu + trang bài | `scripts/pages/library.mjs` | REQ-02, REQ-03 | URL lan-dieu/, URL lan-dieu/<chủ đề hoặc vùng>/, URL bai-hat/<id>/ (thanh bên, tab, bảng 3 cột, thanh phát), URL bai-hat/?id=… (khung cho bài đăng ở trang quản trị) |
 | Thư viện video | `scripts/pages/recordings.mjs` | REQ-16, REQ-17 | URL ghi-am/ — video của nhóm (`SD.teamVideos`) trên cùng, rồi YouTube nhúng theo vùng |
 | Nghệ nhân | `scripts/pages/artisans.mjs` | REQ-17 | URL nghe-nhan/ |
 | Bài viết, quản trị | `scripts/pages/posts.mjs` | REQ-18 | URL bai-viet/ và quan-tri/ (không cho lập chỉ mục) |
@@ -41,6 +41,9 @@ GitHub Actions dựng và đăng). JavaScript phía trình duyệt chỉ **gắn
 | Trợ lý AI mini | `assets/js/assistant.js` | REQ-07 | `SD.assistant` — tải kho tri thức khi mở lần đầu |
 | Đóng góp | `assets/js/pages/contribute.js` | REQ-08 | `SD.formLink` |
 | QR & học liệu | `assets/js/pages/resources.js`, `print.html` | REQ-09 | `SD.qr` |
+| Vẽ bài hát | `assets/js/song-view.js` | REQ-02, REQ-20 | `SD.songView`: HTML bảng lời, thẻ bài, nhãn; dùng chung lúc dựng và trong trình duyệt; đọc và gói lời |
+| Bài hát admin đăng | `assets/js/pages/library-songs.js` | REQ-20 | Ghép bài mới, bản sửa vào trang dựng sẵn |
+| Quản trị bài hát | `assets/js/pages/admin-songs.js` | REQ-20 | `SD.adminSongs`: thêm, sửa, khớp lời, về bản gốc |
 | Bài viết | `assets/js/cloud.js`, `assets/js/pages/posts.js`, `assets/js/pages/admin.js` | REQ-18 | `SD.cloud` (Firebase REST), `SD.posts`, `SD.admin` |
 | Nghe thử, mở khóa | `assets/js/pay.js` | REQ-19 | `SD.pay`: chặn ở mốc nghe thử (`guard`), hộp mở khóa (`prompt`), mã VietQR |
 | Tài khoản, nạp tiền | `assets/js/pages/account.js` | REQ-19 | Đăng ký, mã chuyển khoản, bài đã mở; phần duyệt ở `assets/js/pages/admin.js` |
@@ -60,4 +63,4 @@ GitHub Actions dựng và đăng). JavaScript phía trình duyệt chỉ **gắn
 | Nền bản đồ dự phòng | `scripts/make-basemap.py`, `assets/img/map/` | REQ-06 | Ảnh vẽ từ dữ liệu OSM, nằm dưới nền trực tuyến |
 | Video của nhóm | `media/video/` | REQ-16 | ADR-007: mp4 720p + ảnh bìa webp |
 | Media tự ghi | `media/` | REQ-02 | Đặt file ghi âm/video có phép của nghệ nhân ở đây |
-| Luật Firebase | `firebase/firestore.rules`, `firebase/firebase.json`, `tests/firebase-rules.mjs` | REQ-18, REQ-19 | Quyền đăng/xóa bài (ADR-009), lượt mở khóa (ADR-011); firebase.json chỉ dùng cho bộ giả lập |
+| Luật Firebase | `firebase/firestore.rules`, `firebase/firebase.json`, `tests/firebase-rules.mjs` | REQ-18, REQ-19, REQ-20 | Quyền đăng/sửa/xóa bài (ADR-009, ADR-013), lượt mở khóa (ADR-011); firebase.json chỉ dùng cho bộ giả lập |

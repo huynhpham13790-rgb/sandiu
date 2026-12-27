@@ -19,13 +19,14 @@ _site/<trang>/index.html ──nạp──▶ assets/css/site.css
 |---|---|---|---|
 | `/` | Trang chủ | `pages/home.mjs` | — |
 | `lan-dieu/`, `lan-dieu/<chủ đề>/`, `lan-dieu/<vùng>/` | Kho làn điệu | `pages/library.mjs` | `app.js` (lọc) |
-| `bai-hat/<id>/` | Bài hát: học từng câu, bản ghi, chú giải, nguồn | `pages/library.mjs` | `player.js` |
+| `bai-hat/<id>/` | Bài hát: học từng câu, bản ghi, chú giải, nguồn | `pages/library.mjs` | `song-view.js`, `player.js`, `pages/library-songs.js` |
+| `bai-hat/?id=<id>` | Bài hát đăng ở trang quản trị (noindex) | `pages/library.mjs` | như trên |
 | `ghi-am/` | Thư viện video (video của nhóm + YouTube nhúng) | `pages/recordings.mjs` | `video.js`, `cloud.js`, `pages/library-videos.js` |
 | `nghe-nhan/` | Kho nghệ nhân | `pages/artisans.mjs` | — |
 | `tu-dien/` | Từ điển | `pages/dictionary.mjs` | `pages/dictionary.js` |
 | `hoc-doi-dap/` | Học đối đáp & trò chơi | `pages/quiz.mjs` | `pages/quiz.js` |
 | `ban-do/` | Bản đồ | `pages/map.mjs` | `pages/map.js` + Leaflet |
-| `bai-viet/`, `quan-tri/` | Bài viết; quản trị (noindex) | `pages/posts.mjs` | `cloud.js`, `pages/posts.js`, `pages/admin.js` |
+| `bai-viet/`, `quan-tri/` | Bài viết; quản trị (noindex) | `pages/posts.mjs` | `cloud.js`, `pages/posts.js`, `pages/admin.js`, `pages/admin-songs.js` |
 | `tai-khoan/` | Tài khoản khách, nạp tiền (noindex) | `pages/account.mjs` | `cloud.js`, `pay.js`, `pages/account.js` |
 | `hoi-dap/` | Hỏi đáp | `pages/faq.mjs` | — |
 | `dong-gop/`, `hoc-lieu/`, `nguon/`, `tim-kiem/`, `404.html` | Trang khác | `pages/misc.mjs` | `pages/resources.js` (QR) |
@@ -42,6 +43,8 @@ _site/<trang>/index.html ──nạp──▶ assets/css/site.css
 - **Video thật (REQ-16)** — `video.js`: khung xem trước dùng ảnh thu nhỏ của YouTube; chỉ khi bấm mới nạp
   `youtube-nocookie.com/embed/<id>` (ADR-005). Không tải video về kho.
 - **Nghe thử, mở khóa (REQ-19)** — `pay.js` gắn vào chính thẻ `<audio>`/`<video>` (sự kiện `timeupdate`, `seeking`) nên mọi cách tua đều bị chặn; quyền đọc từ Firestore. Khóa mềm, xem ADR-011.
+- **Bài hát đăng, sửa trực tuyến (REQ-20)** — `library-songs.js` đọc `lan_dieu` ở Firestore, vẽ bằng `song-view.js` (cùng mã với lúc dựng), rồi gọi lại `SD.startPlayer`. Không đọc được Firestore thì trang giữ bản dựng sẵn (ADR-013).
+- **Nút Quản trị (REQ-18)** — `SD.adminNav()` trong `app.js` bật các phần tử `data-adm` khi phiên là admin; chỉ là giao diện, quyền thật nằm ở luật Firestore.
 - **Tìm kiếm** — chỉ mục `assets/js/search-index.js` sinh lúc dựng (bài, từ, nghệ nhân, video, hỏi đáp), tải khi người dùng bấm vào ô tìm.
 - **Trợ lý (REQ-07)** — `SD.assistant.answer(q)`; kho tri thức `data/knowledge.js` chỉ tải khi mở trợ lý lần đầu.
   Cùng dữ liệu được dựng thành trang `hoi-dap/` (FAQPage) cho máy tìm kiếm.

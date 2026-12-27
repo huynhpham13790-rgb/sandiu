@@ -1,14 +1,15 @@
-/* REQ-18, REQ-19 — Trang quản trị: đăng nhập, đăng và xóa bài viết, video của Thư viện (ADR-009), duyệt nạp tiền (ADR-011). Quyền thật nằm ở firebase/firestore.rules, trang này chỉ là giao diện. */
+/* REQ-18, REQ-19, REQ-20 — Trang quản trị: đăng nhập, đăng, sửa, xóa bài viết, video của Thư viện (ADR-009), duyệt nạp tiền (ADR-011); bài hát ở admin-songs.js. Quyền thật nằm ở firebase/firestore.rules, trang này chỉ là giao diện. */
 (function () {
   "use strict";
   var SD = window.SD, U = SD.util, C = SD.cloud, $ = U.$, MAX = 6;
-  var login = $("#ad-login"), panel = $("#ad-panel"), form = $("#ad-post"), posts, videos, pay;
-  var pics = []; /* [{full, thumb}] */
+  var login = $("#ad-login"), panel = $("#ad-panel"), form = $("#ad-post"), posts, videos, songs, pay;
+  var pics = [], picsNew = false, post = null, video = null; /* pics: [{full, thumb}]; post, video: mục đang sửa */
   function say(el, msg, bad) { el.textContent = msg; el.className = "ad-msg" + (bad ? " bad" : ""); }
   function show() {
     var u = C.user(), on = C.ready(); if (u && u.vai === "khach") u = null; /* tài khoản khách không phải admin */
     $("#ad-off").hidden = on; login.hidden = !on || !!u; panel.hidden = !on || !u;
-    if (on && u) { $("#ad-who").textContent = String(u.email).replace(/@vanhoasoongco\.github\.io$/, ""); posts.load(); videos.load(); pay.load(); }
+    SD.adminNav();
+    if (on && u) { $("#ad-who").textContent = String(u.email).replace(/@vanhoasoongco\.github\.io$/, ""); posts.load(); videos.load(); pay.load(); songs.load().then(openHash); }
   }
   function failed(e, el) { say(el, C.message(e), true); if (!C.user()) { show(); say($("#ad-login-msg"), C.message(e), true); } }
 
@@ -18,7 +19,7 @@
     catch (x) { say(m, C.message(x), true); }
     b.disabled = false;
   });
-  $("#ad-logout").addEventListener("click", function () { C.logout(); posts.clear(); videos.clear(); pay.clear(); show(); });
+  $("#ad-logout").addEventListener("click", function () { C.logout(); posts.clear(); videos.clear(); songs.clear(); pay.clear(); editPost(null); editVideo(null); show(); });
 
   $("#ad-pw").addEventListener("submit", async function (e) {
     e.preventDefault(); var m = $("#ad-pw-msg"), b = $("#ad-pw button"), n = $("#ad-pw-new").value;
@@ -49,22 +50,54 @@
     $("#ad-pics").innerHTML = pics.map(function (p, n) { return '<span class="ad-pic"><img src="' + p.thumb + '" alt="Ảnh ' + (n + 1) + '"><button type="button" data-x="' + n + '" aria-label="Bỏ ảnh ' + (n + 1) + '">' + ((SD.icons || {}).x || "×") + "</button></span>"; }).join("");
   }
   $("#ad-files").addEventListener("change", async function (e) {
-    var fs = Array.prototype.slice.call(e.target.files), m = $("#ad-post-msg"), bad = 0; e.target.value = "";
+    var fs = Array.prototype.slice.call(e.target.files), m = $("#ad-post-msg"), bad = 0; e.target.value = ""; picsNew = true;
     say(m, "Đang xử lý ảnh…");
     for (var i = 0; i < fs.length && pics.length < MAX; i++) { try { pics.push(await read(fs[i])); } catch (x) { bad++; } }
     preview();
     say(m, bad ? "Có " + bad + " tệp không đọc được. Hãy dùng ảnh JPG hoặc PNG." : fs.length && pics.length >= MAX ? "Mỗi bài tối đa " + MAX + " ảnh." : "", !!bad);
   });
-  $("#ad-pics").addEventListener("click", function (e) { var b = e.target.closest("[data-x]"); if (b) { pics.splice(Number(b.getAttribute("data-x")), 1); preview(); } });
+  $("#ad-pics").addEventListener("click", function (e) { var b = e.target.closest("[data-x]"); if (b) { pics.splice(Number(b.getAttribute("data-x")), 1); picsNew = true; preview(); } });
+
+  /* Mở một bài đã đăng vào ô nhập để sửa; null = trở về đăng bài mới */
+  function mode(f, on, title, send) { $("h2", f).textContent = title; $("[type=submit] span", f).textContent = send; $("[data-cancel]", f).hidden = !on; }
+  async function editPost(p) {
+    form.reset(); pics = []; picsNew = false; preview(); post = p; $("#ad-send").disabled = false; say($("#ad-post-msg"), "");
+    mode(form, p, p ? "Sửa bài: " + p.tieuDe : "Đăng bài mới", p ? "Lưu thay đổi" : "Đăng bài"); if (!p) return;
+    $("#ad-title").value = p.tieuDe; $("#ad-text").value = p.noiDung || ""; $("#ad-yt").value = p.youtube || ""; $("#ad-author").value = p.tacGia || "";
+    form.scrollIntoView({ block: "start" }); if (!p.soAnh) return;
+    var m = $("#ad-post-msg"), b = $("#ad-send"), fi = $("#ad-files"); b.disabled = fi.disabled = true; say(m, "Đang tải ảnh của bài…");
+    try {
+      var l = await C.images(p, true), out = []; if (l.length !== p.soAnh) throw new Error("anh");
+      for (var i = 0; i < l.length; i++) out.push({ full: l[i], thumb: await shrink(l[i]) });
+      if (post === p) { pics = out; preview(); say(m, ""); b.disabled = false; }
+    } catch (e) { if (post === p) say(m, "Chưa tải được ảnh của bài nên chưa sửa được. Bấm Hủy sửa rồi thử lại.", true); }
+    fi.disabled = false;
+  }
+  function shrink(src) { return new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(draw(i, 480, 60000)); }; i.onerror = no; i.src = src; }); }
+  function editVideo(v) {
+    var f = $("#ad-vpost"); f.reset(); video = v; say($("#ad-vpost-msg"), ""); mode(f, v, v ? "Sửa video: " + v.tieuDe : "Thêm video vào Thư viện", v ? "Lưu thay đổi" : "Đăng video"); if (!v) return;
+    $("#ad-vyt").value = "https://youtu.be/" + v.id; $("#ad-vtitle").value = v.tieuDe; $("#ad-vtext").value = v.moTa || ""; f.scrollIntoView({ block: "start" });
+  }
+  $("[data-cancel]", form).addEventListener("click", function () { editPost(null); });
+  $("[data-cancel]", $("#ad-vpost")).addEventListener("click", function () { editVideo(null); });
+  /* Nút "Sửa bài này" ở các trang dẫn tới #sua-<bai|video|hat>-<mã> */
+  async function openHash() {
+    var h = /^#sua-(bai|video|hat)-([A-Za-z0-9_-]+)$/.exec(location.hash); if (!h) return;
+    history.replaceState(null, "", location.pathname); tab(h[1]);
+    if (h[1] === "hat") return songs.open(h[2]);
+    try { var p = await C.get(h[2], h[1]); if (h[1] === "bai") await editPost(p); else editVideo(p); }
+    catch (e) { say($(h[1] === "bai" ? "#ad-list-msg" : "#ad-vlist-msg"), e.status === 404 ? "Bài này không còn nữa." : C.message(e), true); }
+  }
+
 
   form.addEventListener("submit", async function (e) {
     e.preventDefault(); var m = $("#ad-post-msg"), b = $("#ad-send"), link = $("#ad-yt").value.trim(), id = C.youtubeId(link);
-    var p = { tieuDe: $("#ad-title").value.trim(), noiDung: $("#ad-text").value.trim(), tacGia: $("#ad-author").value.trim(), youtube: id, thumb: pics[0] ? pics[0].thumb : "" };
+    var p = { tieuDe: $("#ad-title").value.trim(), noiDung: $("#ad-text").value.trim(), tacGia: $("#ad-author").value.trim(), youtube: id, thumb: pics[0] ? pics[0].thumb : "" }, old = post;
     if (!p.tieuDe) return say(m, "Chưa nhập tiêu đề.", true);
     if (link && !id) return say(m, "Link YouTube chưa đúng. Mở video, bấm Chia sẻ rồi sao chép link.", true);
     if (!p.noiDung && !id && !pics.length) return say(m, "Bài cần có nội dung, link video hoặc ảnh.", true);
-    b.disabled = true; say(m, "Đang đăng…");
-    try { await C.create(p, pics.map(function (x) { return x.full; })); form.reset(); pics = []; preview(); say(m, "Đã đăng. Bài đã hiện trên web."); await posts.load(); }
+    b.disabled = true; say(m, old ? "Đang lưu…" : "Đang đăng…"); var full = pics.map(function (x) { return x.full; });
+    try { await (old ? C.update(old, p, picsNew ? full : null) : C.create(p, full)); await editPost(null); say(m, old ? "Đã lưu thay đổi." : "Đã đăng. Bài đã hiện trên web."); await posts.load(); }
     catch (x) { failed(x, m); }
     b.disabled = false;
   });
@@ -78,35 +111,36 @@
         var l = await C.list(20, more && rows.length ? rows[rows.length - 1].tao : null, o.col);
         rows = more ? rows.concat(l) : l; btn.hidden = l.length < 20; say(m, rows.length ? "" : o.none);
         ul.innerHTML = rows.map(function (p, n) {
-          return '<li><a href="' + U.esc(o.href(p)) + '" target="_blank" rel="noopener">' + U.esc(p.tieuDe) + "</a><small>" + U.esc(new Date(p.tao).toLocaleString("vi-VN")) + '</small><button type="button" class="btn btn-line ad-del" data-n="' + n + '">Xóa</button></li>';
+          return '<li><a href="' + U.esc(o.href(p)) + '"' + (o.out ? ' target="_blank" rel="noopener"' : "") + ">" + U.esc(p.tieuDe) + "</a><small>" + U.esc(new Date(p.tao).toLocaleString("vi-VN")) + (p.sua ? " (đã sửa)" : "") + '</small><span class="ad-acts"><button type="button" class="btn btn-line ad-edit" data-n="' + n + '">Sửa</button><button type="button" class="btn btn-line ad-del" data-n="' + n + '">Xóa</button></span></li>';
         }).join("");
       } catch (e) { say(m, C.message(e), true); }
     }
     btn.addEventListener("click", function () { load(true); });
     ul.addEventListener("click", async function (e) {
-      var b = e.target.closest(".ad-del"); if (!b) return;
+      var ed = e.target.closest(".ad-edit"), b = e.target.closest(".ad-del"); if (ed) return o.edit(rows[Number(ed.getAttribute("data-n"))]); if (!b) return;
       if (armed !== b) {
         if (armed) disarm(armed);
         armed = b; b.textContent = "Bấm lần nữa để xóa hẳn"; b.classList.add("arm");
         setTimeout(function () { if (armed === b) { armed = null; disarm(b); } }, 5000); return;
       }
       armed = null; b.disabled = true;
-      try { await o.remove(rows[Number(b.getAttribute("data-n"))]); U.toast(o.done); await load(); }
+      var p = rows[Number(b.getAttribute("data-n"))];
+      try { await o.remove(p); o.gone(p); U.toast(o.done); await load(); }
       catch (x) { b.disabled = false; disarm(b); failed(x, m); }
     });
     return { load: load, clear: function () { rows = []; ul.innerHTML = ""; } };
   }
-  posts = manager({ col: "bai", ul: "#ad-list", msg: "#ad-list-msg", more: "#ad-more", none: "Chưa có bài nào.", done: "Đã xóa bài.",
+  posts = manager({ col: "bai", ul: "#ad-list", msg: "#ad-list-msg", more: "#ad-more", none: "Chưa có bài nào.", done: "Đã xóa bài.", edit: editPost, gone: function (p) { if (post && post.id === p.id) editPost(null); },
     href: function (p) { return "../bai-viet/?id=" + encodeURIComponent(p.id); }, remove: function (p) { return C.remove(p); } });
-  videos = manager({ col: "video", ul: "#ad-vlist", msg: "#ad-vlist-msg", more: "#ad-vmore", none: "Chưa đăng video nào từ trang này.", done: "Đã xóa video khỏi thư viện.",
+  videos = manager({ col: "video", ul: "#ad-vlist", msg: "#ad-vlist-msg", more: "#ad-vmore", none: "Chưa đăng video nào từ trang này.", done: "Đã xóa video khỏi thư viện.", out: true, edit: editVideo, gone: function (v) { if (video && video.id === v.id) editVideo(null); },
     href: function (v) { return "https://youtu.be/" + encodeURIComponent(v.id); }, remove: function (v) { return C.removeVideo(v); } });
 
   $("#ad-vpost").addEventListener("submit", async function (e) {
     e.preventDefault(); var m = $("#ad-vpost-msg"), b = $("#ad-vsend"), id = C.youtubeId($("#ad-vyt").value), t = $("#ad-vtitle").value.trim();
     if (!id) return say(m, "Link YouTube chưa đúng. Mở video, bấm Chia sẻ rồi sao chép link.", true);
     if (!t) return say(m, "Chưa nhập tên video.", true);
-    b.disabled = true; say(m, "Đang đăng…");
-    try { await C.createVideo({ tieuDe: t, moTa: $("#ad-vtext").value.trim(), youtube: id }); $("#ad-vpost").reset(); say(m, "Đã đăng. Video đã hiện ở đầu Thư viện video."); await videos.load(); }
+    b.disabled = true; var v = { tieuDe: t, moTa: $("#ad-vtext").value.trim(), youtube: id }, old = video; say(m, old ? "Đang lưu…" : "Đang đăng…");
+    try { await (old ? C.updateVideo(old, v) : C.createVideo(v)); editVideo(null); say(m, old ? "Đã lưu thay đổi." : "Đã đăng. Video đã hiện ở đầu Thư viện video."); await videos.load(); }
     catch (x) { failed(x, m); }
     b.disabled = false;
   });
@@ -147,10 +181,11 @@
     });
     return { load: load, clear: function () { rows = []; ul.innerHTML = $("#ad-so").innerHTML = ""; $("#ad-bank").reset(); $("#ad-napn").textContent = ""; } };
   })();
-  U.$$("[data-ad]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      U.$$("[data-ad]").forEach(function (x) { var on = x === b; x.setAttribute("aria-pressed", on); x.classList.toggle("btn-navy", on); x.classList.toggle("btn-line", !on); $("#ad-sec-" + x.getAttribute("data-ad")).hidden = !on; });
-    });
-  });
+  songs = SD.adminSongs({ say: say, failed: failed });
+  function tab(k) {
+      U.$$("[data-ad]").forEach(function (x) { var on = x.getAttribute("data-ad") === k; x.setAttribute("aria-pressed", on); x.classList.toggle("btn-navy", on); x.classList.toggle("btn-line", !on); $("#ad-sec-" + x.getAttribute("data-ad")).hidden = !on; });
+  }
+  U.$$("[data-ad]").forEach(function (b) { b.addEventListener("click", function () { tab(b.getAttribute("data-ad")); }); });
+  window.addEventListener("hashchange", function () { if (C.isAdmin()) openHash(); });
   SD.admin = { show: show }; show();
 })();

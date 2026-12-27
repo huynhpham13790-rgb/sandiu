@@ -73,3 +73,10 @@
 - Mốc câu = chỗ bắt đầu tiếng sau khoảng lặng. Trước câu hay có tiếng lấy hơi nhỏ (khoảng -40 dB) nên phải xem mức âm, không lấy ngay `silence_end`.
 - `loudnorm` một lượt làm đỉnh chạm 0 dB; dùng tăng âm đều tới trung bình -17 dB rồi chặn đỉnh. MP3 mono 96 kbps, đã xóa siêu dữ liệu. Tệp gốc ở thư mục gốc được `.gitignore` bỏ qua.
 - Không còn bài nào thiếu bản ghi, nên ca kiểm thử chạy nhịp dùng sự kiện `error` của thẻ audio để chuyển sang chạy nhịp.
+
+## 2026-12-27 — Sửa tại chỗ, thêm bài hát (v2.10.0)
+- Tách phần vẽ bài hát ra `song-view.js` chạy được cả ở Node lẫn trình duyệt, rồi so toàn bộ `_site/` trước và sau: chữ trên trang không đổi, chỉ thêm `id` và nút quản trị.
+- `player.js` trước chạy một lần khi mở trang; nay là `SD.startPlayer(D)` có `destroy()`, vì trang bài phải dựng lại trình phát khi có bản sửa. Không hủy cái cũ thì phím cách bị hai trình phát cùng nhận.
+- Bản ghi lưu kiểu `bytes` thay vì data URL: nhỏ hơn khoảng một phần tư. Firestore giới hạn 1 MiB mỗi tài liệu nên cắt mẩu.
+- Nút Quản trị làm chật đầu trang: ở 390px nút menu bị bóp còn 12px, ở 1301–1900px trang tràn ngang. Đã thu gọn và thêm ca e2e đo 9 độ rộng.
+- Biểu mẫu bài hát để `novalidate`: trình duyệt chặn gửi bằng bong bóng riêng thì câu báo lỗi của web không hiện.

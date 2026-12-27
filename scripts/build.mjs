@@ -33,7 +33,8 @@ for (const c of COPY) {
 /* Icon cho JS phía trình duyệt */
 const CLIENT_ICONS = ["play", "pause", "skip-back", "skip-forward", "repeat", "repeat-1", "rotate-ccw", "volume-2", "snail", "check", "circle-check",
   "circle-x", "x", "arrow-right", "trophy", "target", "puzzle", "music", "users", "shuffle", "map-pin", "navigation", "external-link", "info",
-  "library", "message-circle-question", "headphones", "list-music", "book-a", "gamepad-2", "award", "clock", "copy", "download", "triangle-alert", "search", "file-text"];
+  "library", "message-circle-question", "headphones", "list-music", "book-a", "gamepad-2", "award", "clock", "copy", "download", "triangle-alert", "search", "file-text",
+  "pencil", "video", "scroll-text", "house", "sprout", "heart", "flower-2"];
 fs.writeFileSync(path.join(OUT, "assets/js/icons.js"), "/* Sinh tự động bởi scripts/build.mjs — icon Lucide (ISC) */\n" + iconScript(CLIENT_ICONS) + "\n");
 
 /* 2. Trang */

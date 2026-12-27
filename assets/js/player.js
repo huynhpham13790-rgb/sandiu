@@ -46,26 +46,28 @@
   };
 
   if (typeof document === "undefined") return;
-  var dataEl = document.getElementById("song-data"), table = document.getElementById("lyrics"), bar = document.getElementById("pbar");
-  if (!dataEl || !table || !bar) return;
-  var D = JSON.parse(dataEl.textContent);
   function I(n) { return (SD.icons || {})[n] || ""; }
+  /* Gắn trình phát vào bảng lời và thanh phát đang có trên trang. Trang bài do quản trị viên đăng, sửa gọi lại hàm này (REQ-20) */
+  SD.startPlayer = function (D) {
+  var table = document.getElementById("lyrics"), bar = document.getElementById("pbar"); if (!table || !bar) return;
 
   var rows = U.$$("tr.lrow", table), segs = U.$$(".seg i", bar);
   var el = { play: U.$(".b-play", bar), prev: U.$(".b-prev", bar), next: U.$(".b-next", bar), rate: U.$(".rate", bar),
     prog: U.$(".prog", bar), fill: U.$(".fill", bar), knob: U.$(".knob", bar), cur: U.$(".t-cur", bar), dur: U.$(".t-dur", bar), mode: U.$(".mode-txt", bar) };
   var media = null, mode = "nhip", times = T.compute(D.lines, D.spl || 5), duration = times.length ? times[times.length - 1].end : 0;
-  var clock = { playing: false, base: 0, startedAt: 0, rate: 1 }, raf = 0, lastIdx = -2, loopIdx = -1;
+  var clock = { playing: false, base: 0, startedAt: 0, rate: 1 }, wait = false, raf = 0, lastIdx = -2, loopIdx = -1;
 
   /* Có bản ghi (audio/video trong media/) → đồng bộ theo bản ghi; lỗi tải → quay về chạy nhịp */
-  if (D.media && D.media.src) {
+  if (D.media && (D.media.src || D.media.load)) {
     media = document.createElement(D.media.type === "video" ? "video" : "audio");
-    media.preload = "metadata"; media.setAttribute("playsinline", ""); media.src = D.media.src;
+    media.preload = "metadata"; media.setAttribute("playsinline", ""); if (D.media.src) media.src = D.media.src;
     if (D.media.type === "video") { media.className = "song-video"; media.controls = false; table.parentNode.parentNode.insertBefore(media, table.parentNode); }
     mode = "media";
     if (SD.pay) SD.pay.guard(media, "hat-" + D.id, D.title);
     media.addEventListener("loadedmetadata", function () { times = T.compute(D.lines, D.spl, media.duration); duration = media.duration; render(true); });
     media.addEventListener("error", function () { media = null; mode = "nhip"; times = T.compute(D.lines, D.spl || 5); duration = times[times.length - 1].end; setModeLabel(); render(true); U.toast("Không tải được bản ghi — chuyển sang chạy lời theo nhịp."); });
+    /* Bản ghi lưu ở Firebase: phải tải về rồi mới phát được */
+    if (!D.media.src) D.media.load().then(function (u) { if (!media) return; media.src = u; if (wait) { wait = false; play(); } }, function () { if (media) media.dispatchEvent(new Event("error")); });
     media.addEventListener("ended", function () { render(true); });
     media.addEventListener("play", function () { render(true); }); media.addEventListener("pause", function () { render(true); });
   }
@@ -83,12 +85,14 @@
   }
   function isPlaying() { return mode === "media" && media ? !media.paused && !media.ended : clock.playing; }
   function play() {
+    if (media && !media.src) { wait = true; U.toast("Đang tải bản ghi, xong sẽ tự phát…"); return; }
     if (now() >= duration - 0.05) seek(0);
     if (mode === "media" && media) { var p = media.play(); if (p && p.catch) p.catch(function () {}); }
     else { clock.startedAt = performance.now(); clock.playing = true; }
     loop();
   }
   function pause() {
+    wait = false;
     if (mode === "media" && media) media.pause();
     else if (clock.playing) { clock.base = now(); clock.playing = false; }
     render(true);
@@ -194,14 +198,18 @@
     });
   });
   applyLayers();
-  document.addEventListener("keydown", function (e) {
-    if (e.target.closest("input,textarea,select,button,a,[role=slider],tr.lrow")) return;
-    if (e.key === " ") { e.preventDefault(); if (isPlaying()) pause(); else play(); }
-  });
-
   var self = SD.currentPlayer = {
     play: play, pause: pause, seek: seek, goLine: goLine, isPlaying: isPlaying, activeIndex: -1, media: media,
-    getMode: function () { return mode; }, getTimes: function () { return times; }, setRate: setRate
+    getMode: function () { return mode; }, getTimes: function () { return times; }, setRate: setRate,
+    destroy: function () { pause(); cancelAnimationFrame(raf); if (media) { media.removeAttribute("src"); media = null; } }
   };
   render(true);
+  };
+
+  document.addEventListener("keydown", function (e) {
+    var p = SD.currentPlayer; if (!p || e.key !== " " || e.target.closest("input,textarea,select,button,a,[role=slider],tr.lrow,video")) return;
+    e.preventDefault(); if (p.isPlaying()) p.pause(); else p.play();
+  });
+  var dataEl = document.getElementById("song-data");
+  if (dataEl) SD.startPlayer(JSON.parse(dataEl.textContent));
 })();

@@ -24,12 +24,13 @@
   P.banks = { "970405": "Agribank" };
 
   /* ---------- Trạng thái ---------- */
-  var st = P.state = { user: null, wallet: null, owned: [], error: "" };
-  P.owns = function (item) { return !cfg.enabled || st.owned.indexOf(item) >= 0; };
-  P.dictOpen = function () { return !cfg.enabled || !!(st.wallet && st.wallet.daNap > 0); };
+  var st = P.state = { user: null, admin: false, wallet: null, owned: [], error: "" };
+  /* Quản trị viên xem được hết, không cần ví và lượt */
+  P.owns = function (item) { return !cfg.enabled || st.admin || st.owned.indexOf(item) >= 0; };
+  P.dictOpen = function () { return !cfg.enabled || st.admin || !!(st.wallet && st.wallet.daNap > 0); };
   P.load = async function () {
-    st.user = C && C.ready() ? C.user() : null; st.wallet = null; st.owned = []; st.error = "";
-    if (st.user) {
+    st.user = C && C.ready() ? C.user() : null; st.admin = !!st.user && C.isAdmin(); st.wallet = null; st.owned = []; st.error = "";
+    if (st.user && !st.admin) {
       try { var r = await Promise.all([C.wallet(), C.owned()]); st.wallet = r[0]; st.owned = r[1]; }
       catch (e) { st.error = C.message(e); st.user = C.user(); }
     }
@@ -92,11 +93,11 @@
 
   P.render = function () {
     U.$$("[data-lock]").forEach(function (n) {
-      var item = n.getAttribute("data-lock"), name = n.getAttribute("data-name"), src = n.getAttribute("data-src"), v = n.closest(".vcard"), on = P.owns(item);
+      var item = n.getAttribute("data-lock"), name = n.getAttribute("data-name"), src = n.getAttribute("data-src"), file = n.getAttribute("data-file"), v = n.closest(".vcard"), on = P.owns(item);
       if (v && (v = U.$("video", v))) { if (on) v.removeAttribute("controlslist"); else v.setAttribute("controlslist", "nodownload"); }
       n.innerHTML = on
-        ? '<span class="badge ok">' + I("circle-check") + ' Đã mở khóa</span>' + (src ? '<a class="btn btn-line" href="' + U.esc(src) + '" download>' + I("download") + " Tải về máy</a>" : "")
-        : '<span class="badge warn">' + I("clock") + (src ? " Nghe thử " + P.trial + " giây" : " Xem thử " + cfg.freeLines + " câu đầu") + '</span><button type="button" class="btn btn-red" data-buy="' + U.esc(item) + '" data-name="' + U.esc(name) + '">Mở cả bài</button>';
+        ? '<span class="badge ok">' + I("circle-check") + (st.admin ? ' Quản trị viên: xem hết' : ' Đã mở khóa') + '</span>' + (src ? '<a class="btn btn-line" href="' + U.esc(src) + '" download="' + U.esc(file || "") + '">' + I("download") + " Tải về máy</a>" : "")
+        : '<span class="badge warn">' + I("clock") + (src || file ? " Nghe thử " + P.trial + " giây" : " Xem thử " + cfg.freeLines + " câu đầu") + '</span><button type="button" class="btn btn-red" data-buy="' + U.esc(item) + '" data-name="' + U.esc(name) + '">Mở cả bài</button>';
     });
     var tb = U.$("#lyrics"), sd = U.$("#hoc [data-lock]");
     if (tb && sd && P.owns(sd.getAttribute("data-lock"))) U.$$("tr.locked", tb).forEach(function (n) { n.classList.remove("locked"); });

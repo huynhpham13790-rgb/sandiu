@@ -4,7 +4,7 @@
   var SD = window.SD, U = SD.util, C = SD.cloud, PAGE = 12;
   function I(n) { return (SD.icons || {})[n] || ""; }
   function date(s) { var d = new Date(s); return isNaN(d) ? "" : d.toLocaleDateString("vi-VN"); }
-  function meta(p) { return '<p class="meta">' + I("clock") + " " + U.esc(date(p.tao)) + (p.tacGia ? " · " + U.esc(p.tacGia) : "") + "</p>"; }
+  function meta(p) { return '<p class="meta">' + I("clock") + " " + U.esc(date(p.tao)) + (p.sua ? " · sửa ngày " + U.esc(date(p.sua)) : "") + (p.tacGia ? " · " + U.esc(p.tacGia) : "") + "</p>"; }
   function text(s) { return String(s || "").trim().split(/\n\s*\n/).map(function (x) { return x ? "<p>" + U.esc(x).replace(/\n/g, "<br>") + "</p>" : ""; }).join(""); }
   function yt(p) {
     return '<div class="yt" data-yt="' + p.youtube + '" data-start="0"><button type="button" style="background-image:url(\'https://i.ytimg.com/vi/' + p.youtube + '/hqdefault.jpg\')" aria-label="Phát video: ' + U.esc(p.tieuDe) + '"><span class="play">' + I("play") + '</span></button></div>';
@@ -47,7 +47,7 @@
       var p = clean(await C.get(id));
       document.title = p.tieuDe + " | " + SD.config.siteName;
       U.$(".page-hero h1").textContent = p.tieuDe; U.$("#post-intro").hidden = true;
-      el.innerHTML = '<article class="card post-full">' + meta(p) + (p.youtube ? yt(p) : "") + '<div class="post-text">' + text(p.noiDung) + '</div><div class="post-imgs"></div></article><p style="margin-top:22px"><a class="btn btn-line" href="./">Tất cả bài viết</a></p>';
+      el.innerHTML = '<article class="card post-full">' + meta(p) + (p.youtube ? yt(p) : "") + '<div class="post-text">' + text(p.noiDung) + '</div><div class="post-imgs"></div></article><p style="margin-top:22px"><a class="btn btn-line" href="./">Tất cả bài viết</a>' + (C.isAdmin() ? ' <a class="btn btn-line" href="../quan-tri/#sua-bai-' + encodeURIComponent(p.id) + '">' + I("pencil") + " Sửa bài này</a>" : "") + "</p>";
       var im = await C.images(p);
       U.$(".post-imgs", el).innerHTML = im.map(function (d, i) { return '<img src="' + d + '" alt="Ảnh ' + (i + 1) + " của bài: " + U.esc(p.tieuDe) + '">'; }).join("");
     } catch (e) { el.innerHTML = empty(e.status === 404 ? "Bài này không còn nữa." : C.message(e)) + '<p style="text-align:center"><a class="btn btn-line" href="./">Tất cả bài viết</a></p>'; }

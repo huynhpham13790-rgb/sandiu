@@ -20,7 +20,7 @@ Thầy muốn đăng bài ngay trên web. GitHub Pages chỉ phát tệp tĩnh, 
 - Không dùng Cloud Storage (bắt buộc gói trả phí). Ảnh thu nhỏ trên máy người đăng, lưu ở bộ sưu tập `anh`, tối đa 6 ảnh/bài.
 - `apiKey` trong `data/config.js` là mã nhận dạng công khai của Firebase web, không phải khóa bí mật.
 - Phiên đăng nhập chỉ nhớ trong thẻ đang mở, vì máy ở trường thường dùng chung.
-- Không có chức năng sửa bài: muốn sửa thì xóa rồi đăng lại.
+- ~~Không có chức năng sửa bài: muốn sửa thì xóa rồi đăng lại.~~ Từ v2.10 sửa được tại chỗ (ADR-013).
 
 ## Hệ quả
 - Hết hạn mức miễn phí thì chỉ mục Bài viết ngừng tải; phần còn lại của web không bị ảnh hưởng.

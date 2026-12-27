@@ -1,21 +1,24 @@
 /* REQ-19, ADR-011 — Trang tai-khoan/: đăng ký, đăng nhập, nạp tiền bằng mã VietQR, xem các bài đã mở. */
 (function () {
   "use strict";
-  var SD = window.SD, U = SD.util, C = SD.cloud, P = SD.pay, $ = U.$, ask = null, bank = null, timer = 0, pack = P.packs[0];
+  var SD = window.SD, U = SD.util, C = SD.cloud, P = SD.pay, $ = U.$, ask = null, bank = null, asked = false, timer = 0, pack = P.packs[0];
   var ITEMS = JSON.parse($("#ac-items").textContent);
   function say(el, msg, bad) { el.textContent = msg; el.className = "ad-msg" + (bad ? " bad" : ""); }
   function money(n) { return n + ".000đ"; }
 
   P.onchange = function () { /* chạy sau mỗi lần tải lại ví */
     var u = P.state.user, w = P.state.wallet;
-    $("#ac-off").hidden = C.ready(); $("#ac-guest").hidden = !C.ready() || !!u; $("#ac-panel").hidden = !u;
+    $("#ac-off").hidden = C.ready(); $("#ac-guest").hidden = !C.ready() || !!u; $("#ac-panel").hidden = !u || P.state.admin; $("#ac-admin").hidden = !P.state.admin;
     say($("#ac-msg"), P.state.error, true);
-    if (!u) return;
+    if (!u || P.state.admin) return;
     $("#ac-name").textContent = w ? w.ten : C.shortName(u.email); $("#ac-tk").textContent = C.shortName(u.email);
     $("#ac-luot").textContent = w ? w.luot : "–";
     $("#ac-dict").textContent = P.dictOpen() ? "Đã mở hết" : "Đang xem thử";
+    /* Bài quản trị viên đăng (REQ-20) không có trong danh sách dựng sẵn → hỏi tên một lần */
+    var la = P.state.owned.filter(function (id) { return id.indexOf("hat-") === 0 && !ITEMS.some(function (i) { return i.id === id; }); });
+    if (la.length && !asked) { asked = true; C.songs().then(function (l) { l.forEach(function (d) { if (!d.goc) ITEMS.push({ id: "hat-" + d.id, name: d.tieuDe, href: "bai-hat/?id=" + encodeURIComponent(d.id), src: "", rec: d.soAm }); }); P.onchange(); }, function () { asked = false; }); }
     var own = ITEMS.filter(function (i) { return P.owns(i.id); });
-    $("#ac-owned").innerHTML = own.length ? own.map(function (i) { return '<li><a href="../' + U.esc(i.href) + '">' + U.esc(i.name) + '</a><small>' + (i.id.indexOf("hat-") ? "Video" : i.src ? "Lời và bản ghi" : "Lời bài hát") + "</small>" + (i.src ? '<a class="btn btn-line" href="../' + U.esc(i.src) + '" download>Tải về</a>' : "") + "</li>"; }).join("") : '<li class="muted">Chưa mở bài nào. Vào bài muốn nghe rồi bấm “Mở cả bài”.</li>';
+    $("#ac-owned").innerHTML = own.length ? own.map(function (i) { return '<li><a href="../' + U.esc(i.href) + '">' + U.esc(i.name) + '</a><small>' + (i.id.indexOf("hat-") ? "Video" : i.src || i.rec ? "Lời và bản ghi" : "Lời bài hát") + "</small>" + (i.src ? '<a class="btn btn-line" href="../' + U.esc(i.src) + '" download>Tải về</a>' : "") + "</li>"; }).join("") : '<li class="muted">Chưa mở bài nào. Vào bài muốn nghe rồi bấm “Mở cả bài”.</li>';
     topup();
   };
   async function topup() {

@@ -150,4 +150,29 @@ test("REQ-19 chưa đăng nhập: bài và từ điển đều khóa; gói nạp
 test("REQ-19 tên đăng nhập: chữ thường không dấu, 3–30 ký tự", () => {
   eq(SD.cloud.userName(" Lan2010 "), "lan2010"); for (const x of ["", "ab", "lan@x", "lân", "a b c", "x".repeat(31)]) eq(SD.cloud.userName(x), "", x);
 });
+/* REQ-20 */
+const V = SD.songView;
+test("REQ-20 đọc ô nhập: phần, câu, mốc, chữ gốc; ghi rồi đọc lại không đổi", () => {
+  const p = V.parse("# Khách hát\nmột\n\n hai \n# Chủ đáp\nba", "a\nb\nc", "甲\n-\n丙", [0, 4], true);
+  eq(p.count, 3); eq(p.parts.map((x) => x.label + x.lines.length).join(), "Khách hát2,Chủ đáp1"); eq(p.parts[0].lines[1].sd, ""); eq(p.parts[1].lines[0].t, undefined);
+  const s = V.fromDoc({ id: "x", tieuDe: "T", chuDe: "lao-dong", diaPhuong: "xã NAM HÒA", loi: V.pack(p.parts), phucDung: 1, soAm: 0, loaiAm: "" }), t = V.texts(s);
+  eq(JSON.stringify(s.parts), JSON.stringify(p.parts)); ok(s.isNamHoa); eq(t.pa, "# Khách hát\nmột\nhai\n# Chủ đáp\nba"); eq(t.sd, "甲\n-\n丙"); ok(t.recon);
+});
+test("REQ-20 số câu lệch, ô trống, dữ liệu hỏng đều báo hoặc bỏ qua, không gãy", () => {
+  ok(/2 câu nhưng dịch nghĩa có 1/.test(V.parse("a\nb", "x").error)); ok(V.parse("# chỉ có tên", "").error); ok(/Chữ gốc có 1/.test(V.parse("a\nb", "x\ny", "甲").error)); eq(V.fromDoc({ loi: "{hỏng" }).parts.length, 0);
+});
+test("REQ-20 mốc câu: liền từ đầu, tăng dần, trong bản ghi", () => {
+  eq(V.timesError([], 3, 10), ""); eq(V.timesError([0, 4], 3, 10), ""); eq(V.timesError([0, 4, 8], 3, 10), ""); for (const x of [[0, undefined, 8], [0, 5, 5], [0, 4, 11], [-1]]) ok(V.timesError(x, 3, 10), JSON.stringify(x));
+});
+test("REQ-20 cả 10 bài có sẵn mở ra ô nhập rồi lưu lại vẫn đúng từng câu", () => {
+  for (const s of SD.songs) { const t = V.texts(s), p = V.parse(t.pa, t.vn, t.sd, t.times, t.recon); ok(!p.error, s.id + p.error); eq(JSON.stringify(U.songLines(p)), JSON.stringify(U.songLines(s)), s.id); }
+});
+test("REQ-20 chữ lạ trong bài không thành HTML", () => {
+  const s = V.fromDoc({ id: "x", tieuDe: "<b>", chuDe: "la", diaPhuong: "<i>", nguoiHat: "<u>", nguon: "<s>", hoanCanh: "<p>", ghiChu: "<q>", loi: '[["<h1>",[["<a>","<em>","<img src=x>",null]]]]' });
+  const h = V.lyrics(s, true) + V.meta(s) + V.badges(s) + V.context(s) + V.source(s, "") + V.card(s, "") + V.sub(s).replace(/<i>/, "");
+  ok(!/<(h1|a>|em|img|u>|s>|q>|i>)/.test(h), h.match(/<(h1|a>|em|img|u>|s>|q>|i>).{0,20}/));
+});
+test("REQ-19 quản trị viên không bị khóa gì; đăng xuất thì khóa lại", () => {
+  P.state.admin = true; ok(P.owns("hat-bat-ky") && P.dictOpen()); P.state.admin = false; ok(!P.owns("hat-bat-ky") && !P.dictOpen());
+});
 done("unit");

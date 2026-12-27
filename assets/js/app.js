@@ -25,6 +25,14 @@
   if (legacy()) return;
   window.addEventListener("hashchange", legacy);
 
+  /* 1b. Đang đăng nhập quản trị trong thẻ này → hiện nút "Quản trị" ở mọi trang (REQ-18). Quyền thật vẫn do luật Firestore giữ */
+  SD.adminNav = function () {
+    var s = null; try { s = JSON.parse(sessionStorage.getItem("sd:phien") || "null"); } catch (e) { /* chế độ riêng tư */ }
+    U.$$("[data-adm]").forEach(function (a) { a.hidden = !s || s.vai === "khach"; });
+  };
+  SD.adminNav();
+  window.addEventListener("pageshow", SD.adminNav); /* bấm Quay lại sau khi đăng xuất */
+
   /* 2. Menu kéo (điện thoại) */
   var drawer = U.$("#drawer"), lastFocus = null;
   function openDrawer() { lastFocus = document.activeElement; drawer.hidden = false; U.$$("[aria-controls=drawer]").forEach(function (b) { b.setAttribute("aria-expanded", "true"); }); var f = U.$("a,button,input", drawer); if (f) f.focus(); }
@@ -48,10 +56,25 @@
     if (!idxLoading) {
       idxLoading = [];
       var s = document.createElement("script"); s.src = ROOT + "assets/js/search-index.js";
-      s.onload = function () { idxLoading.forEach(function (f) { f(); }); };
+      s.onload = function () { idxLoading.forEach(function (f) { f(); }); cloudIndex(); };
       document.head.appendChild(s);
     }
     idxLoading.push(cb);
+  }
+  /* Bài hát quản trị viên đăng (REQ-20): thêm vào kết quả tìm khi tải xong, không có mạng thì thôi */
+  function cloudIndex() {
+    var files = ["data/config.js", "assets/js/cloud.js", "assets/js/song-view.js"].slice(SD.config ? 1 : 0).filter(function (f) { return !(/cloud/.test(f) && SD.cloud) && !(/song-view/.test(f) && SD.songView); });
+    (function next() {
+      if (files.length) { var s = document.createElement("script"); s.src = ROOT + files.shift(); s.onload = next; document.head.appendChild(s); return; }
+      if (!SD.cloud.ready()) return;
+      SD.cloud.songs().then(function (l) {
+        l.map(SD.songView.fromDoc).forEach(function (s) {
+          var L = U.songLines(s), it = { t: s.title, u: SD.songView.href(s), k: "Bài hát", d: L[0] ? L[0].pa : "", x: L.map(function (x) { return x.pa + " " + x.vn; }).join(" ") };
+          SD.searchIndex = SD.searchIndex.filter(function (o) { return o.u !== it.u; }); SD.searchIndex.push(it);
+        });
+        U.$$("form[data-search] input, #q-page").forEach(function (i) { if (i.value.trim()) i.dispatchEvent(new Event("input", { bubbles: true })); });
+      }, function () { /* bỏ qua */ });
+    })();
   }
   SD.search = function (q, limit) {
     var qf = U.fold(q); if (!qf) return [];
