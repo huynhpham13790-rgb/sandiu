@@ -80,3 +80,8 @@
 - Bản ghi lưu kiểu `bytes` thay vì data URL: nhỏ hơn khoảng một phần tư. Firestore giới hạn 1 MiB mỗi tài liệu nên cắt mẩu.
 - Nút Quản trị làm chật đầu trang: ở 390px nút menu bị bóp còn 12px, ở 1301–1900px trang tràn ngang. Đã thu gọn và thêm ca e2e đo 9 độ rộng.
 - Biểu mẫu bài hát để `novalidate`: trình duyệt chặn gửi bằng bong bóng riêng thì câu báo lỗi của web không hiện.
+
+## 2026-12-27 — Nhóm Zalo (v2.11.0)
+- Link trong mã QR (`zaloapp.com/qr/g/…`) trên điện thoại gọi mở ứng dụng Zalo, trên máy tính lại ra trang chủ Zalo; dạng `zalo.me/g/…` với cùng mã thì đòi đăng nhập. Vì vậy máy tính chỉ hiện mã để quét, nút chỉ hiện khi thiết bị cảm ứng (`pointer`), không xét theo độ rộng.
+- Chỉ cắt phần mã QR, bỏ ảnh đại diện nhóm vì có mặt học sinh. Ảnh gốc nhiễu JPEG nên kéo tương phản về 16 mức xám: 210 KB còn 35 KB, vẫn giải ra đúng link.
+- e2e: phải bấm chuột vào trang **ngay sau khi mở**, chậm vài giây thì Chrome chặn phát tiếng và các ca trình phát lỗi giả.

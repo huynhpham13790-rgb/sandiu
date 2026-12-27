@@ -253,6 +253,11 @@
       await t("REQ-07 trang hỏi đáp có các câu hỏi mở được", function () { ok($$("details").length >= 10, "số câu"); var d = $("details"); d.open = true; ok(d.open); });
       await open("dong-gop/", "h1");
       await t("REQ-08 góc đóng góp: có biểu mẫu nhúng, nút mở biểu mẫu hoặc hướng dẫn cấu hình", function () { ok($("iframe.form-embed") || $("#form-missing") || $("#form-open a[href^='https://forms.gle/']"), "form"); });
+      await t("REQ-08 nhóm Zalo: có mã QR ở trang chủ, góc đóng góp; nút chỉ hiện trên điện thoại; link ở chân mọi trang", async function () {
+        var L = W.SD.config && W.SD.config.zalo.link || "https://zaloapp.com/qr/g/";
+        for (var p of ["dong-gop/", ""]) { await open(p, ".zalo"); var a = $(".zalo .btn"), im = $(".zalo img"); ok(a.href.indexOf(L) === 0 && a.target === "_blank", "nút"); var pc = W.matchMedia("(hover: hover) and (pointer: fine)").matches; eq(vis(a), !pc, "nút chỉ hiện trên điện thoại"); eq(vis(".zalo .on-mouse"), pc, "lời dặn quét mã"); im.scrollIntoView(); await until(function () { return im.complete && im.naturalWidth === 750; }, 5000, "ảnh mã QR"); ok(im.getBoundingClientRect().width >= 180, "mã quá nhỏ"); noOverflow("nhóm Zalo /" + p); }
+        for (var q of ["tu-dien/", "bai-hat/mung-nha-moi/"]) { await open(q, ".foot-zalo"); ok(/\/dong-gop\/#nhom-zalo$/.test($(".foot-zalo").href), "chân trang " + q); }
+      });
       await open("hoc-lieu/", "#qr-target");
       await t("REQ-09 tạo mã QR; đổi trang đích → đường dẫn QR đổi theo; có 4 học liệu in", async function () {
         await until(function () { return $("#qr-box canvas"); }, 3000, "QR");

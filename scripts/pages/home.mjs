@@ -1,6 +1,6 @@
 // REQ-01, REQ-15 — Trang chủ kiểu cổng di sản: ảnh nền toàn chiều rộng, số liệu, thẻ khám phá có ảnh, giới thiệu, học thử, nghệ nhân.
 import { esc, icon, ORNAMENT, photo, credit, creditText, sourceLine } from "../lib/site.mjs";
-import { lyricTable, videoCard, teamVideoCard, pick, ytFacade, PAY_JS } from "./parts.mjs";
+import { lyricTable, videoCard, teamVideoCard, pick, ytFacade, zaloCard, PAY_JS } from "./parts.mjs";
 
 export default function home(SD) {
   const R = "";
@@ -146,6 +146,7 @@ ${vids.length ? `<section class="band cream"><div class="wrap">
       <div class="hero-cta"><a class="btn btn-red" href="dong-gop/">${icon("hand-heart")} Gửi đóng góp</a><a class="btn btn-line" href="hoc-lieu/">${icon("qr-code")} Mã QR &amp; học liệu in</a></div></div>
     <div class="notice info">${icon("info")}<div><p><b>Trung thực nội dung:</b> mọi lời hát, từ ngữ, ảnh và vị trí đều ghi nguồn và nhãn kiểm định. Trang không dùng ảnh hay lời hát do AI tạo ra; chữ Hán phục dựng có gắn nhãn riêng.</p><p><a href="nguon/">Xem nguồn &amp; tình trạng kiểm định →</a></p></div></div>
   </div>
+  <div class="wrap">${zaloCard(SD, R)}</div>
 </section>`;
 
   return [{

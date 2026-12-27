@@ -1,5 +1,9 @@
 # Nhật ký thay đổi
 
+## [2.11.0] — 2026-12-27
+### Thêm
+- **Nhóm Zalo "CLB Âm vang Soọng Cô"** (REQ-08): mã QR ở trang chủ, Góc đóng góp, thêm nút mở Zalo khi xem bằng điện thoại; link ở chân mọi trang. Đổi ở `zalo` trong `data/config.js`.
+
 ## [2.10.0] — 2026-12-27
 ### Thêm
 - **Thêm bài hát ở trang quản trị** (REQ-20, ADR-013): lời 3 lớp, bản ghi âm tới 6 MB, khớp lời bằng cách bấm nút theo giọng hát. Bài hiện ngay trong Kho làn điệu và ô tìm nhanh.

@@ -96,3 +96,17 @@ export function songCard(SD, s, R) {
 }
 /* Chủ đề cho trang có bài đăng từ trang quản trị (trình duyệt không tải data/songs.js) */
 export const themeData = (SD) => `<script type="application/json" id="theme-data">${JSON.stringify(SD.themes.map(({ id, name, icon }) => ({ id, name, icon })))}</script>`;
+
+/* REQ-08 — Thẻ mời vào nhóm Zalo: máy tính thì quét mã, điện thoại thì bấm nút
+   (trên máy tính link này chỉ mở trang chủ Zalo nên CSS ẩn nút). Không có link thì không hiện */
+export function zaloCard(SD, R) {
+  const z = SD.config.zalo;
+  if (!z || !z.link) return "";
+  return `<div class="card zalo" id="nhom-zalo">
+  <div class="zalo-qr"><img src="${R}${esc(z.qrImage)}" alt="Mã QR vào nhóm Zalo ${esc(z.name)}" width="750" height="750" loading="lazy" decoding="async"></div>
+  <div><span class="eyebrow">Nhóm Zalo</span><h2>${esc(z.name)}</h2>
+    <p>Vào nhóm để hỏi đáp, chia sẻ và cùng học hát Soọng Cô.</p>
+    <p class="on-mouse">Mở Zalo trên điện thoại, chọn quét mã QR rồi quét mã này.</p>
+    <p class="on-touch">Bấm nút để mở Zalo, hoặc đưa mã này cho người bên cạnh quét.</p>
+    <a class="btn btn-red on-touch" href="${esc(z.link)}" target="_blank" rel="noopener">${icon("users")} Vào nhóm Zalo</a></div></div>`;
+}

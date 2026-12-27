@@ -14,6 +14,7 @@
 | Từ điển | 30 mục: 20 có nguồn, **10 "suy luận"** (nghĩa suy từ đối chiếu lời ↔ dịch) | Nghệ nhân xác nhận 10 mục suy luận → đổi `status` thành `da-kiem-dinh` | ⭐⭐ |
 | Tọa độ bản đồ | 3 điểm có nguồn (trung tâm xã theo OSM, Bảo tàng, CLB Tam Thái — Đồng Hỷ); **3 điểm minh họa** (xóm Na Quán, Bờ Suối, Chí Son) | Đã tìm thấy vị trí nhà văn hóa xóm Na Quán và Chí Son trên Google Maps nhưng **chưa dùng** (cần người dùng tự mở Google Maps xác nhận). Bờ Suối: chưa tìm thấy. Vùng chè: có số liệu 183 ha (Báo TN 2023), chưa có tọa độ đồi chè | ⭐⭐ |
 | Google Form đóng góp | **Đã gắn** form mới của nhóm (11 câu hỏi; câu 8 tải tệp lên nên người gửi phải đăng nhập Google) — câu trả lời xem ở Google Forms của chủ biểu mẫu | Định kỳ xem câu trả lời, đối chiếu với nghệ nhân rồi cập nhật dữ liệu | ✅ |
+| Nhóm Zalo "CLB Âm vang Soọng Cô" | **Đã gắn** mã QR và nút vào nhóm (27/12/2026) | Bật duyệt thành viên trong Zalo vì link công khai; thử quét bằng điện thoại thật | ⭐ |
 | Tên nhóm/trường | Trống | Điền `author` trong `data/config.js` (nếu muốn hiện) | ⭐ |
 | Ảnh nghệ nhân/trang phục | Đủ ảnh chân dung 4 nghệ nhân (ADR-010); 2 ảnh từ Báo QĐND | Giữ lại tin nhắn/giấy đồng ý cho dùng ảnh | ✅ |
 

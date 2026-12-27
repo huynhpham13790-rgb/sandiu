@@ -9,7 +9,7 @@
 | REQ-05 | 5, 2.5 | `assets/js/pages/quiz.js`, `scripts/pages/quiz.mjs`, `data/quiz.js` | `tests/unit.mjs`, `tests/e2e.html` | — | — |
 | REQ-06 | 6, 2.5 | `assets/js/pages/map.js`, `scripts/pages/map.mjs`, `data/places.js`, `scripts/make-basemap.py` | `tests/validate-data.mjs`, `tests/e2e.html` | TC-M05 | ADR-003, ADR-005 |
 | REQ-07 | 7, 2.5 | `assets/js/assistant.js`, `scripts/pages/faq.mjs`, `data/knowledge.js` | `tests/unit.mjs`, `tests/e2e.html` | — | ADR-002 |
-| REQ-08 | 8, 2.5 | `assets/js/pages/contribute.js`, `scripts/pages/misc.mjs`, `data/config.js` | `tests/unit.mjs`, `tests/e2e.html` | — | — |
+| REQ-08 | 8, 2.5 | `assets/js/pages/contribute.js`, `scripts/pages/misc.mjs`, `scripts/pages/parts.mjs`, `data/config.js` | `tests/unit.mjs`, `tests/validate-data.mjs`, `tests/e2e.html` | — | — |
 | REQ-09 | 8, 2.5 | `assets/js/pages/resources.js`, `scripts/pages/misc.mjs`, `print.html` | `tests/e2e.html` | TC-M06 | — |
 | REQ-10 | 1, 2.1 | `assets/css/site.css`, `assets/js/app.js`, `scripts/lib/site.mjs` | `tests/e2e.html` | TC-M01 | — |
 | REQ-11 | 2, 2.5 | `data/sources.js`, `scripts/pages/misc.mjs` | `tests/validate-data.mjs`, `tests/e2e.html` | — | ADR-003 |

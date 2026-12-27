@@ -4,11 +4,11 @@
 | Lệnh | Nội dung |
 |---|---|
 | `npm test` | Dựng `_site/` rồi chạy 4 bộ Node bên dưới (không cần cài gói) — GitHub Actions chạy lệnh này trước mỗi lần đăng |
-| `node tests/validate-data.mjs` | Hợp đồng dữ liệu (`docs/contracts/data.md`), gồm nghệ nhân (REQ-17), video và ảnh (REQ-16), link Google Form (REQ-08), chữ gốc phục dựng (ADR-006), video – ảnh của nhóm (ADR-007), nền bản đồ dự phòng (REQ-06) — 20 ca |
+| `node tests/validate-data.mjs` | Hợp đồng dữ liệu (`docs/contracts/data.md`), gồm nghệ nhân (REQ-17), video và ảnh (REQ-16), link Google Form (REQ-08), chữ gốc phục dựng (ADR-006), video – ảnh của nhóm (ADR-007), nhóm Zalo (REQ-08), nền bản đồ dự phòng (REQ-06) — 21 ca |
 | `node tests/unit.mjs` | Hàm thuần: bỏ dấu, thời gian lời, từ điển, sinh câu hỏi, chấm điểm, trợ lý, link Form, đọc và gói lời bài hát (REQ-20) — 62 ca |
 | `node tests/check-site.mjs` | **Trang đã dựng (REQ-14 SEO):** title/description đúng độ dài và không trùng, canonical, Open Graph, đúng 1 `<h1>`, JSON-LD hợp lệ, sitemap đầy đủ, mọi liên kết nội bộ tương đối và tồn tại, không emoji, `<img>` đủ alt/kích thước, không nạp sẵn iframe YouTube — 11 ca |
 | `node tests/check-docs.mjs` | Tài liệu khớp code: mỗi REQ có code + test + dòng RTM; đường dẫn trong module-map/RTM tồn tại |
-| Mở `<web>/tests/e2e.html` | **Đầu-cuối trên trình duyệt**: mở lần lượt từng trang trong khung 390px rồi 1440px, 2560px — 60 ca; kết quả ở `window.E2E_RESULT` |
+| Mở `<web>/tests/e2e.html` | **Đầu-cuối trên trình duyệt**: mở lần lượt từng trang trong khung 390px rồi 1440px, 2560px — 61 ca; kết quả ở `window.E2E_RESULT` |
 
 Chạy e2e tại máy: `npm start` rồi mở `http://localhost:8080/tests/e2e.html`.
 
@@ -49,12 +49,12 @@ nên không còn chèn được file thử. Logic thời gian vẫn được ki�
 | TC-M11 | REQ-19 | Đăng ký, tạo mã, quét bằng ứng dụng ngân hàng thật (không cần chuyển) | Hiện đúng người nhận, số tiền, nội dung |
 | TC-M12 | REQ-20 | Trên Firebase thật: thêm một bài hát có bản ghi, sửa tên, xóa | Bài hiện, nghe được, tên đổi, xóa xong thì mất cả bản ghi |
 
-## Kết quả lần chạy gần nhất (2026-12-27, v2.10.0, Chrome trên Linux; các dòng TC-M là từ bản trước)
+## Kết quả lần chạy gần nhất (2026-12-27, v2.11.0, Chrome trên Linux; các dòng TC-M là từ bản trước)
 | Bộ | Kết quả |
 |---|---|
-| `npm test` | dựng 32 trang; 20 + 62 + 11 + 25 ca — đạt hết |
+| `npm test` | dựng 32 trang; 21 + 62 + 11 + 25 ca — đạt hết |
 | Chặn máy chủ nền bản đồ (OSM, CARTO) | 0 ô nền tải được, bản đồ vẫn hiện nhờ nền dự phòng |
-| `tests/e2e.html` tại máy | 60/60 đạt (thẻ phải luôn hiển thị; thẻ ra nền thì ca REQ-03 trình phát có thể lỗi vì Chrome dừng khung hình); bản đăng thật v2.5.0: 43/43 |
+| `tests/e2e.html` tại máy | 61/61 đạt (thẻ phải luôn hiển thị; thẻ ra nền thì ca REQ-03 trình phát có thể lỗi vì Chrome dừng khung hình); bản đăng thật v2.5.0: 43/43 |
 | Đăng bài thật có ảnh + video, xem như khách, xóa (Firebase thật) | Đạt; bài và ảnh đều mất sau khi xóa |
 | Đo tràn ngang trang chủ ở 1280 → 2560px (11 độ rộng) | Không tràn |
 | TC-M01, TC-M02, TC-M09 (xem bằng mắt 390px, ~1500px, 2493px) | Đạt |
@@ -68,3 +68,4 @@ nên không còn chèn được file thử. Logic thời gian vẫn được ki�
 | REQ-18, REQ-20 trên Chrome với bộ giả lập Firebase (sửa bài viết, video; thêm bài hát kèm bản ghi, đánh dấu câu; sửa bài có sẵn; nghe lại; đăng xuất thì khóa lại), 27/12 | Đạt |
 | Độ rộng 320 → 1920px khi có nút Quản trị | Không tràn; nút menu đủ 44px |
 | TC-M12 trên Firebase thật, 27/12 (chủ dự án tự đăng nhập) | Đạt: thêm bài kèm bản ghi 337 KB, tải lại đủ số byte, câu 3 sáng đúng mốc, sửa tên giữ bản ghi, xóa thì mất cả bản ghi. Người chưa đăng nhập ghi `am` bị chặn (403). Sửa bài viết, video, bài có sẵn mới thử trên bộ giả lập |
+| Mã QR nhóm Zalo (REQ-08) | Ảnh trên web giải ra đúng link của mã gốc; **chưa** quét bằng điện thoại thật |

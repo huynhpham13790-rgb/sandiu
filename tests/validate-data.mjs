@@ -21,6 +21,10 @@ test("REQ-08 googleFormUrl: để trống, link …/viewform (nhúng) hoặc for
   const u = SD.config.googleFormUrl;
   ok(u === "" || /^https:\/\/(docs\.google\.com\/forms\/d\/e\/[A-Za-z0-9_-]+\/viewform|forms\.gle\/[A-Za-z0-9]+)$/.test(u), u);
 });
+test("REQ-08 nhóm Zalo: để trống, hoặc link của Zalo kèm ảnh mã QR có thật", () => {
+  const z = SD.config.zalo;
+  ok(z.link === "" || (/^https:\/\/(zaloapp\.com\/qr\/g\/[a-z0-9]+(\?src=qr)?|zalo\.me\/g\/[a-z0-9]+)$/.test(z.link) && z.name && fs.existsSync(`${ROOT}/${z.qrImage}`)), z.link);
+});
 test("mọi nguồn có title, publisher, url https", () => {
   for (const [id, s] of Object.entries(SD.sources)) ok(s.title && s.publisher && /^https:\/\//.test(s.url), "nguồn " + id);
 });

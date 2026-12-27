@@ -1,5 +1,6 @@
 // REQ-08, REQ-09, REQ-11, REQ-14 — Góc đóng góp, QR & học liệu, Nguồn & kiểm định, Tìm kiếm, trang 404.
 import { esc, icon, breadcrumbs, badge, LOGO } from "../lib/site.mjs";
+import { zaloCard } from "./parts.mjs";
 
 const HOME = { label: "Trang chủ", path: "" };
 const hero = (crumbs, eyebrow, h1, p, R) => `<section class="page-hero"><div class="wrap">${breadcrumbs(crumbs, R)}<span class="eyebrow" style="color:#f0b39f">${eyebrow}</span><h1>${h1}</h1><p>${p}</p></div></section>`;
@@ -26,6 +27,7 @@ function contribute(SD) {
   }
   const body = `${hero(crumbs, "Cộng đồng cùng làm", "Góc đóng góp", "Bà con, thầy cô và các em học sinh có thể gửi bản ghi âm làn điệu, sửa lời – phiên âm – dịch nghĩa, chỉ vị trí điểm sinh hoạt văn hóa, hoặc góp ý hoàn thiện trang web.", R)}
 <section class="band tight"><div class="wrap" style="max-width:1080px">${form}
+  ${zaloCard(SD, R)}
   <div class="grid g2" style="margin-top:22px">
     <div class="card"><h2 style="font-size:22px">${icon("mic-vocal")} Mẹo ghi âm làn điệu (30–60 giây)</h2><ul>
       <li>Xin phép nghệ nhân trước khi ghi và hỏi ý kiến về việc đăng lên mạng.</li><li>Chọn nơi yên tĩnh, để điện thoại cách người hát khoảng 30–50 cm.</li>

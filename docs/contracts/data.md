@@ -12,6 +12,7 @@ trường `source` là mã trong `SD.sources`.
 | `siteName`, `tagline` | chuỗi | Tên, khẩu hiệu |
 | `siteUrl` | URL https kết thúc `/` | Địa chỉ công khai, dùng cho QR |
 | `googleFormUrl` | chuỗi | Link Google Form `…/viewform` (nhúng vào trang) hoặc `forms.gle/…` (nút mở thẻ mới); `""` = chưa cấu hình |
+| `zalo` | `{ name, link, qrImage }` | Nhóm Zalo (REQ-08). `link` dạng `https://zaloapp.com/qr/g/…` hoặc `https://zalo.me/g/…`, phải trùng với địa chỉ trong ảnh `qrImage`; `""` = ẩn |
 | `firebase` | `{ apiKey, projectId }` | Nơi lưu bài viết (REQ-18, ADR-009); mã công khai, không phải mật khẩu; `""` = chưa kết nối |
 | `pay` | `{ enabled, trialSeconds, freeWords, freeLines, qrImage, packs: [[nghìn đồng, số bài]] }` | Nghe thử và gói nạp (REQ-19, ADR-011); đổi `packs` phải sửa cả `firebase/firestore.rules` |
 | `author` | chuỗi | Tên nhóm/trường (tùy chọn) |

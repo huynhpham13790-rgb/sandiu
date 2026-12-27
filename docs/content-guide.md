@@ -15,6 +15,8 @@ trong Google Forms của người tạo (có thể bấm "Liên kết với Tran
 3. Mở `data/config.js`, dán vào `googleFormUrl: "…"`. Kiểm thử `npm test` sẽ báo lỗi nếu link sai dạng.
 4. Không bật "Thu thập địa chỉ email" nếu không thật cần — người gửi là học sinh, bà con.
 
+**Nhóm Zalo:** ở `zalo` trong `data/config.js`. Nếu tạo lại mã QR trong Zalo thì mã cũ hết dùng được, phải thay cả ảnh `assets/img/zalo/qr.webp` (cắt vuông, chừa viền trắng) lẫn `link` (địa chỉ đọc được từ mã). Để `link: ""` thì web ẩn phần này.
+
 ## 2. Thêm bản ghi âm cho một bài
 1. Chép file (mp3/m4a/mp4, nên 30–60 giây) vào thư mục `media/`, tên không dấu, ví dụ `ca-ngoi-viet-nam.mp3`.
 2. Mở `<web>/tools/dong-bo-loi.html` → chọn bài → chọn file → bấm ▶ → mỗi khi nghệ nhân bắt đầu một câu, bấm **Đánh dấu câu** (hoặc phím Space).
