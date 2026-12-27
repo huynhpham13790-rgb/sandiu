@@ -67,4 +67,4 @@ nên không còn chèn được file thử. Logic thời gian vẫn được ki�
 | TC-M11 (quét bằng ứng dụng ngân hàng thật), chạy trên Firebase thật | **Chưa làm** |
 | REQ-18, REQ-20 trên Chrome với bộ giả lập Firebase (sửa bài viết, video; thêm bài hát kèm bản ghi, đánh dấu câu; sửa bài có sẵn; nghe lại; đăng xuất thì khóa lại), 27/12 | Đạt |
 | Độ rộng 320 → 1920px khi có nút Quản trị | Không tràn; nút menu đủ 44px |
-| TC-M12, thêm và sửa trên Firebase thật | **Chưa làm**, chờ đăng luật mới |
+| TC-M12, thêm và sửa trên Firebase thật | **Chưa làm**. Luật mới đã đăng 27/12: khách đọc được `lan_dieu` (200), không ghi được `am` (403), không đọc được dữ liệu nạp tiền (403) |
