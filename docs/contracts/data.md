@@ -69,7 +69,7 @@ start: giây, end?: giây, verified: bool, featured?: bool, song?: "<id bài>" }
 `region` chứa "Nam Hòa"/"Đồng Hỷ"/"Thái Nguyên" quyết định nhóm hiển thị ở `ghi-am/`.
 
 ## `SD.tours` (`data/places.js`, từ v2.12 — REQ-21, ADR-014)
-`{ "<khóa>": { title, author, source, poster, intro: [đoạn văn], video: { id, title, src, poster, w, h, seconds, date, author, content }, scenes: [cảnh] } }`; địa điểm trong `SD.places` ghi `tour: "<khóa>"`, khóa trùng `id` địa điểm.
+`{ "<khóa>": { title, author, source, poster, intro: [đoạn văn], video: { id, title, src, poster, w, h, seconds, date, author, content }, voice?: { src, seconds, lines: [[giây, lời]] }, scenes: [cảnh] } }`; địa điểm trong `SD.places` ghi `tour: "<khóa>"`, khóa trùng `id` địa điểm.
 Cảnh: `{ id, name, home: [ngang, dọc], points: [{ yaw, pitch, to: "<id cảnh>", label }] }`, góc tính bằng độ từ giữa ảnh (phải, lên là dương). Cảnh đầu là nơi bắt đầu; mọi cảnh phải tới được.
 Ảnh toàn cảnh 2:1, WebP, đã xóa siêu dữ liệu: `assets/img/360/<id>.webp` (4096px), `<id>-8k.webp` (8192px), `<id>-nho.webp` (400×225).
 

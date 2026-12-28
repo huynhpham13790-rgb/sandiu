@@ -20,6 +20,9 @@
     }
   };
 
+  /* Câu đang đọc ở giây t; "" khi chưa tới câu đầu */
+  SD.tourLine = function (lines, t) { var s = ""; for (var i = 0; i < lines.length && lines[i][0] <= t + .05; i++) s = lines[i][1]; return s; };
+
   if (typeof document === "undefined") return;
   var root = document.getElementById("tour"); if (!root) return;
   var T = SD.tours[root.getAttribute("data-tour")], ROOT = document.body.getAttribute("data-root") || "";
@@ -107,8 +110,9 @@
     }).catch(function () { if (my === job) say("Chưa tải được ảnh. Bạn kiểm tra mạng rồi bấm lại vị trí muốn xem."); });
   }
   function enter(s) {
+    if (!cur) setTimeout(function () { root.setAttribute("data-moved", "1"); hint.hidden = true; }, 5000);
     cur = s; want = 95;
-    nameEl.textContent = s.name; nameEl.hidden = false; ctl.hidden = !!flat; hint.hidden = !!root.getAttribute("data-moved") || !!flat;
+    nameEl.textContent = s.name; nameEl.hidden = false; ctl.hidden = !!flat; hint.hidden = !!root.getAttribute("data-moved") || !!flat; if (vbtn) vbtn.hidden = false;
     pins.innerHTML = "";
     if (!flat) s.points.forEach(function (p) {
       var b = document.createElement("button"); b.type = "button"; b.className = "t360-pin";
@@ -122,7 +126,23 @@
   }
   /* Máy không có WebGL2: cho xem ảnh trải phẳng, kéo ngang */
   function useFlat() { flat = document.createElement("div"); flat.className = "t360-flat"; flat.appendChild(new Image()); canvas.replaceWith(flat); }
-  function start() { if (!cur && !job) { if (!setup()) useFlat(); go(T.scenes[0].id); } }
+  function start() { if (!cur && !job) { if (!setup()) useFlat(); go(T.scenes[0].id); talk(true); } }
+
+  /* ---------- Giọng thuyết minh ---------- */
+  var voice = $(".t360-voice"), vbtn = $(".t360-vbtn"), cap = $(".t360-cap");
+  function talk(on) { if (!voice) return; if (on) { [].forEach.call(document.querySelectorAll("video"), function (v) { v.pause(); }); var p = voice.play(); if (p) p.catch(function () { showVoice(); }); } else voice.pause(); }
+  function showVoice() {
+    var on = !voice.paused && !voice.ended, line = voice.ended ? "" : SD.tourLine(T.voice.lines, voice.currentTime);
+    vbtn.setAttribute("aria-pressed", String(on)); vbtn.querySelector("b").textContent = voice.ended ? "Nghe lại" : on || !voice.currentTime ? "Thuyết minh" : "Nghe tiếp";
+    vbtn.setAttribute("aria-label", on ? "Tạm dừng thuyết minh" : "Nghe thuyết minh");
+    if (cap.textContent !== line) cap.textContent = line;
+    cap.hidden = !on || !line;
+  }
+  if (voice) {
+    ["play", "pause", "ended", "timeupdate"].forEach(function (t) { voice.addEventListener(t, showVoice); });
+    /* Bật tiếng này thì tắt tiếng kia: giọng thuyết minh và video cùng một lời */
+    document.addEventListener("play", function (e) { if (e.target !== voice) voice.pause(); }, true);
+  }
 
   /* ---------- Thao tác ---------- */
   startBtn.addEventListener("click", start);
@@ -132,7 +152,7 @@
     if (id) { if (!gl && !flat && !setup()) useFlat(); go(id); return; }
     var a = b.getAttribute("data-act");
     if (a === "left") look(cam.yaw - 30, cam.pitch); else if (a === "right") look(cam.yaw + 30, cam.pitch);
-    else if (a === "in") zoom(.8); else if (a === "out") zoom(1.25); else if (a === "full") toggleFull();
+    else if (a === "in") zoom(.8); else if (a === "out") zoom(1.25); else if (a === "full") toggleFull(); else if (a === "voice") talk(voice.paused);
   });
   document.addEventListener("click", function (e) { if (e.target.closest("[data-tour-open]")) start(); });
 

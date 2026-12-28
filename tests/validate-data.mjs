@@ -100,6 +100,7 @@ test("REQ-21 tham quan 360°: đủ 3 cỡ ảnh, ảnh không kèm siêu dữ l
     ok(t.title && t.author && t.intro.length && srcOk(t.source) && fs.existsSync(`${ROOT}/${t.poster}`), "thông tin: " + k);
     const v = t.video; ok(fs.existsSync(`${ROOT}/${v.src}`) && fs.existsSync(`${ROOT}/${v.poster}`) && fs.statSync(`${ROOT}/${v.src}`).size < 25e6, "video: " + k);
     ok(v.id && v.title && v.content && v.w && v.h && v.seconds > 0 && /^\d{4}-\d{2}-\d{2}$/.test(v.date), "thông tin video: " + k);
+    if (t.voice) { const L = t.voice.lines; ok(fs.existsSync(`${ROOT}/${t.voice.src}`) && L.length && L[0][0] === 0 && L.every((x, i) => x[1].trim() && x[0] < t.voice.seconds && (!i || x[0] > L[i - 1][0])), "thuyết minh: " + k); }
     const ids = t.scenes.map((s) => s.id), seen = new Set([ids[0]]);
     eq(new Set(ids).size, ids.length, "trùng cảnh: " + k);
     for (let i = 0; i < ids.length; i++) for (const s of t.scenes) if (seen.has(s.id)) s.points.forEach((q) => seen.add(q.to));

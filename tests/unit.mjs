@@ -182,4 +182,7 @@ test("REQ-21 tham quan 360°: chiếu hướng nhìn ra khung, vòng qua ±180°
   ok(M.project(170, 10, cam, 800, 400).y < 200, "nhìn lên"); eq(Math.round(M.project(170, 20, { yaw: 170, pitch: 20, fov: 90 }, 800, 400).y), 200, "cúi ngẩng");
   eq(M.wrap(190), -170); eq(M.wrap(-181), 179); eq(M.fov(95, 1600, 900), 95); ok(M.fov(95, 390, 844) < 60, "điện thoại dọc"); eq(M.fov(5, 800, 400), 30);
 });
+test("REQ-21 lời thuyết minh: đúng câu theo giây", () => {
+  const L = [[0, "a"], [4.3, "b"], [7.9, "c"]]; eq(SD.tourLine(L, 0), "a"); eq(SD.tourLine(L, 4.2), "a"); eq(SD.tourLine(L, 4.3), "b"); eq(SD.tourLine(L, 99), "c"); eq(SD.tourLine([[2, "x"]], 1), "");
+});
 done("unit");

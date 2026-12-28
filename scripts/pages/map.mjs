@@ -8,16 +8,18 @@ function tourSection(SD, id, R) {
   const btn = (act, ic, label) => `<button type="button" data-act="${act}" aria-label="${label}" title="${label}">${icon(ic)}</button>`;
   return `<section class="band tight cream" id="tham-quan-360"><div class="wrap">
   <div class="sec-head left"><span class="eyebrow">Tham quan 360°</span><h2>${esc(t.title)}</h2>
-    <p>Đi quanh đình bằng ảnh toàn cảnh: từ cổng, qua sân, vào trong đình.</p></div>
+    <p>Đi từ cổng, qua sân, vào trong đình${t.voice ? ", vừa đi vừa nghe thuyết minh" : ""}.</p></div>
   <div class="t360-cols"><div class="t360" id="tour" data-tour="${esc(id)}">
     <div class="t360-stage">
       <canvas tabindex="0" role="img" aria-label="Ảnh toàn cảnh 360° ${esc(t.title)}. Dùng phím mũi tên để nhìn quanh."></canvas>
       <div class="t360-pins"></div>
       <div class="t360-name" aria-live="polite" hidden></div>
+      ${t.voice ? `<button type="button" class="t360-vbtn" data-act="voice" aria-pressed="false" hidden><span class="on">${icon("pause")}</span><span class="off">${icon("volume-2")}</span><b>Thuyết minh</b></button>
+      <p class="t360-cap" aria-live="off" hidden></p><audio class="t360-voice" preload="none" src="${R}${esc(t.voice.src)}"></audio>` : ""}
       <div class="t360-hint" hidden>Kéo để nhìn quanh</div>
       <div class="t360-msg" role="status" hidden></div>
       <div class="t360-ctl" hidden>${btn("left", "chevron-left", "Xoay trái")}${btn("right", "chevron-right", "Xoay phải")}${btn("out", "minus", "Thu nhỏ")}${btn("in", "plus", "Phóng to")}${btn("full", "maximize", "Toàn màn hình")}</div>
-      <button type="button" class="t360-start"><img src="${R}${esc(t.poster)}" alt="Mặt trước ${esc(t.title)}, nhìn từ sân" width="1600" height="900" loading="lazy" decoding="async"><span class="btn btn-red">${icon("play")} Bắt đầu tham quan</span></button>
+      <button type="button" class="t360-start"><img src="${R}${esc(t.poster)}" alt="Mặt trước ${esc(t.title)}, nhìn từ sân" width="1600" height="900" loading="lazy" decoding="async"><span class="btn btn-red">${icon("play")} Bắt đầu tham quan${t.voice ? "<small>có giọng thuyết minh</small>" : ""}</span></button>
     </div>
     <div class="t360-strip" role="group" aria-label="Các vị trí trong đình">${t.scenes.map((s) => `<button type="button" data-scene="${esc(s.id)}" aria-pressed="false"><img src="${R}assets/img/360/${esc(s.id)}-nho.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><span>${esc(s.name)}</span></button>`).join("")}</div>
   </div>

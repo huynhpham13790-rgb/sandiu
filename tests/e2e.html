@@ -260,6 +260,13 @@
         await until(function () { return $("#tour").dataset.ready === "cong"; }, 15000, "cảnh đầu");
         ok(pixels() > 8, "khung trống"); ok(!vis(".t360-start"), "ảnh bìa còn che"); eq($(".t360-name").textContent, "Cổng đình");
       });
+      await t("REQ-21 giọng thuyết minh tự đọc khi bắt đầu, lời chạy theo; đổi cảnh vẫn đọc tiếp; bấm thì dừng; mở video thì giọng tắt", async function () {
+        var a = $(".t360-voice"), b = $(".t360-vbtn"), c = $(".t360-cap"); await until(function () { return !a.paused && a.currentTime > .3; }, 8000, "không phát"); ok(vis(b) && vis(c), "nút, lời"); ok(/^Đình làng Đồng Chốc/.test(c.textContent), c.textContent);
+        a.currentTime = 24; await until(function () { return /thế kỷ 18/.test(c.textContent); }, 4000, "lời câu 6"); click($('[data-scene="san"]')); await until(function () { return $("#tour").dataset.ready === "san"; }, 15000, "sân"); ok(!a.paused, "đổi cảnh thì tắt giọng");
+        noOverflow("lời thuyết minh"); click(b); await until(function () { return a.paused && !vis(c); }, 3000, "dừng"); click(b); await until(function () { return !a.paused; }, 3000, "đọc tiếp");
+        var v = $(".t360-side video"); v.muted = true; await v.play(); await until(function () { return a.paused; }, 3000, "hai tiếng cùng lúc"); click(b); await until(function () { return v.paused && !a.paused; }, 3000, "video không dừng"); a.pause(); v.muted = false;
+        click($('[data-scene="cong"]')); await until(function () { return $("#tour").dataset.ready === "cong"; }, 15000, "về cổng");
+      });
       await t("REQ-21 đi hết 4 cảnh bằng nút trong ảnh rồi quay ra", async function () {
         for (var id of ["san", "trong-dinh", "san", "gian-ben", "san", "cong"]) { var b = $('.t360-pin[data-to="' + id + '"]'); ok(b, "nút sang " + id); click(b); await until(function () { return $("#tour").dataset.ready === id; }, 15000, id); ok(pixels() > 8, "khung trống: " + id); eq($('[data-scene="' + id + '"]').getAttribute("aria-pressed"), "true", "dải ảnh nhỏ"); }
       });

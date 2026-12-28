@@ -55,6 +55,7 @@ Chỉ ghim nhà văn hóa, điểm sinh hoạt chung — không ghim nhà riêng
 
 ## 5b. Tham quan 360° (REQ-21)
 Sửa chữ, tên cảnh, nút đi: ở `SD.tours` trong `data/places.js`. Nút lệch chỗ thì đổi `yaw` (ngang) và `pitch` (dọc), tính bằng độ từ giữa ảnh.
+Lời thuyết minh chạy trong khung: `voice.lines`, mỗi dòng là `[giây bắt đầu, "lời"]`. Thu giọng khác thì thay tệp ở `voice.src` và sửa lại các mốc giây.
 Đổi hoặc thêm ảnh: ảnh toàn cảnh 2:1 lưu WebP ba cỡ `<id>.webp` (4096×2048), `<id>-8k.webp` (8192×4096), `<id>-nho.webp` (400×225) trong `assets/img/360/`, xóa siêu dữ liệu.
 Trước khi đưa lên, phóng to ảnh xem có đọc được họ tên, số điện thoại, biển số xe không; có thì làm mờ.
 Đã biết đúng vị trí đình: sửa `lat`, `lng` của `dinh-dong-choc` như mục 5, xóa câu "Ghim đặt theo nhà văn hóa…" trong `desc`.

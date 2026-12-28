@@ -728,7 +728,13 @@ button { cursor: pointer; }
 .t360-start:hover .btn { background: var(--red-2); }
 .t360-name, .t360-hint, .t360-msg { position: absolute; z-index: 3; padding: 8px 14px; border-radius: 8px; background: rgba(14, 18, 30, .76); color: #fff; font-size: 15px; pointer-events: none; }
 .t360-name { top: 14px; left: 14px; font-weight: 600; }
-.t360-hint { top: 14px; right: 14px; white-space: nowrap; }
+.t360-hint { top: 46%; left: 50%; transform: translate(-50%, -50%); white-space: nowrap; }
+.t360-vbtn { position: absolute; z-index: 3; top: 14px; right: 14px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--red); color: #fff; font-size: 15px; box-shadow: 0 6px 18px rgba(0, 0, 0, .35); }
+.t360-vbtn:hover { background: var(--red-2); }
+.t360-vbtn b { font-weight: 600; } .t360-vbtn span { display: grid; }
+.t360-vbtn[aria-pressed="true"] .off, .t360-vbtn[aria-pressed="false"] .on { display: none; }
+.t360-cap { position: absolute; z-index: 3; top: 68px; left: 50%; transform: translateX(-50%); margin: 0; width: max-content; max-width: min(820px, calc(100% - 28px)); padding: 10px 16px; border-radius: 8px; background: rgba(14, 18, 30, .78); color: #fff; font-size: clamp(15px, 1.15vw, 20px); line-height: 1.5; text-align: center; text-wrap: balance; pointer-events: none; }
+.t360-start .btn { display: grid; grid-template-columns: auto auto; gap: 2px 8px; width: max-content; padding: 10px 24px; } .t360-start small { grid-column: 1 / -1; font-size: 13.5px; font-weight: 400; }
 .t360-msg { left: 50%; top: 50%; transform: translate(-50%, -50%); width: max-content; max-width: 86%; text-align: center; }
 .t360-ctl { position: absolute; z-index: 3; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; border-radius: 10px; background: rgba(14, 18, 30, .76); }
 .t360-ctl button { display: grid; place-items: center; width: 48px; height: 48px; border: 0; background: none; color: #fff; border-radius: 10px; }

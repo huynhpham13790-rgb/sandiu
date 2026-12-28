@@ -1,5 +1,9 @@
 # Nhật ký thay đổi
 
+## [2.13.0] — 2026-12-28
+### Thêm
+- **Giọng thuyết minh trong khung tham quan 360°** (REQ-21): lấy từ video giới thiệu đình, đọc ngay khi bấm "Bắt đầu tham quan", lời hiện chạy theo; có nút dừng, nghe tiếp, nghe lại.
+
 ## [2.12.1] — 2026-12-28
 ### Thay đổi
 - Trang Bản đồ: phần tham quan 360° đình làng lên ngay đầu trang, trước bản đồ; video và phần giới thiệu nằm cạnh khung ảnh. Thêm nút "Xem bản đồ" ở đầu trang.

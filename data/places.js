@@ -70,6 +70,19 @@ SD.tours = {
     ],
     video: { id: "gioi-thieu-dinh-dong-choc", title: "Giới thiệu đình làng Đồng Chốc", src: "media/video/gioi-thieu-dinh-dong-choc.mp4", poster: "media/video/gioi-thieu-dinh-dong-choc.webp",
       w: 854, h: 480, seconds: 50, date: "2026-12-28", author: "Nhóm dự án Soọng Cô Nam Hòa", content: "Video có lời thuyết minh về lịch sử, kiến trúc đình làng Đồng Chốc, xã Nam Hòa." },
+    /* Giọng thuyết minh lấy từ tiếng của video trên; lines = [giây bắt đầu, lời] hiện chạy theo giọng đọc */
+    voice: { src: "media/thuyet-minh-dinh-dong-choc.mp3", seconds: 50, lines: [
+      [0, "Đình làng Đồng Chốc tại xã Nam Hòa, huyện Đồng Hỷ, tỉnh Thái Nguyên."],
+      [4.3, "Đây là nơi thờ thành hoàng làng và các bậc tiền bối,"],
+      [7.9, "những người có công khai phá, xây dựng và bảo vệ làng xóm, non sông, quê hương, đất nước."],
+      [13.6, "Đây còn là nơi tổ chức huấn luyện, bồi dưỡng kiến thức chuyên môn"],
+      [17.2, "cho đội ngũ cán bộ xã, huyện Đồng Hỷ vào những năm 1950."],
+      [23.1, "Đình làng Đồng Chốc được xây dựng từ thế kỷ 18, trước kia có tên gọi là Khuân Phú."],
+      [28.7, "Ngôi đình được xây dựng theo kiến trúc đình chùa, mái lợp ngói vảy, kết cấu bằng gỗ xoan,"],
+      [34.8, "được chia làm ba gian, hai chái, tường xây bằng gạch nung đỏ, nền lát gạch men."],
+      [40.8, "Đình làng Đồng Chốc là nơi giáo dục truyền thống cho thế hệ trẻ"],
+      [44.5, "tiếp tục học tập, phấn đấu, xây dựng quê hương, đất nước ngày càng giàu mạnh, văn minh."]
+    ] },
     scenes: [
       { id: "cong", name: "Cổng đình", home: [62, 6], points: [{ yaw: 87.8, pitch: -8.1, to: "san", label: "Vào sân đình" }] },
       { id: "san", name: "Sân đình", home: [118, 4], points: [

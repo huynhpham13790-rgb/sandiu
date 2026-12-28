@@ -19,6 +19,8 @@ Chủ dự án gửi một tệp HTML 48 MB (4 ảnh toàn cảnh 8704×4352 đ�
 - Video và tour xem miễn phí, không áp dụng nghe thử (ADR-011): đây là phần giới thiệu quê hương, không phải bài hát.
 - Ghim đình đặt theo nhà văn hóa xóm Đồng Chốc trên Google Maps, `status: "minh-hoa"`: chưa tìm được vị trí đình có nguồn.
 
+- Thầy muốn nghe thuyết minh ngay trong khung tham quan (28/12): tách tiếng của video thành MP3, phát khi bấm "Bắt đầu tham quan". Không gắn giọng với từng cảnh, vì lời đọc liền một mạch 50 giây, người xem đi nhanh chậm khác nhau.
+
 ## Hệ quả
 - Repo nặng thêm khoảng 24 MB. Thêm nơi khác: xem `docs/content-guide.md` mục 5b.
 - Máy không có WebGL2 xem ảnh trải phẳng, kéo ngang; đổi cảnh bằng dải ảnh nhỏ.

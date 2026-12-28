@@ -64,5 +64,6 @@ GitHub Actions dựng và đăng). JavaScript phía trình duyệt chỉ **gắn
 | Kiểm thử | `tests/validate-data.mjs`, `tests/unit.mjs`, `tests/check-site.mjs`, `tests/check-docs.mjs`, `tests/e2e.html` | REQ-13, REQ-14 | Xem `docs/testing.md` |
 | Nền bản đồ dự phòng | `scripts/make-basemap.py`, `assets/img/map/` | REQ-06 | Ảnh vẽ từ dữ liệu OSM, nằm dưới nền trực tuyến |
 | Video của nhóm | `media/video/` | REQ-16 | ADR-007: mp4 720p + ảnh bìa webp |
+| Giọng thuyết minh đình | `media/thuyet-minh-dinh-dong-choc.mp3` | REQ-21 | Tách từ tiếng của video giới thiệu |
 | Media tự ghi | `media/` | REQ-02 | Đặt file ghi âm/video có phép của nghệ nhân ở đây |
 | Luật Firebase | `firebase/firestore.rules`, `firebase/firebase.json`, `tests/firebase-rules.mjs` | REQ-18, REQ-19, REQ-20 | Quyền đăng/sửa/xóa bài (ADR-009, ADR-013), lượt mở khóa (ADR-011); firebase.json chỉ dùng cho bộ giả lập |
