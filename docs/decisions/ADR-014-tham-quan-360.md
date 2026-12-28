@@ -13,6 +13,7 @@ Chủ dự án gửi một tệp HTML 48 MB (4 ảnh toàn cảnh 8704×4352 đ�
 ## Quyết định
 - Dữ liệu ở `SD.tours` trong `data/places.js`; địa điểm trên bản đồ trỏ tới bằng trường `tour`.
 - Mỗi cảnh có 3 cỡ: 4096px (0,7–1,5 MB, tải khi bấm), 8192px (1,5–4,4 MB, chỉ màn hình từ 1000px, đủ bộ nhớ, không tiết kiệm dữ liệu) và ảnh nhỏ. Chưa bấm "Bắt đầu tham quan" thì không tải.
+- Phần tham quan đứng ngay sau ảnh đầu trang, trước bản đồ (chủ dự án yêu cầu 28/12: để dưới cùng thì ít người lướt tới). Nút "Xem bản đồ" ở đầu trang cho người chỉ cần bản đồ.
 - Nhãn "đền" trong tệp gốc đổi thành "đình" cho đúng tên nơi này; nút để trống tên đặt là "Sang gian bên".
 - Bảng ghi họ tên, số tiền công đức trong đình được **làm mờ**, vì ảnh gốc phóng to đọc được từng người. Trang có ghi chú điều này.
 - Video và tour xem miễn phí, không áp dụng nghe thử (ADR-011): đây là phần giới thiệu quê hương, không phải bài hát.

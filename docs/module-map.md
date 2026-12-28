@@ -18,7 +18,7 @@ GitHub Actions dựng và đăng). JavaScript phía trình duyệt chỉ **gắn
 | Tài khoản khách | `scripts/pages/account.mjs` | REQ-19 | URL tai-khoan/ (không cho lập chỉ mục) |
 | Từ điển | `scripts/pages/dictionary.mjs` | REQ-04 | URL tu-dien/ — mọi mục từ dựng sẵn (có `id` để liên kết) |
 | Học đối đáp | `scripts/pages/quiz.mjs` | REQ-05 | URL hoc-doi-dap/ |
-| Bản đồ | `scripts/pages/map.mjs` | REQ-06, REQ-21 | URL ban-do/ — bản đồ, rồi phần tham quan 360° đình làng |
+| Bản đồ | `scripts/pages/map.mjs` | REQ-06, REQ-21 | URL ban-do/ — phần tham quan 360° đình làng, rồi bản đồ |
 | Hỏi đáp | `scripts/pages/faq.mjs` | REQ-07, REQ-14 | URL hoi-dap/ — FAQPage cho máy tìm kiếm |
 | Trang khác | `scripts/pages/misc.mjs` | REQ-08, REQ-09, REQ-11 | URL dong-gop/, URL hoc-lieu/, URL nguon/, URL tim-kiem/, URL 404.html |
 | Máy chủ thử | `scripts/serve.mjs` | REQ-12 | Phục vụ `_site/` theo đường dẫn của `siteUrl` |

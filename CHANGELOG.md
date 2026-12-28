@@ -1,5 +1,9 @@
 # Nhật ký thay đổi
 
+## [2.12.1] — 2026-12-28
+### Thay đổi
+- Trang Bản đồ: phần tham quan 360° đình làng lên ngay đầu trang, trước bản đồ; video và phần giới thiệu nằm cạnh khung ảnh. Thêm nút "Xem bản đồ" ở đầu trang.
+
 ## [2.12.0] — 2026-12-28
 ### Thêm
 - **Tham quan 360° đình làng Đồng Chốc** ở trang Bản đồ (REQ-21, ADR-014): đi từ cổng, qua sân, vào trong đình và gian thờ bên; kéo, phóng to, toàn màn hình. Kèm video thuyết minh 50 giây và phần giới thiệu ngôi đình.

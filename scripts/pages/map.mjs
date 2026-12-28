@@ -9,7 +9,7 @@ function tourSection(SD, id, R) {
   return `<section class="band tight cream" id="tham-quan-360"><div class="wrap">
   <div class="sec-head left"><span class="eyebrow">Tham quan 360°</span><h2>${esc(t.title)}</h2>
     <p>Đi quanh đình bằng ảnh toàn cảnh: từ cổng, qua sân, vào trong đình.</p></div>
-  <div class="t360" id="tour" data-tour="${esc(id)}">
+  <div class="t360-cols"><div class="t360" id="tour" data-tour="${esc(id)}">
     <div class="t360-stage">
       <canvas tabindex="0" role="img" aria-label="Ảnh toàn cảnh 360° ${esc(t.title)}. Dùng phím mũi tên để nhìn quanh."></canvas>
       <div class="t360-pins"></div>
@@ -21,12 +21,12 @@ function tourSection(SD, id, R) {
     </div>
     <div class="t360-strip" role="group" aria-label="Các vị trí trong đình">${t.scenes.map((s) => `<button type="button" data-scene="${esc(s.id)}" aria-pressed="false"><img src="${R}assets/img/360/${esc(s.id)}-nho.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><span>${esc(s.name)}</span></button>`).join("")}</div>
   </div>
-  <p class="small muted" style="margin:10px 0 0">Ảnh: ${esc(t.author)}. Bảng ghi tên người công đức trong đình đã được làm mờ.</p>
-  <div class="split t360-info">
-    <div><video class="tv" controls playsinline preload="none" width="${v.w}" height="${v.h}" poster="${R}${esc(v.poster)}" src="${R}${esc(v.src)}" aria-label="${esc(v.title)}"></video>
-      <p class="small muted">${esc(v.title)} · có lời thuyết minh</p></div>
-    <div><h3>Về ngôi đình</h3>${t.intro.map((p) => `<p>${esc(p)}</p>`).join("")}${sourceLine(SD, t.source)}</div>
-  </div>
+  <div class="t360-side">
+    <video class="tv" controls playsinline preload="none" width="${v.w}" height="${v.h}" poster="${R}${esc(v.poster)}" src="${R}${esc(v.src)}" aria-label="${esc(v.title)}"></video>
+    <p class="small muted">Video có lời thuyết minh, ${v.seconds} giây</p>
+    <details open><summary>Về ngôi đình</summary>${t.intro.map((p) => `<p>${esc(p)}</p>`).join("")}${sourceLine(SD, t.source)}
+      <p class="small muted">Ảnh: ${esc(t.author)}. Bảng ghi tên người công đức trong đình đã được làm mờ.</p></details>
+  </div></div>
 </div></section>`;
 }
 
@@ -44,9 +44,11 @@ export default function map(SD) {
   const body = `
 <section class="page-hero${bg ? " has-img" : ""}">${bg ? `<div class="bg">${photo(SD, bg, { rel: R })}</div>` : ""}<div class="wrap">${breadcrumbs(crumbs, R)}<span class="eyebrow" style="color:#f0b39f">Bản đồ số</span><h1>Hành trình Soọng Cô &amp; Vùng chè Nam Hòa</h1>
   <p>Điểm sinh hoạt, truyền dạy Soọng Cô, nhà văn hóa, vùng chè và nơi lưu giữ tư liệu — gợi ý một hành trình trải nghiệm văn hóa Sán Dìu ở Thái Nguyên.</p>
-  ${tours.length ? `<div class="hero-cta"><a class="btn btn-red" href="#tham-quan-360" data-tour-open>${icon("play")} Tham quan đình làng 360°</a></div>` : ""}</div>
+  ${tours.length ? `<div class="hero-cta"><a class="btn btn-red" href="#tham-quan-360" data-tour-open>${icon("play")} Tham quan đình làng 360°</a><a class="btn btn-ghost-light" href="#xem-ban-do">${icon("map")} Xem bản đồ</a></div>` : ""}</div>
   ${bg ? credit(SD.photos[bg]) : ""}</section>
-<section class="band tight"><div class="wrap">
+${tours.map((p) => tourSection(SD, p.tour, R)).join("")}
+<section class="band tight" id="xem-ban-do"><div class="wrap">
+  <div class="sec-head left"><span class="eyebrow">Bản đồ</span><h2>Các điểm trong hành trình</h2></div>
   ${approx ? `<div class="notice warn" style="margin-bottom:16px">${icon("triangle-alert")}<div><p>${approx} điểm có ghim <b>nét đứt</b> là <b>vị trí ước lượng</b> (chưa có tọa độ được kiểm chứng). Chỉ ghim ở cấp xóm và nơi công cộng, không ghim nhà riêng. Bạn biết vị trí chính xác? <a href="${R}dong-gop/">Gửi đóng góp</a>.</p></div></div>` : ""}
   <div class="chips" role="group" aria-label="Lọc loại điểm" style="margin-bottom:16px">${types.filter((t) => places.some((p) => p.type === t.id)).map((t) => `<button type="button" class="chip" data-type="${t.id}" aria-pressed="true"><span style="width:12px;height:12px;border-radius:50%;background:${t.color};display:inline-block"></span>${esc(t.name)}</button>`).join("")}</div>
   <div class="map-layout">
@@ -61,8 +63,7 @@ export default function map(SD) {
     </div>
   </div>
   ${sourceLine(SD, [...new Set(places.flatMap((p) => [].concat(p.source)))])}
-</div></section>
-${tours.map((p) => tourSection(SD, p.tour, R)).join("")}`;
+</div></section>`;
   return [{
     path: "ban-do/", title: "Bản đồ hành trình Soọng Cô & vùng chè Nam Hòa",
     description: `Bản đồ số ${places.length} địa điểm: câu lạc bộ, nơi truyền dạy hát Soọng Cô, nhà văn hóa, vùng chè ở Nam Hòa, Thái Nguyên. Tham quan 360° đình làng Đồng Chốc.`,

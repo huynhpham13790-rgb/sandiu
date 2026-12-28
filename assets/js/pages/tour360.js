@@ -27,6 +27,9 @@
   var stage = $(".t360-stage"), canvas = $("canvas"), pins = $(".t360-pins"), nameEl = $(".t360-name"), hint = $(".t360-hint"), msg = $(".t360-msg"), ctl = $(".t360-ctl"), startBtn = $(".t360-start");
   var cam = { yaw: 0, pitch: 0, fov: 95 }, want = 95, cur = null, job = 0, gl = null, prog, loc = {}, tex = null, frame = 0, flat = null;
 
+  /* Màn hình hẹp: gập phần chữ để tới bản đồ nhanh hơn */
+  var about = document.querySelector(".t360-side details"); if (about && window.innerWidth < 1000) about.open = false;
+
   /* ---------- WebGL ---------- */
   var VS = "#version 300 es\nvoid main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position=vec4(p,0.,1.);}";
   var FS = "#version 300 es\nprecision highp float;uniform sampler2D pano;uniform vec2 size;uniform vec4 cam;out vec4 color;const float PI=3.141592653589793;\n" +

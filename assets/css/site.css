@@ -710,11 +710,12 @@ button { cursor: pointer; }
 
 /* ---------- Tham quan 360° (REQ-21) ---------- */
 .place-360 { justify-self: start; margin: -2px 0 6px; }
-#tham-quan-360 { scroll-margin-top: calc(var(--hdr) - 24px); }
+#tham-quan-360 { scroll-margin-top: calc(12px - clamp(32px, 4vw, 56px)); } /* trừ khoảng trống trên cùng của dải */
 .page-hero .hero-cta { margin-top: 18px; }
 .leaflet-popup-content a.btn-red { color: #fff; }
+#tham-quan-360 .sec-head, #xem-ban-do .sec-head { margin-bottom: 20px; }
 .t360 [hidden] { display: none !important; }
-.t360-stage { position: relative; overflow: hidden; height: clamp(360px, 52vw, 66vh); border-radius: var(--r); background: var(--navy); box-shadow: var(--shadow-lg); isolation: isolate; }
+.t360-stage { position: relative; overflow: hidden; height: clamp(360px, 38vw, 62vh); border-radius: var(--r); background: var(--navy); box-shadow: var(--shadow-lg); isolation: isolate; }
 .t360-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
 .t360-stage canvas:active { cursor: grabbing; }
 .t360-stage canvas:focus-visible { outline-offset: -4px; }
@@ -743,9 +744,13 @@ button { cursor: pointer; }
 .t360-strip button[aria-pressed="true"] { border-color: var(--red); }
 .t360-strip img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 .t360-strip span { display: block; padding: 10px 12px; }
-.t360-info { margin-top: clamp(24px, 3vw, 44px); align-items: start; }
-.t360-info video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; border-radius: var(--r); }
-.t360-info h3 { margin-top: 0; }
+.t360-cols { display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr); gap: clamp(20px, 2.4vw, 44px); align-items: start; }
+@media (max-width: 999px) { .t360-cols { grid-template-columns: minmax(0, 1fr); } }
+.t360-side video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; border-radius: var(--r); }
+.t360-side > p { margin: 8px 0 14px; }
+.t360-side summary { cursor: pointer; font-family: var(--serif); font-size: 22px; font-weight: 700; color: var(--navy); padding: 8px 0; }
+.t360-side details p { margin: 6px 0 10px; font-size: 15.5px; line-height: 1.6; }
+#xem-ban-do { scroll-margin-top: calc(12px - clamp(32px, 4vw, 56px)); }
 @media (max-width: 640px) { .t360-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .t360-stage:fullscreen, .t360-stage.full { height: 100%; border-radius: 0; }
 .t360-stage.full { position: fixed; inset: 0; z-index: 1000; }
