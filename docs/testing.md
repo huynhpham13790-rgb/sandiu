@@ -71,4 +71,4 @@ nên không còn chèn được file thử. Logic thời gian vẫn được ki�
 | Độ rộng 320 → 1920px khi có nút Quản trị | Không tràn; nút menu đủ 44px |
 | TC-M12 trên Firebase thật, 27/12 (chủ dự án tự đăng nhập) | Đạt: thêm bài kèm bản ghi 337 KB, tải lại đủ số byte, câu 3 sáng đúng mốc, sửa tên giữ bản ghi, xóa thì mất cả bản ghi. Người chưa đăng nhập ghi `am` bị chặn (403). Sửa bài viết, video, bài có sẵn mới thử trên bộ giả lập |
 | Mã QR nhóm Zalo (REQ-08) | Ảnh trên web giải ra đúng link của mã gốc; **chưa** quét bằng điện thoại thật |
-| TC-M13 trên máy tính, 28/12 | Đạt: đi 4 cảnh, kéo, toàn màn hình, không có vệt ở chỗ nối ảnh, video phát có tiếng; giả lập máy không có WebGL2 thì hiện ảnh trải phẳng. Khung 390px không tràn; **chưa** thử trên điện thoại thật |
+| TC-M13 trên máy tính, 28/12 | Đạt: đi 4 cảnh, kéo, toàn màn hình, không có vệt ở chỗ nối ảnh, video phát có tiếng; giả lập máy không có WebGL2 thì hiện ảnh trải phẳng. Bản đăng thật: e2e 65/65, cảnh đầu mở sau 0,8 giây. Khung 390px không tràn; **chưa** thử trên điện thoại thật |
