@@ -12,7 +12,7 @@ của người Sán Dìu ở xã Nam Hòa, tỉnh Thái Nguyên. Tối ưu cho �
 | Kho nghệ nhân | Nghệ nhân Nam Hòa theo tư liệu báo chí đã công bố |
 | Từ điển mini Sán Dìu – Việt | Tìm không dấu, ví dụ trong lời hát |
 | Học đối đáp & trò chơi | Đoán nghĩa, nối đối đáp, văn hóa; thi đội trong tiết Giáo dục địa phương |
-| Bản đồ số | Hành trình Soọng Cô & vùng chè Nam Hòa |
+| Bản đồ số | Hành trình Soọng Cô & vùng chè Nam Hòa; tham quan 360° đình làng Đồng Chốc |
 | Hỏi đáp & trợ lý | Trả lời từ dữ liệu có nguồn, không bịa |
 | Góc đóng góp, QR & học liệu in | Google Form; mã QR tới từng trang; tập lời hát, từ điển, phiếu trắc nghiệm, poster |
 

@@ -125,10 +125,15 @@ SD.knowledge = [
     kw: ["chè", "trà", "hái chè", "nương chè", "đồi chè", "vùng chè"],
     a: "Hiện kho dữ liệu chưa có thông tin đã kiểm chứng về nương chè tiêu biểu và bài hát hái chè của Nam Hòa. Bài gần nhất là \"Dâu hiền tiếp khách\" (đun nước pha trà mời khách) và bài hát lao động \"Trai gái mỗi người một việc\". Mời bà con gửi thông tin ở mục Đóng góp.",
     src: ["S5"], link: "lan-dieu/lao-dong/" },
+  { id: "dinh-dong-choc",
+    q: ["Đình làng Đồng Chốc ở đâu, có từ bao giờ?", "Tham quan 360 đình làng Đồng Chốc"],
+    kw: ["đình", "đình làng", "đồng chốc", "khuân phú", "thành hoàng", "tham quan", "360", "ngôi đình"],
+    a: "Đình làng Đồng Chốc ở xã Nam Hòa, có từ thế kỷ 18, trước kia tên là Khuân Phú. Đình thờ thành hoàng làng và các bậc tiền bối có công khai phá, xây dựng, bảo vệ làng xóm; mái lợp ngói vảy, khung gỗ xoan, ba gian hai chái. Bạn có thể đi quanh đình bằng ảnh 360° ở trang Bản đồ.",
+    src: ["S13"], link: "ban-do/#tham-quan-360" },
   { id: "ve-trang-web",
     q: ["Trang web này có những gì?", "Hướng dẫn sử dụng trang web"],
     kw: ["trang web", "website", "hướng dẫn", "sử dụng", "có gì", "chức năng", "dùng thế nào", "giúp"],
-    a: "Trang web gồm: Kho làn điệu (học từng câu với lời 3 lớp: chữ gốc, phiên âm, dịch nghĩa), Thư viện video (hình ảnh, giọng hát thật), Kho nghệ nhân, Từ điển mini Sán Dìu – Việt, Học đối đáp & trò chơi (có chế độ thi đấu theo đội), Bản đồ hành trình, Hỏi đáp, Góc đóng góp, và Học liệu in kèm mã QR. Mọi nội dung đều ghi nguồn.",
+    a: "Trang web gồm: Kho làn điệu (học từng câu với lời 3 lớp: chữ gốc, phiên âm, dịch nghĩa), Thư viện video (hình ảnh, giọng hát thật), Kho nghệ nhân, Từ điển mini Sán Dìu – Việt, Học đối đáp & trò chơi (có chế độ thi đấu theo đội), Bản đồ hành trình (có tham quan 360° đình làng Đồng Chốc), Hỏi đáp, Góc đóng góp, và Học liệu in kèm mã QR. Mọi nội dung đều ghi nguồn.",
     src: [], link: "" }
 ];
 

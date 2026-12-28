@@ -175,4 +175,11 @@ test("REQ-20 chữ lạ trong bài không thành HTML", () => {
 test("REQ-19 quản trị viên không bị khóa gì; đăng xuất thì khóa lại", () => {
   P.state.admin = true; ok(P.owns("hat-bat-ky") && P.dictOpen()); P.state.admin = false; ok(!P.owns("hat-bat-ky") && !P.dictOpen());
 });
+test("REQ-21 tham quan 360°: chiếu hướng nhìn ra khung, vòng qua ±180°, góc nhìn hợp khung dọc", () => {
+  const M = SD.tourMath, cam = { yaw: 170, pitch: 0, fov: 90 };
+  const c = M.project(170, 0, cam, 800, 400); eq(Math.round(c.x), 400); eq(Math.round(c.y), 200);
+  eq(Math.round(M.project(-145, 0, cam, 800, 400).x), 800, "mép phải, qua 180°"); eq(M.project(-10, 0, cam, 800, 400), null, "sau lưng");
+  ok(M.project(170, 10, cam, 800, 400).y < 200, "nhìn lên"); eq(Math.round(M.project(170, 20, { yaw: 170, pitch: 20, fov: 90 }, 800, 400).y), 200, "cúi ngẩng");
+  eq(M.wrap(190), -170); eq(M.wrap(-181), 179); eq(M.fov(95, 1600, 900), 95); ok(M.fov(95, 390, 844) < 60, "điện thoại dọc"); eq(M.fov(5, 800, 400), 30);
+});
 done("unit");

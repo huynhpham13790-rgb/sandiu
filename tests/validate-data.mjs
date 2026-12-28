@@ -92,6 +92,25 @@ test("địa điểm: tọa độ trong vùng Thái Nguyên, loại hợp lệ, 
   }
   for (const id of SD.journey) ok(SD.places.some((p) => p.id === id), "hành trình: " + id);
 });
+test("REQ-21 tham quan 360°: đủ 3 cỡ ảnh, ảnh không kèm siêu dữ liệu máy chụp, điểm đi tới có thật, cảnh nào cũng tới được, có nguồn", () => {
+  ok(SD.places.some((p) => p.tour), "chưa điểm nào có tham quan");
+  for (const p of SD.places) if (p.tour) ok(SD.tours[p.tour], "thiếu tour: " + p.tour);
+  for (const [k, t] of Object.entries(SD.tours)) {
+    ok(SD.places.some((p) => p.tour === k), "tour không gắn địa điểm: " + k);
+    ok(t.title && t.author && t.intro.length && srcOk(t.source) && fs.existsSync(`${ROOT}/${t.poster}`), "thông tin: " + k);
+    const v = t.video; ok(fs.existsSync(`${ROOT}/${v.src}`) && fs.existsSync(`${ROOT}/${v.poster}`) && fs.statSync(`${ROOT}/${v.src}`).size < 25e6, "video: " + k);
+    ok(v.id && v.title && v.content && v.w && v.h && v.seconds > 0 && /^\d{4}-\d{2}-\d{2}$/.test(v.date), "thông tin video: " + k);
+    const ids = t.scenes.map((s) => s.id), seen = new Set([ids[0]]);
+    eq(new Set(ids).size, ids.length, "trùng cảnh: " + k);
+    for (let i = 0; i < ids.length; i++) for (const s of t.scenes) if (seen.has(s.id)) s.points.forEach((q) => seen.add(q.to));
+    eq(seen.size, ids.length, "có cảnh không đi tới được: " + k);
+    for (const s of t.scenes) {
+      for (const f of ["", "-8k", "-nho"]) { const b = fs.readFileSync(`${ROOT}/assets/img/360/${s.id}${f}.webp`); ok(!b.includes("EXIF") && !b.includes("XMP "), "còn siêu dữ liệu: " + s.id + f); }
+      ok(s.name && s.points.length && Math.abs(s.home[0]) <= 180 && Math.abs(s.home[1]) <= 80, "cảnh: " + s.id);
+      for (const q of s.points) ok(ids.includes(q.to) && q.to !== s.id && q.label.trim() && Math.abs(q.yaw) <= 180 && Math.abs(q.pitch) <= 90, "điểm ở " + s.id);
+    }
+  }
+});
 test("kho tri thức: id duy nhất, có câu hỏi mẫu, từ khóa, trả lời; nguồn hợp lệ; link nội bộ", () => {
   const ids = SD.knowledge.map((k) => k.id);
   eq(new Set(ids).size, ids.length, "trùng id");

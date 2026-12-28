@@ -1,5 +1,10 @@
 # Nhật ký thay đổi
 
+## [2.12.0] — 2026-12-28
+### Thêm
+- **Tham quan 360° đình làng Đồng Chốc** ở trang Bản đồ (REQ-21, ADR-014): đi từ cổng, qua sân, vào trong đình và gian thờ bên; kéo, phóng to, toàn màn hình. Kèm video thuyết minh 50 giây và phần giới thiệu ngôi đình.
+- Điểm "Đình làng Đồng Chốc" trên bản đồ (vị trí ước lượng), trong ô tìm nhanh và trợ lý hỏi đáp.
+
 ## [2.11.0] — 2026-12-27
 ### Thêm
 - **Nhóm Zalo "CLB Âm vang Soọng Cô"** (REQ-08): mã QR ở trang chủ, Góc đóng góp, thêm nút mở Zalo khi xem bằng điện thoại; link ở chân mọi trang. Đổi ở `zalo` trong `data/config.js`.

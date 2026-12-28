@@ -707,3 +707,47 @@ button { cursor: pointer; }
 .zalo h2 { margin: 4px 0 10px; } .zalo p { margin: 0 0 12px; }
 @media (max-width: 640px) { .zalo { grid-template-columns: 1fr; gap: 18px; } .zalo-qr { width: 220px; max-width: 100%; margin: 0 auto; } }
 .foot a.foot-zalo { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- Tham quan 360° (REQ-21) ---------- */
+.place-360 { justify-self: start; margin: -2px 0 6px; }
+#tham-quan-360 { scroll-margin-top: calc(var(--hdr) - 24px); }
+.page-hero .hero-cta { margin-top: 18px; }
+.leaflet-popup-content a.btn-red { color: #fff; }
+.t360 [hidden] { display: none !important; }
+.t360-stage { position: relative; overflow: hidden; height: clamp(360px, 52vw, 66vh); border-radius: var(--r); background: var(--navy); box-shadow: var(--shadow-lg); isolation: isolate; }
+.t360-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+.t360-stage canvas:active { cursor: grabbing; }
+.t360-stage canvas:focus-visible { outline-offset: -4px; }
+.t360-flat { position: absolute; inset: 0; overflow-x: auto; }
+.t360-flat img { height: 100%; width: auto; max-width: none; display: block; }
+.t360-start { position: absolute; inset: 0; z-index: 4; padding: 0; border: 0; background: none; display: grid; place-items: center; width: 100%; }
+.t360-start img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.t360-start::after { content: ""; position: absolute; inset: 0; background: rgba(14, 18, 30, .38); }
+.t360-start .btn { position: relative; z-index: 1; font-size: 17px; }
+.t360-start:hover .btn { background: var(--red-2); }
+.t360-name, .t360-hint, .t360-msg { position: absolute; z-index: 3; padding: 8px 14px; border-radius: 8px; background: rgba(14, 18, 30, .76); color: #fff; font-size: 15px; pointer-events: none; }
+.t360-name { top: 14px; left: 14px; font-weight: 600; }
+.t360-hint { top: 14px; right: 14px; white-space: nowrap; }
+.t360-msg { left: 50%; top: 50%; transform: translate(-50%, -50%); width: max-content; max-width: 86%; text-align: center; }
+.t360-ctl { position: absolute; z-index: 3; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; border-radius: 10px; background: rgba(14, 18, 30, .76); }
+.t360-ctl button { display: grid; place-items: center; width: 48px; height: 48px; border: 0; background: none; color: #fff; border-radius: 10px; }
+.t360-ctl button:hover { background: rgba(255, 255, 255, .16); }
+.t360-pins { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+.t360-pin { position: absolute; transform: translate(-50%, -50%); width: 52px; height: 52px; display: grid; place-items: center; padding: 0; border: 3px solid #fff; border-radius: 50%; background: var(--red); color: #fff; pointer-events: auto; box-shadow: 0 6px 18px rgba(0, 0, 0, .45); }
+.t360-pin:hover { background: var(--red-2); }
+.t360-pin .i { width: 24px; height: 24px; transform: rotate(-45deg); }
+.t360-pin span { position: absolute; top: calc(100% + 8px); padding: 4px 10px; border-radius: 6px; background: rgba(14, 18, 30, .82); font-size: 14px; font-weight: 600; white-space: nowrap; }
+.t360-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.t360-strip button { padding: 0; border: 2px solid var(--line); border-radius: var(--r-sm); overflow: hidden; background: #fff; color: var(--navy); font-weight: 600; font-size: 15px; text-align: left; }
+.t360-strip button:hover { border-color: var(--navy); }
+.t360-strip button[aria-pressed="true"] { border-color: var(--red); }
+.t360-strip img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.t360-strip span { display: block; padding: 10px 12px; }
+.t360-info { margin-top: clamp(24px, 3vw, 44px); align-items: start; }
+.t360-info video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; border-radius: var(--r); }
+.t360-info h3 { margin-top: 0; }
+@media (max-width: 640px) { .t360-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.t360-stage:fullscreen, .t360-stage.full { height: 100%; border-radius: 0; }
+.t360-stage.full { position: fixed; inset: 0; z-index: 1000; }
+.t360-stage:fullscreen canvas, .t360-stage.full canvas { touch-action: none; }
+html.t360-lock { overflow: hidden; }

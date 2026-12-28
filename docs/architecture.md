@@ -62,6 +62,9 @@ Mỗi trang: `<title>` riêng (≤ 70 ký tự), mô tả ≤ 160 ký tự, `can
 `sessionStorage` khóa `sd:phien`: phiên đăng nhập, mất khi đóng thẻ (ADR-009); khách chọn "Nhớ trên máy này" thì lưu ở `localStorage` (ADR-011). `sd:ve`: trang quay lại sau khi đăng nhập.
 Firestore giữ tên hiển thị, tên đăng nhập, lịch sử nạp của khách.
 
+## Tham quan 360°
+`tour360.js` vẽ ảnh toàn cảnh 2:1 bằng một shader WebGL2, chỉ vẽ lại khi góc nhìn đổi. Tải ảnh 4096px trước, màn hình lớn mới tải thêm 8192px (ADR-014).
+
 ## Phụ thuộc bên ngoài lúc chạy
 Font Playfair Display + Be Vietnam Pro (Google Fonts, có font dự phòng), ô bản đồ OpenStreetMap, ảnh thu nhỏ và trình phát YouTube
 (chỉ khi bấm). Mục Bài viết đọc từ Firestore (ADR-009). Mất mạng thì nội dung chữ vẫn đọc được.

@@ -85,3 +85,10 @@
 - Link trong mã QR (`zaloapp.com/qr/g/…`) trên điện thoại gọi mở ứng dụng Zalo, trên máy tính lại ra trang chủ Zalo; dạng `zalo.me/g/…` với cùng mã thì đòi đăng nhập. Vì vậy máy tính chỉ hiện mã để quét, nút chỉ hiện khi thiết bị cảm ứng (`pointer`), không xét theo độ rộng.
 - Chỉ cắt phần mã QR, bỏ ảnh đại diện nhóm vì có mặt học sinh. Ảnh gốc nhiễu JPEG nên kéo tương phản về 16 mức xám: 210 KB còn 35 KB, vẫn giải ra đúng link.
 - e2e: phải bấm chuột vào trang **ngay sau khi mở**, chậm vài giây thì Chrome chặn phát tiếng và các ca trình phát lỗi giả.
+
+## 2026-12-28 — Tham quan 360° (v2.12.0)
+- Tệp gốc là HTML tự đóng gói: ảnh và `project.json` nằm trong một ZIP mã hóa base64 ở thẻ `#tour-data`. Tách bằng Python, không chạy mã trong tệp.
+- Lấy mẫu ảnh ở chỗ nối ±180° bị một vệt dọc vì đạo hàm của tọa độ nhảy vọt: trừ phần nguyên rồi dùng `textureGrad`.
+- Điện thoại cầm dọc: giữ góc ngang 95° thì góc dọc quá rộng, hình méo; giới hạn góc dọc 100°.
+- `touch-action: pan-y` để vuốt dọc vẫn cuộn trang; vào toàn màn hình mới nhận cả hai chiều. iPhone không cho phần tử thường vào toàn màn hình nên phủ bằng CSS.
+- Tọa độ GPS trong ảnh trống (NaN) nên không lấy được vị trí đình từ ảnh.

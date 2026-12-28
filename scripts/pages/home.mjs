@@ -15,7 +15,7 @@ export default function home(SD) {
   const cards = [
     { href: "lan-dieu/", tag: `${SD.songs.length} bài có lời`, title: "Kho làn điệu", desc: "Lời Soọng Cô song song 3 lớp: chữ gốc – phiên âm – dịch nghĩa, chạy theo nhịp hát; học từng câu.", link: "Khám phá kho làn điệu", photo: pick(SD, ["book", "costume", "people"]), lyric: true, ic: "list-music", color: "" },
     { href: "ghi-am/", tag: realVideos ? `${realVideos} video thật` : "Giọng hát thật", title: "Thư viện video", desc: "Video nhóm dự án quay cùng nghệ nhân, và các bản ghi Soọng Cô của đài, báo, cộng đồng.", link: "Xem video", photo: pick(SD, ["performance", "people", "festival"]), video: true, ic: "video", color: "red" },
-    { href: "ban-do/", tag: `${SD.places.length} địa điểm`, title: "Bản đồ hành trình", desc: "Hành trình Soọng Cô & vùng chè Nam Hòa: điểm sinh hoạt, truyền dạy, nương chè, bảo tàng.", link: "Xem bản đồ số", photo: pick(SD, ["tea", "landscape"]), ic: "map", color: "" }
+    { href: "ban-do/", tag: `${SD.places.length} địa điểm`, title: "Bản đồ hành trình", desc: "Hành trình Soọng Cô & vùng chè Nam Hòa: điểm sinh hoạt, truyền dạy, bảo tàng. Tham quan 360° đình làng Đồng Chốc.", link: "Xem bản đồ số", photo: pick(SD, ["tea", "landscape"]), ic: "map", color: "" }
   ];
   const small = [
     ["hoc-doi-dap/", "gamepad-2", "Học hát đối đáp", "Đoán nghĩa, nối câu xướng – đáp, thi đấu theo đội trong tiết học."],

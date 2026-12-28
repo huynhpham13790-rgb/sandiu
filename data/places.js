@@ -35,6 +35,11 @@ SD.places = [
     lat: 21.6035, lng: 105.9060, status: "minh-hoa", source: "S1",
     desc: "Nghệ nhân Vi Thị Tranh mở lớp truyền dạy cho các cháu, dịch một số bài hát cổ ra tiếng phổ thông để các cháu hiểu.",
     songs: [] },
+  { id: "dinh-dong-choc", name: "Đình làng Đồng Chốc — tham quan 360°", type: "tham-quan",
+    lat: 21.6159, lng: 105.9249, status: "minh-hoa", source: "S13",
+    photo: "dinh-wide", tour: "dinh-dong-choc",
+    desc: "Đình có từ thế kỷ 18, trước kia tên là Khuân Phú; thờ thành hoàng làng và các bậc tiền bối có công khai phá, xây dựng, bảo vệ làng xóm. Ghim đặt theo nhà văn hóa xóm Đồng Chốc, chưa phải đúng vị trí đình.",
+    songs: [] },
   { id: "bao-tang", name: "Bảo tàng Văn hóa các dân tộc Việt Nam", type: "tham-quan",
     lat: 21.5972260, lng: 105.8386288, status: "nguon-cong-bo", source: "S9",
     photo: "museum",
@@ -47,7 +52,35 @@ SD.places = [
 ];
 
 /* Thứ tự gợi ý cho "Hành trình trải nghiệm" (vẽ đường nét đứt nối các điểm) */
-SD.journey = ["bao-tang", "trung-tam-xa", "xom-bo-suoi", "xom-chi-son", "xom-na-quan"];
+SD.journey = ["bao-tang", "trung-tam-xa", "xom-bo-suoi", "xom-chi-son", "dinh-dong-choc", "xom-na-quan"];
+
+/* REQ-21, ADR-014 — Tham quan 360°. Khóa = id của điểm trên bản đồ (điểm đó ghi tour: "<khóa>").
+ * scenes: ảnh toàn cảnh 2:1 trong assets/img/360/<id>.webp (4096px), <id>-8k.webp (8192px), <id>-nho.webp (ảnh nhỏ).
+ * home = góc nhìn lúc mới vào [ngang, dọc]; points = nút đi sang cảnh khác: yaw/pitch (độ, 0 = giữa ảnh, phải/lên là dương), to = id cảnh. */
+SD.tours = {
+  "dinh-dong-choc": {
+    title: "Đình làng Đồng Chốc",
+    author: "Nhóm dự án Soọng Cô Nam Hòa",
+    source: "S13",
+    poster: "assets/img/360/bia.webp",
+    intro: [
+      "Đình làng Đồng Chốc ở xã Nam Hòa thờ thành hoàng làng và các bậc tiền bối có công khai phá, xây dựng, bảo vệ làng xóm. Đình có từ thế kỷ 18, trước kia tên là Khuân Phú.",
+      "Đình dựng theo kiểu đình chùa: mái lợp ngói vảy, khung gỗ xoan, ba gian hai chái, tường gạch nung đỏ, nền lát gạch men.",
+      "Khoảng năm 1950, đình từng là nơi huấn luyện, bồi dưỡng kiến thức chuyên môn cho cán bộ xã và huyện Đồng Hỷ. Ngày nay đây là nơi giáo dục truyền thống cho thế hệ trẻ."
+    ],
+    video: { id: "gioi-thieu-dinh-dong-choc", title: "Giới thiệu đình làng Đồng Chốc", src: "media/video/gioi-thieu-dinh-dong-choc.mp4", poster: "media/video/gioi-thieu-dinh-dong-choc.webp",
+      w: 854, h: 480, seconds: 50, date: "2026-12-28", author: "Nhóm dự án Soọng Cô Nam Hòa", content: "Video có lời thuyết minh về lịch sử, kiến trúc đình làng Đồng Chốc, xã Nam Hòa." },
+    scenes: [
+      { id: "cong", name: "Cổng đình", home: [62, 6], points: [{ yaw: 87.8, pitch: -8.1, to: "san", label: "Vào sân đình" }] },
+      { id: "san", name: "Sân đình", home: [118, 4], points: [
+        { yaw: -143, pitch: -6.8, to: "cong", label: "Về cổng" },
+        { yaw: 126.6, pitch: -4.3, to: "trong-dinh", label: "Vào trong đình" },
+        { yaw: 53.6, pitch: -7.3, to: "gian-ben", label: "Sang gian bên" }] },
+      { id: "trong-dinh", name: "Trong đình", home: [0, 6], points: [{ yaw: 178.6, pitch: -14.2, to: "san", label: "Ra ngoài" }] },
+      { id: "gian-ben", name: "Gian thờ bên", home: [0, 4], points: [{ yaw: 178.2, pitch: -19.1, to: "san", label: "Ra ngoài" }] }
+    ]
+  }
+};
 
 /* Loại điểm chưa có dữ liệu → hiện lời mời đóng góp */
 SD.placeGaps = [

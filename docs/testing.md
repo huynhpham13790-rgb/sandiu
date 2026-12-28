@@ -4,11 +4,11 @@
 | Lệnh | Nội dung |
 |---|---|
 | `npm test` | Dựng `_site/` rồi chạy 4 bộ Node bên dưới (không cần cài gói) — GitHub Actions chạy lệnh này trước mỗi lần đăng |
-| `node tests/validate-data.mjs` | Hợp đồng dữ liệu (`docs/contracts/data.md`), gồm nghệ nhân (REQ-17), video và ảnh (REQ-16), link Google Form (REQ-08), chữ gốc phục dựng (ADR-006), video – ảnh của nhóm (ADR-007), nhóm Zalo (REQ-08), nền bản đồ dự phòng (REQ-06) — 21 ca |
-| `node tests/unit.mjs` | Hàm thuần: bỏ dấu, thời gian lời, từ điển, sinh câu hỏi, chấm điểm, trợ lý, link Form, đọc và gói lời bài hát (REQ-20) — 62 ca |
+| `node tests/validate-data.mjs` | Hợp đồng dữ liệu (`docs/contracts/data.md`), gồm nghệ nhân (REQ-17), video và ảnh (REQ-16), link Google Form (REQ-08), chữ gốc phục dựng (ADR-006), video – ảnh của nhóm (ADR-007), nhóm Zalo (REQ-08), nền bản đồ dự phòng (REQ-06), tham quan 360° (REQ-21) — 22 ca |
+| `node tests/unit.mjs` | Hàm thuần: bỏ dấu, thời gian lời, từ điển, sinh câu hỏi, chấm điểm, trợ lý, link Form, đọc và gói lời bài hát (REQ-20), phép chiếu ảnh 360° (REQ-21) — 63 ca |
 | `node tests/check-site.mjs` | **Trang đã dựng (REQ-14 SEO):** title/description đúng độ dài và không trùng, canonical, Open Graph, đúng 1 `<h1>`, JSON-LD hợp lệ, sitemap đầy đủ, mọi liên kết nội bộ tương đối và tồn tại, không emoji, `<img>` đủ alt/kích thước, không nạp sẵn iframe YouTube — 11 ca |
 | `node tests/check-docs.mjs` | Tài liệu khớp code: mỗi REQ có code + test + dòng RTM; đường dẫn trong module-map/RTM tồn tại |
-| Mở `<web>/tests/e2e.html` | **Đầu-cuối trên trình duyệt**: mở lần lượt từng trang trong khung 390px rồi 1440px, 2560px — 61 ca; kết quả ở `window.E2E_RESULT` |
+| Mở `<web>/tests/e2e.html` | **Đầu-cuối trên trình duyệt**: mở lần lượt từng trang trong khung 390px rồi 1440px, 2560px — 65 ca; kết quả ở `window.E2E_RESULT` |
 
 Chạy e2e tại máy: `npm start` rồi mở `http://localhost:8080/tests/e2e.html`.
 
@@ -28,7 +28,8 @@ REQ-03 bảng 3 cột, thanh phát cố định, phát → tô sáng câu chạy
 REQ-17 kho nghệ nhân có nguồn · REQ-04 tìm không dấu, lọc nhóm 7 mục, trạng thái trống · REQ-05 4 chế độ, chọn đáp án tô đúng, thi đội ·
 REQ-06 ghim đủ, bấm danh sách mở chú thích, cảnh báo vị trí ước lượng · REQ-08 biểu mẫu/hướng dẫn · REQ-09 QR, đổi đích, 4 học liệu in ·
 REQ-11 bảng tình trạng + nguồn ·
-REQ-19 nghe thử dừng ở 15 giây (phát, tua, bấm câu), video của nhóm khóa còn YouTube không, lời 2 câu đầu, từ điển 10 từ, đăng ký, mã chuyển khoản, admin duyệt hai lần bấm · không có lỗi JavaScript.
+REQ-19 nghe thử dừng ở 15 giây (phát, tua, bấm câu), video của nhóm khóa còn YouTube không, lời 2 câu đầu, từ điển 10 từ, đăng ký, mã chuyển khoản, admin duyệt hai lần bấm ·
+REQ-21 chưa bấm không tải ảnh toàn cảnh, đi hết 4 cảnh, xoay, phóng to, phím mũi tên, video đình không khóa · không có lỗi JavaScript.
 
 **Đã bỏ so với bản 1.0:** ca "đồng bộ theo mốc t của file âm thanh thật (WAV tạo tại chỗ)" — trang bài hát v2 đọc bản ghi từ dữ liệu dựng sẵn
 nên không còn chèn được file thử. Logic thời gian vẫn được kiểm thử đơn vị (`SD.playerTiming`); phát bản ghi thật kiểm tra tay (TC-M03) khi có bài có `media`.
@@ -48,13 +49,14 @@ nên không còn chèn được file thử. Logic thời gian vẫn được ki�
 | TC-M10 | REQ-16 | Bấm phát 3 video của nhóm và 3 video YouTube ở Thư viện video | Video phát được; chú thích ảnh ghi đúng tác giả, giấy phép |
 | TC-M11 | REQ-19 | Đăng ký, tạo mã, quét bằng ứng dụng ngân hàng thật (không cần chuyển) | Hiện đúng người nhận, số tiền, nội dung |
 | TC-M12 | REQ-20 | Trên Firebase thật: thêm một bài hát có bản ghi, sửa tên, xóa | Bài hiện, nghe được, tên đổi, xóa xong thì mất cả bản ghi |
+| TC-M13 | REQ-21 | Trang Bản đồ: bấm nút tham quan, kéo ảnh, đi hết 4 cảnh, toàn màn hình; làm trên máy tính và điện thoại thật | Ảnh nét, nút đi đúng chỗ; trên điện thoại vuốt dọc vẫn cuộn trang |
 
-## Kết quả lần chạy gần nhất (2026-12-27, v2.11.0, Chrome trên Linux; các dòng TC-M là từ bản trước)
+## Kết quả lần chạy gần nhất (2026-12-28, v2.12.0, Chrome trên Linux; các dòng TC-M là từ bản trước)
 | Bộ | Kết quả |
 |---|---|
-| `npm test` | dựng 32 trang; 21 + 62 + 11 + 25 ca — đạt hết |
+| `npm test` | dựng 32 trang; 22 + 63 + 11 + 26 ca — đạt hết |
 | Chặn máy chủ nền bản đồ (OSM, CARTO) | 0 ô nền tải được, bản đồ vẫn hiện nhờ nền dự phòng |
-| `tests/e2e.html` tại máy | 61/61 đạt (thẻ phải luôn hiển thị; thẻ ra nền thì ca REQ-03 trình phát có thể lỗi vì Chrome dừng khung hình); bản đăng thật v2.5.0: 43/43 |
+| `tests/e2e.html` tại máy | 65/65 đạt (thẻ phải luôn hiển thị; thẻ ra nền thì ca REQ-03 trình phát có thể lỗi vì Chrome dừng khung hình); bản đăng thật v2.5.0: 43/43 |
 | Đăng bài thật có ảnh + video, xem như khách, xóa (Firebase thật) | Đạt; bài và ảnh đều mất sau khi xóa |
 | Đo tràn ngang trang chủ ở 1280 → 2560px (11 độ rộng) | Không tràn |
 | TC-M01, TC-M02, TC-M09 (xem bằng mắt 390px, ~1500px, 2493px) | Đạt |
@@ -69,3 +71,4 @@ nên không còn chèn được file thử. Logic thời gian vẫn được ki�
 | Độ rộng 320 → 1920px khi có nút Quản trị | Không tràn; nút menu đủ 44px |
 | TC-M12 trên Firebase thật, 27/12 (chủ dự án tự đăng nhập) | Đạt: thêm bài kèm bản ghi 337 KB, tải lại đủ số byte, câu 3 sáng đúng mốc, sửa tên giữ bản ghi, xóa thì mất cả bản ghi. Người chưa đăng nhập ghi `am` bị chặn (403). Sửa bài viết, video, bài có sẵn mới thử trên bộ giả lập |
 | Mã QR nhóm Zalo (REQ-08) | Ảnh trên web giải ra đúng link của mã gốc; **chưa** quét bằng điện thoại thật |
+| TC-M13 trên máy tính, 28/12 | Đạt: đi 4 cảnh, kéo, toàn màn hình, không có vệt ở chỗ nối ảnh, video phát có tiếng; giả lập máy không có WebGL2 thì hiện ảnh trải phẳng. Khung 390px không tràn; **chưa** thử trên điện thoại thật |

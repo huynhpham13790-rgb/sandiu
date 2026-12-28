@@ -19,6 +19,7 @@
       '<span class="badge" style="background:' + t.color + ';color:#fff">' + U.esc(t.name) + "</span> " +
       (isApprox(p) ? '<span class="badge warn">Vị trí ước lượng</span>' : "") +
       '<p style="margin:6px 0">' + U.esc(p.desc) + "</p>" +
+      (p.tour ? '<p><a class="btn btn-red btn-sm" href="#tham-quan-360" data-tour-open>' + I("play") + " Tham quan 360°</a></p>" : "") +
       (songs.length ? "<p>" + songs.map(function (s) { return '<a href="' + ROOT + "bai-hat/" + s.id + '/">' + I("music") + " " + U.esc(s.title) + "</a>"; }).join(", ") + "</p>" : "") +
       (isApprox(p) ? '<p class="small muted">Tọa độ chưa kiểm chứng — điểm đặt gần đúng để minh họa hành trình.</p>'
         : '<a href="https://www.google.com/maps/dir/?api=1&destination=' + p.lat + "," + p.lng + '" target="_blank" rel="noopener">' + I("navigation") + " Chỉ đường (Google Maps)</a>") +
@@ -31,6 +32,7 @@
   }
   var places = SD.places || [], types = SD.placeTypes || [];
   var map = L.map(el, { scrollWheelZoom: false }).setView([SD.mapCenter.lat, SD.mapCenter.lng], SD.mapCenter.zoom);
+  if (window.innerWidth < 640) map.zoomControl.setPosition("bottomleft"); /* khung hẹp: nút +/- không đè lên tiêu đề chú thích */
   var OSM = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
   /* Lớp 1: ảnh nền lưu trong web — hiện ngay, không phụ thuộc máy chủ ngoài */
   if (SD.basemap) {
@@ -73,7 +75,7 @@
       var id = b.getAttribute("data-type"), on = b.getAttribute("aria-pressed") !== "true";
       b.setAttribute("aria-pressed", String(on));
       if (on) groups[id].addTo(map); else map.removeLayer(groups[id]);
-      U.$$('.place[data-ptype="' + id + '"]').forEach(function (x) { x.hidden = !on; });
+      U.$$('#place-list [data-ptype="' + id + '"]').forEach(function (x) { x.hidden = !on; });
     });
   });
   var list = document.getElementById("place-list");

@@ -247,6 +247,29 @@
       });
       await t("REQ-06 điểm vị trí ước lượng có cảnh báo trên trang", function () { ok(/ước lượng|minh họa/i.test(D.body.textContent), "cảnh báo"); });
 
+      /* ---------- Tham quan 360° ---------- */
+      sec("Tham quan 360° (REQ-21)");
+      var pano = function () { return W.performance.getEntriesByType("resource").filter(function (r) { return /img\/360\/(cong|san|trong-dinh|gian-ben)(-8k)?\.webp/.test(r.name); }).length; };
+      var pixels = function () { var T = W.SD.currentTour; T.draw(); var g = T.gl(), a = new Uint8Array(4), seen = {}; for (var i = 1; i < 6; i++) for (var j = 1; j < 6; j++) { g.readPixels(g.drawingBufferWidth * i / 6 | 0, g.drawingBufferHeight * j / 6 | 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, a); seen[a.join()] = 1; } return Object.keys(seen).length; };
+      await open("ban-do/", "#tour .t360-start");
+      await t("REQ-21 chưa bấm thì không tải ảnh toàn cảnh; bấm ở danh sách địa điểm → vào cảnh cổng đình, ảnh vẽ ra thật", async function () {
+        eq(pano(), 0, "tải sớm"); click($("#place-list [data-tour-open]"));
+        await until(function () { return $("#tour").dataset.ready === "cong"; }, 15000, "cảnh đầu");
+        ok(pixels() > 8, "khung trống"); ok(!vis(".t360-start"), "ảnh bìa còn che"); eq($(".t360-name").textContent, "Cổng đình");
+      });
+      await t("REQ-21 đi hết 4 cảnh bằng nút trong ảnh rồi quay ra", async function () {
+        for (var id of ["san", "trong-dinh", "san", "gian-ben", "san", "cong"]) { var b = $('.t360-pin[data-to="' + id + '"]'); ok(b, "nút sang " + id); click(b); await until(function () { return $("#tour").dataset.ready === id; }, 15000, id); ok(pixels() > 8, "khung trống: " + id); eq($('[data-scene="' + id + '"]').getAttribute("aria-pressed"), "true", "dải ảnh nhỏ"); }
+      });
+      await t("REQ-21 xoay, phóng to, phím mũi tên; nút ngoài khung thì ẩn; không tràn ngang", async function () {
+        var c = W.SD.currentTour.cam, y0 = c.yaw; click($('[data-act="right"]')); eq(Math.round(c.yaw - y0), 30, "xoay phải");
+        var f0 = c.fov; click($('[data-act="in"]')); W.SD.currentTour.draw(); ok(c.fov < f0, "phóng to");
+        $(".t360 canvas").dispatchEvent(new W.KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true })); eq(Math.round(c.yaw - y0), 20, "phím trái");
+        c.yaw = y0 + 180; W.SD.currentTour.draw(); ok(!vis(".t360-pin"), "nút sau lưng còn hiện"); noOverflow("tham quan 360");
+      });
+      await t("REQ-21 video giới thiệu đình không bị khóa nghe thử; ảnh bìa có thật", async function () {
+        var v = $(".t360-info video"); ok(!v.hasAttribute("data-item"), "bị khóa"); v.preload = "metadata"; await until(function () { return v.duration > 45; }, 10000, "thời lượng");
+      });
+
       /* ---------- Hỏi đáp, đóng góp, QR, nguồn ---------- */
       sec("Hỏi đáp, đóng góp, QR, nguồn (REQ-07, REQ-08, REQ-09, REQ-11)");
       await open("hoi-dap/", "details");

@@ -73,6 +73,12 @@ SD.sources = {
     publisher: "Báo và Phát thanh, Truyền hình Thái Nguyên",
     date: "11/2023",
     url: "https://baothainguyen.vn/kinh-te/202311/nam-hoa-khai-thac-loi-the-tu-nong-nghiep-23c1ba6/"
+  },
+  S13: {
+    title: "Lời thuyết minh trong video giới thiệu đình làng Đồng Chốc",
+    publisher: "Nhóm dự án Soọng Cô Nam Hòa",
+    date: "12/2026",
+    url: "https://vanhoasoongco.github.io/ban-do/#tham-quan-360"
   }
 };
 

@@ -18,7 +18,7 @@ GitHub Actions dựng và đăng). JavaScript phía trình duyệt chỉ **gắn
 | Tài khoản khách | `scripts/pages/account.mjs` | REQ-19 | URL tai-khoan/ (không cho lập chỉ mục) |
 | Từ điển | `scripts/pages/dictionary.mjs` | REQ-04 | URL tu-dien/ — mọi mục từ dựng sẵn (có `id` để liên kết) |
 | Học đối đáp | `scripts/pages/quiz.mjs` | REQ-05 | URL hoc-doi-dap/ |
-| Bản đồ | `scripts/pages/map.mjs` | REQ-06 | URL ban-do/ |
+| Bản đồ | `scripts/pages/map.mjs` | REQ-06, REQ-21 | URL ban-do/ — bản đồ, rồi phần tham quan 360° đình làng |
 | Hỏi đáp | `scripts/pages/faq.mjs` | REQ-07, REQ-14 | URL hoi-dap/ — FAQPage cho máy tìm kiếm |
 | Trang khác | `scripts/pages/misc.mjs` | REQ-08, REQ-09, REQ-11 | URL dong-gop/, URL hoc-lieu/, URL nguon/, URL tim-kiem/, URL 404.html |
 | Máy chủ thử | `scripts/serve.mjs` | REQ-12 | Phục vụ `_site/` theo đường dẫn của `siteUrl` |
@@ -38,6 +38,7 @@ GitHub Actions dựng và đăng). JavaScript phía trình duyệt chỉ **gắn
 | Từ điển | `assets/js/pages/dictionary.js` | REQ-04 | `SD.dict` |
 | Trò chơi | `assets/js/pages/quiz.js` | REQ-05 | `SD.quizGen`, `SD.quizUI` |
 | Bản đồ | `assets/js/pages/map.js` | REQ-06 | Leaflet |
+| Tham quan 360° | `assets/js/pages/tour360.js` | REQ-21 | `SD.tourMath` (hàm thuần), `SD.currentTour`; WebGL2, chỉ tải ảnh khi bấm |
 | Trợ lý AI mini | `assets/js/assistant.js` | REQ-07 | `SD.assistant` — tải kho tri thức khi mở lần đầu |
 | Đóng góp | `assets/js/pages/contribute.js` | REQ-08 | `SD.formLink` |
 | QR & học liệu | `assets/js/pages/resources.js`, `print.html` | REQ-09 | `SD.qr` |
@@ -58,6 +59,7 @@ GitHub Actions dựng và đăng). JavaScript phía trình duyệt chỉ **gắn
 | Mã QR nhận tiền | `assets/img/nap-tien/` | REQ-19 | Ảnh chủ dự án gửi (ADR-011) |
 | Ảnh nghệ nhân | `assets/img/artisans/` | REQ-17 | WebP vuông 360px, ghi nguồn trong `data/artisans.js` (ADR-010) |
 | Ảnh thật | `assets/img/photos/` | REQ-16 | WebP, ghi công trong `data/media.js` (ADR-005) |
+| Ảnh toàn cảnh 360° | `assets/img/360/` | REQ-21 | 3 cỡ mỗi cảnh (ADR-014); dữ liệu cảnh ở `data/places.js` |
 | Thư viện | `assets/vendor/leaflet/`, `assets/vendor/qrcode/`, `assets/vendor/lucide/` | REQ-06, REQ-09, REQ-15 | Leaflet 1.9.4 (BSD-2), qrcode-generator 2.0.4 (MIT), Lucide (ISC) |
 | Kiểm thử | `tests/validate-data.mjs`, `tests/unit.mjs`, `tests/check-site.mjs`, `tests/check-docs.mjs`, `tests/e2e.html` | REQ-13, REQ-14 | Xem `docs/testing.md` |
 | Nền bản đồ dự phòng | `scripts/make-basemap.py`, `assets/img/map/` | REQ-06 | Ảnh vẽ từ dữ liệu OSM, nằm dưới nền trực tuyến |

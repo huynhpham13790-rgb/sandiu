@@ -64,6 +64,7 @@ for (const e of SD.dictionary) idx.push({ t: e.word, u: `tu-dien/#tu-${encodeURI
 for (const a of SD.artisans || []) idx.push({ t: a.name, u: `nghe-nhan/#${a.id}`, k: "Nghệ nhân", d: a.role });
 for (const v of SD.teamVideos || []) idx.push({ t: v.title, u: `ghi-am/#v-${v.id}`, k: "Video", d: v.content });
 for (const v of SD.videos || []) idx.push({ t: v.title, u: `ghi-am/#v-${v.id}`, k: "Video", d: v.region });
+for (const p of SD.places) if (p.tour) idx.push({ t: SD.tours[p.tour].title, u: "ban-do/#tham-quan-360", k: "Tham quan 360°", d: SD.tours[p.tour].intro[0] });
 for (const k of SD.knowledge) idx.push({ t: k.q[0], u: `hoi-dap/#${k.id}`, k: "Hỏi đáp", d: k.a.slice(0, 110), x: k.kw.join(" ") });
 fs.writeFileSync(path.join(OUT, "assets/js/search-index.js"), "/* Sinh tự động — scripts/build.mjs */\nwindow.SD=window.SD||{};SD.searchIndex=" + JSON.stringify(idx) + ";\n");
 
