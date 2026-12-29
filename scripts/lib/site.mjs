@@ -194,6 +194,7 @@ ${page.body}
 </main>
 <footer class="site-footer">
   <div class="brocade" aria-hidden="true"></div>
+  <div class="wrap">${counters(SD)}</div>
   <div class="wrap foot">
     <div class="foot-brand">${LOGO}<div><strong>${esc(cfg.brandName)}</strong><p>${esc(cfg.tagline)}.</p>${cfg.author ? `<p>Thực hiện: ${esc(cfg.author)}</p>` : ""}${cfg.zalo && cfg.zalo.link ? `<a class="foot-zalo" href="${R}dong-gop/#nhom-zalo">${icon("users")} Vào nhóm Zalo</a>` : ""}</div></div>
     <div><h2>Khám phá</h2>${NAV.slice(1).map((n) => `<a href="${R}${n.path}">${esc(n.label)}</a>`).join("")}</div>
@@ -219,4 +220,15 @@ ${scripts.map((s) => `<script src="${R}${s}" defer></script>`).join("\n")}
 </body>
 </html>
 `;
+}
+
+/* REQ-22: lượt truy cập, lượt tải về ở trang chủ và chân trang (ADR-015) */
+export function counters(SD) {
+  const d = SD.config.demoStats;
+  if (!d || !d.enabled) return "";
+  const now = Date.now();
+  const v = SD.util.demoCount(d.visits, now).toLocaleString("vi-VN");
+  const dl = SD.util.demoCount(d.downloads, now).toLocaleString("vi-VN");
+  return `<div class="counters" data-visits="${esc(JSON.stringify(d.visits))}" data-downloads="${esc(JSON.stringify(d.downloads))}">
+    <span>${icon("users")}<b data-n="visits">${v}</b> lượt truy cập</span><span>${icon("download")}<b data-n="downloads">${dl}</b> lượt tải về</span></div>`;
 }

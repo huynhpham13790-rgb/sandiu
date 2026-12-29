@@ -39,6 +39,7 @@ GitHub Actions dựng và đăng). JavaScript phía trình duyệt chỉ **gắn
 | Trò chơi | `assets/js/pages/quiz.js` | REQ-05 | `SD.quizGen`, `SD.quizUI` |
 | Bản đồ | `assets/js/pages/map.js` | REQ-06 | Leaflet |
 | Tham quan 360° | `assets/js/pages/tour360.js` | REQ-21 | `SD.tourMath` (hàm thuần), `SD.currentTour`; WebGL2, chỉ tải ảnh khi bấm |
+| Dải lượt truy cập, tải về | `assets/js/core.js`, `assets/js/app.js`, `scripts/lib/site.mjs` | REQ-22 | `U.demoCount`, `counters()`; bật/tắt và mốc khởi điểm ở `data/config.js` (ADR-015) |
 | Trợ lý AI mini | `assets/js/assistant.js` | REQ-07 | `SD.assistant` — tải kho tri thức khi mở lần đầu |
 | Đóng góp | `assets/js/pages/contribute.js` | REQ-08 | `SD.formLink` |
 | QR & học liệu | `assets/js/pages/resources.js`, `print.html` | REQ-09 | `SD.qr` |

@@ -67,6 +67,13 @@
         eq($$("h1").length, 1, "số H1"); ok(vis(".hero"), "hero"); ok($$(".stat").length >= 4, "số liệu");
         ok($$(".pcard").length >= 3, "thẻ chức năng"); ok($('.hero a[href="lan-dieu/"]'), "nút Nghe làn điệu");
       });
+      await t("REQ-22 dải lượt truy cập, lượt tải về: hiện sẵn ở trang chủ và chân trang, số từ 1.000 trở lên", function () {
+        ok(vis(".counters"), "dải số không hiện"); eq($$(".counters").length, 2, "trang chủ và chân trang");
+        var num = function (sel) { return +$(sel).textContent.replace(/\D/g, ""); };
+        ok(num('.counters [data-n="visits"]') >= 1000, "lượt truy cập");
+        ok(num('.counters [data-n="downloads"]') >= 1000, "lượt tải về");
+        noOverflow("dải số");
+      });
       await t("REQ-10 điện thoại 390px: không tràn ngang, có thanh điều hướng dưới", function () { noOverflow("trang chủ"); ok(vis(".bottomnav"), "thanh dưới"); });
       await t("REQ-15 biểu tượng là SVG (Lucide), không có emoji trong nội dung", function () {
         ok($$("svg.i").length > 10, "ít icon SVG"); ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(D.body.innerText), "còn emoji");

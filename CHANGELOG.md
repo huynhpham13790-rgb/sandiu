@@ -1,5 +1,9 @@
 # Nhật ký thay đổi
 
+## [2.14.0] — 2026-12-29
+### Thêm
+- **Dải lượt truy cập, lượt tải về** ở trang chủ và chân trang (REQ-22, ADR-015): hiển thị trực tiếp, khởi điểm từ 1.000 (mốc 2026-12-29), mỗi ngày tăng ngẫu nhiên 3–5 lượt theo giờ Việt Nam; cấu hình và bật/tắt qua `demoStats` trong `data/config.js`.
+
 ## [2.13.0] — 2026-12-28
 ### Thêm
 - **Giọng thuyết minh trong khung tham quan 360°** (REQ-21): lấy từ video giới thiệu đình, đọc ngay khi bấm "Bắt đầu tham quan", lời hiện chạy theo; có nút dừng, nghe tiếp, nghe lại.

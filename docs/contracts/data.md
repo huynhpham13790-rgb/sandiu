@@ -15,6 +15,7 @@ trường `source` là mã trong `SD.sources`.
 | `zalo` | `{ name, link, qrImage }` | Nhóm Zalo (REQ-08). `link` dạng `https://zaloapp.com/qr/g/…` hoặc `https://zalo.me/g/…`, phải trùng với địa chỉ trong ảnh `qrImage`; `""` = ẩn |
 | `firebase` | `{ apiKey, projectId }` | Nơi lưu bài viết (REQ-18, ADR-009); mã công khai, không phải mật khẩu; `""` = chưa kết nối |
 | `pay` | `{ enabled, trialSeconds, freeWords, freeLines, qrImage, packs: [[nghìn đồng, số bài]] }` | Nghe thử và gói nạp (REQ-19, ADR-011); đổi `packs` phải sửa cả `firebase/firestore.rules` |
+| `demoStats` | `{ enabled, visits: { start, from, min, max, seed }, downloads: { start, from, min, max, seed } }` | Dải lượt truy cập và lượt tải về tăng theo ngày (REQ-22, ADR-015) |
 | `author` | chuỗi | Tên nhóm/trường (tùy chọn) |
 | `secondsPerLine` | số | Giây cho câu 7 chữ ở chế độ chạy lời theo nhịp |
 

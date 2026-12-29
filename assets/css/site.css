@@ -526,6 +526,14 @@ button { cursor: pointer; }
 @media (max-width: 900px) { .foot { grid-template-columns: 1fr 1fr; } .foot-brand { grid-column: 1 / -1; } }
 @media (max-width: 520px) { .foot { grid-template-columns: 1fr; } }
 
+/* ---------- Dải lượt truy cập, lượt tải về (REQ-22) ---------- */
+.counters { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 36px; margin-top: 22px; color: var(--navy); font-size: 16px; }
+.counters span { display: inline-flex; align-items: center; gap: 9px; } .counters svg { color: var(--red); }
+.counters b { font-size: 24px; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .counters { gap: 8px 22px; font-size: 15px; } .counters b { font-size: 21px; } }
+.site-footer .counters { color: #c4c9dd; margin-top: 0; padding: 20px 0; border-bottom: 1px solid rgba(255, 255, 255, .14); }
+.site-footer .counters b { color: #fff; } .site-footer .counters svg { color: #c4c9dd; }
+
 /* ---------- Thanh dưới (điện thoại) ---------- */
 .bottomnav { display: none; }
 @media (max-width: 1300px) {

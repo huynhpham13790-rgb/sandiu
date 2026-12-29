@@ -185,4 +185,20 @@ test("REQ-21 tham quan 360°: chiếu hướng nhìn ra khung, vòng qua ±180°
 test("REQ-21 lời thuyết minh: đúng câu theo giây", () => {
   const L = [[0, "a"], [4.3, "b"], [7.9, "c"]]; eq(SD.tourLine(L, 0), "a"); eq(SD.tourLine(L, 4.2), "a"); eq(SD.tourLine(L, 4.3), "b"); eq(SD.tourLine(L, 99), "c"); eq(SD.tourLine([[2, "x"]], 1), "");
 });
+test("REQ-22 lượt truy cập và tải về: tính từ 1000, mỗi ngày tăng ngẫu nhiên 3–5, ổn định theo ngày", () => {
+  const U = SD.util, d = SD.config.demoStats;
+  for (const cfg of [d.visits, d.downloads]) {
+    const at = (day) => U.demoCount(cfg, Date.parse(cfg.from + "T03:00:00Z") + day * 864e5);
+    eq(at(-3), 1000); eq(at(0), 1000);
+    const seen = new Set();
+    for (let day = 1; day <= 400; day++) {
+      const g = at(day) - at(day - 1);
+      ok(g >= 3 && g <= 5, "tăng " + g);
+      seen.add(g);
+    }
+    eq(seen.size, 3, "đủ các mức 3, 4, 5");
+  }
+  const day30 = Date.parse(d.visits.from + "T03:00:00Z") + 30 * 864e5;
+  ok(U.demoCount(d.visits, day30) !== U.demoCount(d.downloads, day30), "truy cập và tải về tăng độc lập");
+});
 done("unit");

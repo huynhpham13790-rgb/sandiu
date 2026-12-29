@@ -4,11 +4,11 @@
 | Lệnh | Nội dung |
 |---|---|
 | `npm test` | Dựng `_site/` rồi chạy 4 bộ Node bên dưới (không cần cài gói) — GitHub Actions chạy lệnh này trước mỗi lần đăng |
-| `node tests/validate-data.mjs` | Hợp đồng dữ liệu (`docs/contracts/data.md`), gồm nghệ nhân (REQ-17), video và ảnh (REQ-16), link Google Form (REQ-08), chữ gốc phục dựng (ADR-006), video – ảnh của nhóm (ADR-007), nhóm Zalo (REQ-08), nền bản đồ dự phòng (REQ-06), tham quan 360° (REQ-21) — 22 ca |
-| `node tests/unit.mjs` | Hàm thuần: bỏ dấu, thời gian lời, từ điển, sinh câu hỏi, chấm điểm, trợ lý, link Form, đọc và gói lời bài hát (REQ-20), phép chiếu ảnh 360° (REQ-21) — 64 ca |
+| `node tests/validate-data.mjs` | Hợp đồng dữ liệu (`docs/contracts/data.md`), gồm nghệ nhân (REQ-17), video và ảnh (REQ-16), link Google Form (REQ-08), chữ gốc phục dựng (ADR-006), video – ảnh của nhóm (ADR-007), nhóm Zalo (REQ-08), nền bản đồ dự phòng (REQ-06), tham quan 360° (REQ-21), lượt truy cập và tải về (REQ-22) — 23 ca |
+| `node tests/unit.mjs` | Hàm thuần: bỏ dấu, thời gian lời, từ điển, sinh câu hỏi, chấm điểm, trợ lý, link Form, đọc và gói lời bài hát (REQ-20), phép chiếu ảnh 360° (REQ-21), lượt truy cập và tải về (REQ-22) — 65 ca |
 | `node tests/check-site.mjs` | **Trang đã dựng (REQ-14 SEO):** title/description đúng độ dài và không trùng, canonical, Open Graph, đúng 1 `<h1>`, JSON-LD hợp lệ, sitemap đầy đủ, mọi liên kết nội bộ tương đối và tồn tại, không emoji, `<img>` đủ alt/kích thước, không nạp sẵn iframe YouTube — 11 ca |
 | `node tests/check-docs.mjs` | Tài liệu khớp code: mỗi REQ có code + test + dòng RTM; đường dẫn trong module-map/RTM tồn tại |
-| Mở `<web>/tests/e2e.html` | **Đầu-cuối trên trình duyệt**: mở lần lượt từng trang trong khung 390px rồi 1440px, 2560px — 67 ca; kết quả ở `window.E2E_RESULT` |
+| Mở `<web>/tests/e2e.html` | **Đầu-cuối trên trình duyệt**: mở lần lượt từng trang trong khung 390px rồi 1440px, 2560px — 68 ca; kết quả ở `window.E2E_RESULT` |
 
 Chạy e2e tại máy: `npm start` rồi mở `http://localhost:8080/tests/e2e.html`.
 
@@ -50,13 +50,14 @@ nên không còn chèn được file thử. Logic thời gian vẫn được ki�
 | TC-M11 | REQ-19 | Đăng ký, tạo mã, quét bằng ứng dụng ngân hàng thật (không cần chuyển) | Hiện đúng người nhận, số tiền, nội dung |
 | TC-M12 | REQ-20 | Trên Firebase thật: thêm một bài hát có bản ghi, sửa tên, xóa | Bài hiện, nghe được, tên đổi, xóa xong thì mất cả bản ghi |
 | TC-M13 | REQ-21 | Trang Bản đồ: bấm nút tham quan, kéo ảnh, đi hết 4 cảnh, toàn màn hình; làm trên máy tính và điện thoại thật | Ảnh nét, nút đi đúng chỗ; trên điện thoại vuốt dọc vẫn cuộn trang |
+| TC-M14 | REQ-22 | Mở trang chủ và một trang con bất kỳ | Dải lượt truy cập và lượt tải về hiện ngay ở trang chủ và chân trang, số bắt đầu từ 1.000, không tràn ngang |
 
-## Kết quả lần chạy gần nhất (2026-12-28, v2.13.0, Chrome trên Linux; các dòng TC-M là từ bản trước)
+## Kết quả lần chạy gần nhất (2026-12-29, v2.14.0, Chrome trên Linux; các dòng TC-M là từ bản trước)
 | Bộ | Kết quả |
 |---|---|
-| `npm test` | dựng 32 trang; 22 + 64 + 11 + 26 ca — đạt hết |
+| `npm test` | dựng 32 trang; 23 + 65 + 11 + 27 ca — đạt hết |
 | Chặn máy chủ nền bản đồ (OSM, CARTO) | 0 ô nền tải được, bản đồ vẫn hiện nhờ nền dự phòng |
-| `tests/e2e.html` tại máy | 67/67 đạt (thẻ phải luôn hiển thị; thẻ ra nền thì ca REQ-03 trình phát có thể lỗi vì Chrome dừng khung hình); bản đăng thật v2.5.0: 43/43 |
+| `tests/e2e.html` tại máy | 68/68 đạt (thẻ phải luôn hiển thị; thẻ ra nền thì ca REQ-03 trình phát có thể lỗi vì Chrome dừng khung hình); bản đăng thật v2.5.0: 43/43 |
 | Đăng bài thật có ảnh + video, xem như khách, xóa (Firebase thật) | Đạt; bài và ảnh đều mất sau khi xóa |
 | Đo tràn ngang trang chủ ở 1280 → 2560px (11 độ rộng) | Không tràn |
 | TC-M01, TC-M02, TC-M09 (xem bằng mắt 390px, ~1500px, 2493px) | Đạt |

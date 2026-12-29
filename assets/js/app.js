@@ -142,6 +142,17 @@
     });
   });
 
+  /* 5b. Dải lượt truy cập, lượt tải về (REQ-22): tính theo ngày hiện tại từ cấu hình data/config.js */
+  var ds = U.$$(".counters");
+  if (ds.length) {
+    var now = Date.now(), put = function (k, cfg) {
+      var txt = U.demoCount(cfg, now).toLocaleString("vi-VN");
+      U.$$('.counters [data-n="' + k + '"]').forEach(function (b) { b.textContent = txt; });
+    };
+    put("visits", JSON.parse(ds[0].getAttribute("data-visits")));
+    put("downloads", JSON.parse(ds[0].getAttribute("data-downloads")));
+  }
+
   /* 6. Lọc nhanh danh sách bài (ô tìm ở thanh bên kho làn điệu) */
   var filt = U.$("[data-filter-songs]"), list = U.$("#song-list");
   if (filt && list) {

@@ -26,6 +26,19 @@
     get: function (k, d) { try { var v = localStorage.getItem("sd:" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
     set: function (k, v) { try { localStorage.setItem("sd:" + k, JSON.stringify(v)); } catch (e) { /* chế độ riêng tư */ } }
   };
+  /* REQ-22: tính lượt truy cập / lượt tải về theo ngày Việt Nam (UTC+7); bắt đầu từ start và mỗi hôm tăng ngẫu nhiên trong [min, max] */
+  U.demoCount = function (cfg, now) {
+    var day = Math.floor((now + 7 * 36e5) / 864e5) - Math.floor(Date.parse(cfg.from + "T00:00:00Z") / 864e5);
+    var n = cfg.start, min = cfg.min, span = cfg.max - cfg.min + 1, s = (cfg.seed || 7) | 0;
+    for (var d = 1; d <= day; d++) {
+      s = (s + 0x6D2B79F5) | 0;
+      var t = Math.imul(s ^ (s >>> 15), 1 | s);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      var r = ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      n += min + Math.floor(r * span);
+    }
+    return n;
+  };
   U.toast = function (msg) {
     var t = U.$("#toast"); if (!t) return;
     t.textContent = msg; t.hidden = false;

@@ -84,6 +84,9 @@ Thứ tự trong danh sách là thứ tự trên trang. Chỉ đăng khi ngườ
 ## 8c. Đổi tên web, chữ cạnh logo
 `data/config.js`: `siteName` (thẻ trình duyệt, Google), `brandName` (chữ cạnh logo), `tagline` (dòng nhỏ dưới logo).
 
+## 8d. Lượt truy cập, lượt tải về — ADR-015
+Hai số ở trang chủ và chân trang bắt đầu từ `1.000` (từ ngày `2026-12-29`) và mỗi ngày tự tăng ngẫu nhiên `3–5` lượt theo giờ Việt Nam. Sửa mốc hoặc tắt hẳn trong `data/config.js` (đổi `demoStats.enabled` thành `false`).
+
 ## 9. Ảnh
 Chỉ dùng ảnh **tự chụp (được người trong ảnh đồng ý)** hoặc ảnh có giấy phép tự do (CC0, CC BY, CC BY-SA). Không dùng ảnh do AI tạo.
 1. Thu nhỏ ảnh còn rộng 1600px và một bản 800px, lưu WebP vào `assets/img/photos/` (tên không dấu).

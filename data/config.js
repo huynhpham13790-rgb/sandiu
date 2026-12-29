@@ -23,6 +23,13 @@ SD.config = {
    * qrImage: ảnh mã QR nhận tiền (chủ dự án yêu cầu dùng ảnh này); "" → chỉ dùng số tài khoản admin nhập; packs: gói nạp [nghìn đồng, số bài] —
    * đổi gói phải sửa cả firebase/firestore.rules. Admin nhập số tài khoản ở quan-tri/ thì mã có sẵn số tiền, nội dung sẽ thay cho ảnh. */
   pay: { enabled: true, trialSeconds: 15, freeWords: 10, freeLines: 2, qrImage: "assets/img/nap-tien/qr.webp", packs: [[10, 2], [20, 5]] },
+  /* REQ-22, ADR-015: dải "lượt truy cập, lượt tải về" ở trang chủ và chân trang (tính từ start, mỗi hôm tăng ngẫu nhiên trong [min, max]).
+   * Đặt enabled: false để ẩn. */
+  demoStats: {
+    enabled: true,
+    visits: { start: 1000, from: "2026-12-29", min: 3, max: 5, seed: 11 },
+    downloads: { start: 1000, from: "2026-12-29", min: 3, max: 5, seed: 29 }
+  },
   /* Tên nhóm/trường thực hiện (hiện ở chân trang và học liệu in). Để "" nếu chưa muốn hiện. */
   author: "",
   /* Thời lượng mặc định mỗi câu (giây) khi CHƯA có bản ghi — chế độ chạy lời theo nhịp (REQ-03). */

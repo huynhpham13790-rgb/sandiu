@@ -23,3 +23,4 @@
 | REQ-19 | 2.8.0 | `assets/js/pay.js`, `assets/js/cloud.js`, `assets/js/pages/account.js`, `assets/js/pages/admin.js`, `scripts/pages/account.mjs`, `firebase/firestore.rules` | `tests/unit.mjs`, `tests/firebase-rules.mjs`, `tests/e2e.html` | TC-M11 | ADR-011, ADR-013 |
 | REQ-20 | 2.10.0 | `assets/js/song-view.js`, `assets/js/pages/library-songs.js`, `assets/js/pages/admin-songs.js`, `assets/js/cloud.js`, `scripts/pages/library.mjs`, `scripts/pages/posts.mjs`, `firebase/firestore.rules` | `tests/unit.mjs`, `tests/firebase-rules.mjs`, `tests/e2e.html` | TC-M12 | ADR-013 |
 | REQ-21 | 2.12.0 | `assets/js/pages/tour360.js`, `scripts/pages/map.mjs`, `data/places.js` | `tests/unit.mjs`, `tests/validate-data.mjs`, `tests/e2e.html` | TC-M13 | ADR-014 |
+| REQ-22 | 2.14.0 | `assets/js/core.js`, `assets/js/app.js`, `scripts/lib/site.mjs`, `data/config.js` | `tests/unit.mjs`, `tests/validate-data.mjs`, `tests/e2e.html` | TC-M14 | ADR-015 |

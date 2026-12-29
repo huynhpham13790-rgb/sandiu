@@ -1,5 +1,5 @@
 // REQ-01, REQ-15 — Trang chủ kiểu cổng di sản: ảnh nền toàn chiều rộng, số liệu, thẻ khám phá có ảnh, giới thiệu, học thử, nghệ nhân.
-import { esc, icon, ORNAMENT, photo, credit, creditText, sourceLine } from "../lib/site.mjs";
+import { esc, icon, ORNAMENT, photo, credit, creditText, sourceLine, counters } from "../lib/site.mjs";
 import { lyricTable, videoCard, teamVideoCard, pick, ytFacade, zaloCard, PAY_JS } from "./parts.mjs";
 
 export default function home(SD) {
@@ -58,7 +58,7 @@ export default function home(SD) {
   <div class="stat" role="listitem"><b>${SD.songs.length}</b><span>bài hát có lời 3 lớp</span></div>
   <div class="stat" role="listitem"><b>${realVideos || SD.dictionary.length}</b><span>${realVideos ? "video về Soọng Cô" : "mục từ điển"}</span></div>
   <div class="stat" role="listitem"><b>5.000+</b><span>bài cổ nghệ nhân Trịnh Ngọc Thông sưu tầm</span></div>
-</div></div>
+</div>${counters(SD)}</div>
 
 <section class="band">
   <div class="wrap">

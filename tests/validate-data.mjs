@@ -25,6 +25,10 @@ test("REQ-08 nhóm Zalo: để trống, hoặc link của Zalo kèm ảnh mã QR
   const z = SD.config.zalo;
   ok(z.link === "" || (/^https:\/\/(zaloapp\.com\/qr\/g\/[a-z0-9]+(\?src=qr)?|zalo\.me\/g\/[a-z0-9]+)$/.test(z.link) && z.name && fs.existsSync(`${ROOT}/${z.qrImage}`)), z.link);
 });
+test("REQ-22 lượt truy cập, lượt tải về: mốc khởi điểm và khoảng tăng mỗi ngày hợp lệ", () => {
+  const d = SD.config.demoStats, valid = (c) => c && c.start >= 0 && /^\d{4}-\d\d-\d\d$/.test(c.from) && c.min >= 0 && c.max >= c.min;
+  ok(typeof d.enabled === "boolean" && valid(d.visits) && valid(d.downloads));
+});
 test("mọi nguồn có title, publisher, url https", () => {
   for (const [id, s] of Object.entries(SD.sources)) ok(s.title && s.publisher && /^https:\/\//.test(s.url), "nguồn " + id);
 });
